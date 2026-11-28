@@ -1,0 +1,66 @@
+/* Il mondo — regole in più rispetto a ../style.css (colori e caratteri in GRAFICA.md) */
+html, body { height: 100%; overflow: hidden; }
+body.mondo #app { max-width: none; height: 100vh; height: 100dvh; min-height: 0; }
+body.mondo #barra { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 6px; }
+@media (max-width: 520px) {
+  body.mondo #luogo { font-size: 19px; }
+  body.mondo #data { font-size: 14px; text-align: right; }
+  body.mondo .strumento { font-size: 14px; padding: 5px 8px; }
+}
+body.mondo #strumenti { flex-wrap: wrap; gap: 6px; padding-bottom: 6px; }
+
+/* La mappa prende tutto lo spazio libero. */
+body.mondo #scena-box { aspect-ratio: auto; flex: 1 1 auto; min-height: 180px; }
+#mondo { display: block; width: 100%; height: 100%; touch-action: manipulation; cursor: crosshair; }
+
+/* Il riquadro del dialogo resta sotto la mappa e scorre se il testo è lungo. */
+body.mondo #dialogo {
+  flex: none; min-height: 0; max-height: 44vh; max-height: 44dvh; overflow-y: auto; overscroll-behavior: contain;
+  padding: 10px max(14px, calc((100% - 860px) / 2)) max(12px, env(safe-area-inset-bottom));
+}
+body.mondo #chi { margin-bottom: 2px; }
+body.mondo #testo { font-size: 19px; min-height: 1.4em; }
+body.mondo #scelte { margin-top: 10px; }
+body.mondo #scelte:empty { display: none; }
+#scelte.scuoti { animation: scuoti .35s; }
+@keyframes scuoti { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+#ritratto {
+  flex: none; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--inchiostro);
+  background: #cfc6b2 no-repeat 50% 4% / 300% auto;
+}
+#ritratto[hidden] { display: none; }
+
+/* Parole da toccare: come i pulsanti delle scelte, più piccole. */
+#argomenti { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+#argomenti[hidden] { display: none; }
+.arg-chi { width: 100%; font-size: 15px; font-style: italic; color: var(--grigio); }
+#argomenti button {
+  font: 16px "Fell", Georgia, serif; color: var(--inchiostro); background: transparent;
+  border: 1.5px dashed var(--inchiostro); border-radius: 14px; padding: 5px 12px; cursor: pointer;
+}
+#argomenti button:active { background: #d8cfbc; }
+
+/* Campo per scrivere: si parla per parole chiave. */
+#parla { display: flex; gap: 6px; margin-top: 10px; }
+#parla input {
+  flex: 1; min-width: 0; font: 17px "Fell", Georgia, serif; color: var(--inchiostro);
+  background: #f6f1e4; border: 2px solid var(--inchiostro); border-radius: 4px; padding: 7px 10px;
+}
+#parla input:focus { outline: 2px solid var(--azzurro); outline-offset: 1px; }
+#parla button { font: 17px "Fell", Georgia, serif; color: #0b0b0b; background: var(--azzurro); border: 0; border-radius: 4px; padding: 7px 14px; cursor: pointer; }
+html.car-leggibile :is(#parla input, #argomenti button) { font-family: "Atkinson Hyperlegible", sans-serif; }
+html.car-dislessia :is(#parla input, #argomenti button) { font-family: "OpenDyslexic", sans-serif; }
+
+/* Borsa e diario: come il Taccuino. */
+.pannello { position: fixed; inset: 0; z-index: 19; background: rgba(0,0,0,.78); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.pannello[hidden] { display: none; }
+.pannello-carta { display: flex; flex-direction: column; background: var(--carta); color: var(--inchiostro); max-width: 560px; width: 100%; max-height: 88vh; max-height: 88dvh; padding: 16px 18px; border-radius: 3px; border-left: 6px solid var(--azzurro); box-shadow: 0 10px 40px rgba(0,0,0,.6); zoom: var(--zoom-lettura, 1); }
+.pannello-titolo { flex: none; font: 24px/1.2 "Fraktur", "Fell", Georgia, serif; margin-bottom: 10px; }
+.pannello-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; border-top: 1px solid #c9bfa9; border-bottom: 1px solid #c9bfa9; padding: 8px 2px; font-size: 17px; }
+.pannello-corpo p { margin: 0 0 8px; }
+.pannello-corpo .vuoto { font-style: italic; color: var(--grigio); }
+.borsa-lista { margin: 0; padding-left: 22px; font-size: 18px; }
+.pannello-chiudi { flex: none; align-self: flex-start; margin-top: 12px; font: 18px "Fell", Georgia, serif; color: var(--inchiostro); background: transparent; border: 2px solid var(--inchiostro); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { #scelte.scuoti { animation: none; } }

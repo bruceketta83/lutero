@@ -475,6 +475,7 @@ function teletrasporta(idMappa, x, y, poi) {
     stato.x = x + 0.5; stato.y = y + 0.5;
     camera.pronta = false;
     interlocutore = null;
+    lena.fumetto = null;   // la frase del luogo di prima non resta sopra la testa
     nascondiArgomenti();
     entraZona(zonaDi(x, y));
     if (poi) poi();

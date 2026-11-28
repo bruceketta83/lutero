@@ -321,7 +321,7 @@ function creaPersone(idMappa) {
     const arg = pos.argomenti || pid;
     out.push(nuovaPersona({
       id: pid, nome: p.nome, img: p.img, alto: pos.alto || p.alto || 1, x: pos.x, y: pos.y,
-      raggio: pos.raggio || 0, z: pos.z || 0, zona: MAPPE[idMappa].zona[pos.y * MAPPE[idMappa].w + pos.x],
+      raggio: pos.raggio || 0, z: pos.z || 0, sposta: pos.sposta || null, zona: MAPPE[idMappa].zona[pos.y * MAPPE[idMappa].w + pos.x],
       storia: p, se: () => (!p.se || p.se()) && (!pos.se || pos.se()),
       argomenti: ARGOMENTI_STORIA[arg] || {}, frasi: FRASI_STORIA[arg] || [], verso: p.verso || 1,
     }));
@@ -845,7 +845,7 @@ function disegna(ora) {
   }
   fumo(ora, dtDisegno);
   // Le persone si toccano prima degli oggetti.
-  for (const p of persone) if (p.visibile) { const [sx, sy] = P(p.px, p.py); const H = 76 * (p.alto || 1) + (p.z || 0); bersagli.push({ tipo: 'persona', ref: p, r: [sx - 16, sy - H, sx + 16, sy + 6] }); }
+  for (const p of persone) if (p.visibile) { const [sx, sy] = P(...dove(p)); const H = 76 * (p.alto || 1) + (p.z || 0); bersagli.push({ tipo: 'persona', ref: p, r: [sx - 16, sy - H, sx + 16, sy + 6] }); }
 
   // 3. Luce e buio
   luci(ora, k);
@@ -937,7 +937,7 @@ function disegnaImmagine(src, sx, sy, Hm, verso) {
 function ombra(sx, sy) { ctx.beginPath(); ctx.ellipse(sx, sy, 12, 5, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.fill(); }
 
 function disegnaPersona(p, t, ora) {
-  const [sx, sy0] = P(p.px, p.py);
+  const [sx, sy0] = P(...dove(p));
   const sy = sy0 - (p.z || 0);
   const evid = mostraTutto > ora || sopra === p || interlocutore === p;
   if (evid) { ctx.beginPath(); ctx.ellipse(sx, sy, 15, 6.5, 0, 0, Math.PI * 2); ctx.strokeStyle = ORO; ctx.lineWidth = 1.6; ctx.stroke(); }
@@ -956,6 +956,9 @@ function disegnaLena(ora) {
   const src = (c && (c.dest || c.passi.length)) ? LENA_POSE[Math.floor(Math.max(0, ora - c.t0) / DURATA_POSA) % LENA_POSE.length] : LENA_FERMA;
   disegnaImmagine(src, sx, sy, 80, stato.verso);
 }
+
+/* Dove si disegna una persona (Tetzel sul palco è spostato un poco). */
+const dove = (p) => p.sposta ? [p.px + p.sposta[0], p.py + p.sposta[1]] : [p.px, p.py];
 
 /* Abitanti con un'immagine fatta con Gemini (texture.js), come i personaggi della storia. */
 const haImmagine = (a) => typeof TEXTURE !== 'undefined' && (TEXTURE.abitanti || []).includes(a.id);
@@ -1101,7 +1104,7 @@ function testi(ora, k) {
   for (const p of persone) {
     if (!p.visibile) continue;
     const H = 84 * (p.alto || 1) + (p.z || 0);
-    const [sx, sy] = sch(...P(p.px, p.py, H));
+    const [sx, sy] = sch(...P(...dove(p), H));
     if (nomi || sopra === p) scrivi(p.nome, sx, sy, '#e2c25a', maxW);
     if (p.fumetto && ora < p.fumetto.fino) scrivi(p.fumetto.testo, sx, sy - ((nomi || sopra === p) ? 19 * dpr : 0), '#f3eee2', maxW);
   }

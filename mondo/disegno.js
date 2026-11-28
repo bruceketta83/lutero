@@ -126,8 +126,8 @@ const SUOLI = {
   ciottoli: '#a19b8f', terra: '#6f685e', erba: '#7d7b6e', campo: '#5e574d', legno: '#8b7e6a', pietra: '#918c82',
 };
 const cacheSuoli = {};
-/* Con una texture: una texture copre 4 × 4 caselle. Senza: 8 varianti, con crepe, pozzanghere, sassi. */
-const varianteSuolo = (tipo, x, y) => TEX['suolo-' + tipo] ? (x & 3) + ((y & 3) << 2) : hash(x, y) % 8;
+/* Con una texture: una texture copre 2 × 2 caselle. Senza: 8 varianti, con crepe, pozzanghere, sassi. */
+const varianteSuolo = (tipo, x, y) => TEX['suolo-' + tipo] ? (x & 1) + ((y & 1) << 1) : hash(x, y) % 8;
 function spriteSuolo(tipo, v, R) {
   const k = `${tipo}:${v}:${R}:${TEX['suolo-' + tipo] ? 1 : 0}`;
   if (cacheSuoli[k]) return cacheSuoli[k];
@@ -143,8 +143,10 @@ function spriteSuolo(tipo, v, R) {
   ritaglia(c, rombo);
   const tex = TEX['suolo-' + tipo];
   if (tex) {
-    const ox = v & 3, oy = v >> 2;
-    suPiano(c, tex, [4 * TW / 2, 4 * TH / 2], [-4 * TW / 2, 4 * TH / 2], [(oy - ox) * TW / 2, -(ox + oy) * TH / 2]);
+    const ox = v & 1, oy = v >> 1;
+    suPiano(c, tex, [2 * TW / 2, 2 * TH / 2], [-2 * TW / 2, 2 * TH / 2], [(oy - ox) * TW / 2, -(ox + oy) * TH / 2]);
+    // Un velo del colore del suolo: meno contrasto, così le persone si vedono bene.
+    poli(c, rombo, SUOLI[tipo] + '40', null);
     c.restore();
     cacheSuoli[k] = { cv, pad };
     return cacheSuoli[k];
@@ -223,6 +225,7 @@ const MURI = {
   graticcio: { h: WH, top: '#2c2620', sx: '#d6cfbf', dx: '#bdb6a6', travi: '#2c2620' },
 };
 const cacheMuri = {};
+const varianteMuro = (tipo, x, y) => TEX['muro-' + (tipo === 'graticcio' ? 'intonaco' : tipo)] ? hash(x, y) % 9 : hash(x, y) % 2;
 /* basso = muro tagliato: quando Lena è dentro una casa, i muri davanti non coprono la stanza. */
 function spriteMuro(tipo, v, R, basso = false) {
   const tex = TEX['muro-' + (tipo === 'graticcio' ? 'intonaco' : tipo)];
@@ -240,11 +243,12 @@ function spriteMuro(tipo, v, R, basso = false) {
   const fDx = [q(1, 0, h), q(1, 1, h), q(1, 1, 0), q(1, 0, 0)];
   poli(c, fSx, M.sx, null); poli(c, fDx, M.dx, null);
   if (tex) {
-    // Texture sulle due facce: un quadrato della texture = una casella di larghezza, 64 di altezza.
-    const alto = 64;
+    // Texture sulle due facce: la texture copre 3 caselle di larghezza e 3 altezze di muro.
+    // Ogni casella ne mostra un pezzo diverso (v da 0 a 8), così le macchie non si ripetono.
+    const alto = 64, i = v % 3, j = Math.floor(v / 3) % 3;
     for (const [f, U, O, ombra] of [[fSx, [TW / 2, TH / 2], [-TW / 2, TH / 2], 0], [fDx, [-TW / 2, TH / 2], [TW / 2, TH / 2], 0.22]]) {
       c.save(); ritaglia(c, f);
-      suPiano(c, tex, U, [0, alto], [O[0], O[1] - alto]);
+      suPiano(c, tex, [U[0] * 3, U[1] * 3], [0, alto * 3], [O[0] - i * U[0], O[1] - alto - j * alto]);
       if (ombra) poli(c, f, `rgba(0,0,0,${ombra})`, null);
       c.restore();
     }
@@ -364,8 +368,8 @@ function disegnaTetto(c, t) {
   const fascia = (a, b, R0, R1, col, n) => {
     poli(c, [a, b, R1, R0], col, INK, 1.2);
     if (tex) {
-      // Una texture = una casella lungo il colmo e un terzo della falda.
-      const lung = Math.max(1, (lungoX ? X1 - X0 : Y1 - Y0));
+      // Una texture = 2 caselle lungo il colmo e un terzo della falda.
+      const lung = Math.max(1, (lungoX ? X1 - X0 : Y1 - Y0) / 2);   // una texture = 2 caselle lungo il colmo
       const U = [(b[0] - a[0]) / lung, (b[1] - a[1]) / lung];
       const V = [(R0[0] - a[0]) / 3, (R0[1] - a[1]) / 3];
       const pat = c.createPattern(tex, 'repeat');
@@ -873,12 +877,12 @@ function grana(dpr) {
 /* Tratteggio per il buio: righe diagonali, come in un'incisione. */
 let righeBuio = null;
 function tratteggioBuio(dpr) {
-  const lato = Math.max(4, Math.round(7 * dpr));
+  const lato = Math.max(4, Math.round(4.5 * dpr));
   if (righeBuio && righeBuio.width === lato) return righeBuio;
   const cv = document.createElement('canvas');
   cv.width = cv.height = lato;
   const c = cv.getContext('2d');
-  c.strokeStyle = '#000'; c.lineWidth = Math.max(1, dpr * 0.9);
+  c.strokeStyle = '#000'; c.lineWidth = Math.max(1, dpr * 0.6);
   c.beginPath(); c.moveTo(-1, lato + 1); c.lineTo(lato + 1, -1); c.stroke();
   c.beginPath(); c.moveTo(-1, 1); c.lineTo(1, -1); c.moveTo(lato - 1, lato + 1); c.lineTo(lato + 1, lato - 1); c.stroke();
   righeBuio = cv;

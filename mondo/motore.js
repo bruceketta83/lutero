@@ -856,7 +856,7 @@ function disegnaMuro(x, y, m, R, basso) {
     staccionata(ctx, x, y, lungoX && !(mappa.muro[idx(x, y - 1)] === 'staccionata' && mappa.muro[idx(x, y + 1)] === 'staccionata'));
     return;
   }
-  const sp = spriteMuro(m, hash(x, y) % 2, R, basso);
+  const sp = spriteMuro(m, varianteMuro(m, x, y), R, basso);
   const [sx, sy] = P(x, y);
   ctx.drawImage(sp.cv, sx - TW / 2 - 1, sy - sp.h - 1, TW + 2, TH + sp.h + 2);
   const pa = mappa.pareteA[idx(x, y)];
@@ -997,7 +997,7 @@ function luci(ora, k) {
   // Buio: un velo scuro e sopra un tratteggio, come le ombre di un'incisione.
   lctx.fillStyle = `rgba(6,5,4,${buio * 0.78})`;
   lctx.fillRect(0, 0, lc.width, lc.height);
-  lctx.globalAlpha = Math.min(0.85, buio * 1.15);
+  lctx.globalAlpha = Math.min(0.6, buio * 0.85);
   lctx.fillStyle = lctx.createPattern(tratteggioBuio(dpr), 'repeat');
   lctx.fillRect(0, 0, lc.width, lc.height);
   lctx.globalAlpha = 1;

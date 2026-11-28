@@ -62,6 +62,8 @@ def texture(tipo, nome, src, scurisci=0):
     media = a.mean()
     # Un suolo troppo scuro nasconde le persone; uno troppo chiaro abbaglia sotto il buio.
     obiettivo = {'suolo': (95, 175), 'muro': (80, 200), 'tetto': (40, 120)}[tipo]
+    if (tipo, nome) == ('muro', 'scuro'):
+        obiettivo = (30, 90)   # il Convento Nero resta scuro
     if not obiettivo[0] <= media <= obiettivo[1]:
         corr = np.clip(media, *obiettivo) - media
         a = a + corr
@@ -79,6 +81,15 @@ def texture(tipo, nome, src, scurisci=0):
 def oggetto(nome, src):
     from scontorna_bn import maschera
     im = maschera(src)
+    # Negli oggetti il fondo magenta resta anche chiuso tra le parti (tra i pali, sotto il telo):
+    # anche lì diventa trasparente.
+    rgb = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)
+    m = np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]
+    ref = np.median(rgb[:8, :8].reshape(-1, 3), axis=0)
+    k = np.clip(m / max(1.0, min(ref[0], ref[2]) - ref[1]), 0, 1)
+    a = np.asarray(im).copy()
+    a[..., 3] = np.where(k > 0.85, 0, a[..., 3])
+    im = Image.fromarray(a, 'RGBA')
     box = im.getbbox()
     im = im.crop(box)
     w = 384
@@ -93,6 +104,14 @@ def abitante(nome, src):
     from scontorna_bn import scontorna
     dst = os.path.join(RADICE, 'img', 'chars', f'{nome}.webp')
     scontorna([src], [dst])
+    # Stessa tela degli altri personaggi (GRAFICA.md, sezione 4): 560 × 720, figura alta 700,
+    # piedi a 716, figura al centro. Così il gioco la mette alla stessa scala.
+    fig = Image.open(dst).convert('RGBA')
+    fig = fig.crop(fig.getbbox())
+    fig = fig.resize((round(fig.width * 700 / fig.height), 700), Image.LANCZOS)
+    tela = Image.new('RGBA', (560, 720), (0, 0, 0, 0))
+    tela.paste(fig, ((560 - fig.width) // 2, 716 - 700), fig)
+    tela.save(dst, 'WEBP', quality=88, method=6)
     print(f'  → {os.path.relpath(dst, RADICE)}')
 
 

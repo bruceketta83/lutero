@@ -225,6 +225,27 @@ Stesso formato dei personaggi della storia: verticale 2:3, figura intera, fondo 
 
 `python3 tools/texture_mondo.py abitante kunz originali/mondo/kunz.png`
 
+## Comparse (abitanti che non parlano della storia)
+
+Stesso formato degli altri personaggi: blocco di stile comune di [PROMPT-PERSONAGGI.md](PROMPT-PERSONAGGI.md), verticale 2:3, fondo magenta, il personaggio guarda a DESTRA. Persone povere e normali del 1517: vestiti di lana grezza, rattoppati, colori spenti (nel disegno: solo grigi).
+
+| File | Dove | Descrizione per il prompt |
+| :--- | :--- | :--- |
+| `pellegrino-1.png` | Mercato, parte per Jüterbog | Pilgrim, about 40, thin, long hooded travelling cloak, a wooden staff, a small bundle on his back, a scallop shell on his hat brim, muddy shoes. Walking pose, eager face. |
+| `pellegrina-2.png` | Mercato, parte per Jüterbog | Peasant woman, about 35, white linen headscarf, long dark wool dress, apron, a basket with bread on her arm. Walking pose, hopeful face. |
+| `folla-1.png` | Folla di Jüterbog | Widow, about 50, black shawl over a white linen wimple, hands joined in prayer, worried face looking up. |
+| `folla-2.png` | Folla di Jüterbog | Craftsman, about 35, felt cap, short tunic, leather apron of a cobbler, a coin held between two fingers, doubtful face. |
+| `folla-3.png` | Folla di Jüterbog | Old man, about 70, bent back, hood, long patched coat, leaning on a crooked stick, tired face. |
+| `folla-4.png` | Folla di Jüterbog | Young mother, about 25, headscarf, plain dress, holding a small child (about 3) on her hip. The child wears a simple wool smock. |
+| `folla-5.png` | Folla di Jüterbog | Beggar, about 45, very poor but dignified, ragged cloak, bare feet wrapped in cloth, a wooden bowl in one hand. No wounds. |
+| `lavandaia.png` | Pozzo del mercato | Washerwoman, about 30, sleeves rolled up, kerchief, wet apron, carrying a wooden bucket of water. |
+| `garzone.png` | Mercato | Baker's boy, about 12, linen cap, short tunic, flour on his clothes, a round loaf of bread under each arm. |
+| `frate.png` | Cortile del Convento Nero | Young Augustinian friar, about 25, black habit with hood down, leather belt, tonsure, a broom in his hands. |
+
+Comando per ogni comparsa: `python3 tools/texture_mondo.py abitante NOME originali/personaggi/NOME.png`
+
+I primi cinque nomi esistono già in `mondo/abitanti.js`. Gli altri cinque li aggiungo io nel gioco, con posto e frasi, quando arrivano le immagini.
+
 ## Lista di controllo
 
 1. La texture si ripete senza righe visibili e senza una macchia che si ripete in modo evidente.

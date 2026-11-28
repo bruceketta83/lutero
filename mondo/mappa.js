@@ -184,7 +184,8 @@ const WITTENBERG = (() => {
   m.pareti.push({ x: 10, y: 0, faccia: 'sx', disegno: 'finestra', ogg: 'cella:finestra-cella' });
 
   // Piazza della Chiesa del Castello
-  prop(m, 'torre', 31, 26, { w: 2, d: 2, ogg: 'chiesa:torre' });
+  // La torre rotonda del castello, attaccata alla chiesa (angolo sud-est), non in mezzo alla piazza.
+  prop(m, 'torre', 19, 32, { w: 2, d: 2, ogg: 'chiesa:torre' });
   prop(m, 'foglie', 24, 27, { piatto: true, ogg: 'chiesa:foglie' });
   prop(m, 'albero', 3, 28);
   prop(m, 'albero', 2, 32);
@@ -296,7 +297,8 @@ const PERSONE = {
   'cella:lutero': { mappa: 'wittenberg', x: 10, y: 4, raggio: 1 },
   'reliquie:spalatino': { mappa: 'wittenberg', x: 14, y: 30, raggio: 2 },
   'confine:hans': { mappa: 'campagna', x: 8, y: 9, raggio: 1, se: () => !flag('passaggio') },
-  'jueterbog:tetzel': { mappa: 'campagna', x: 32, y: 5, z: 18, raggio: 0, alto: 1.15 },
+  // Tetzel sta al centro del palco, verso la ringhiera (sposta: solo il disegno; si parla dalla casella davanti).
+  'jueterbog:tetzel': { mappa: 'campagna', x: 32, y: 5, z: 26, raggio: 0, alto: 1.15, sposta: [0.15, -0.6] },
   'jueterbog:agnes-j': { mappa: 'campagna', x: 37, y: 9, raggio: 1, argomenti: 'agnes' },
   'jueterbog:hans-j': { mappa: 'campagna', x: 43, y: 11, raggio: 1, argomenti: 'hans' },
   'jueterbog:cercatore': { mappa: 'campagna', x: 41, y: 6, raggio: 0, alto: 1.2 },

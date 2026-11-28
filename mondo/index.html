@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inchiostro e Tempesta — Il mondo</title>
+<meta name="description" content="Gioco di storia su Martin Lutero e la Riforma: Wittenberg 1517 da esplorare, con personaggi che girano per la città.">
+<meta name="theme-color" content="#0b0b0b">
+<!-- ?v=N: cambia N a ogni versione, così il telefono scarica subito i file nuovi. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/fonts.css?v=20">
+<link rel="stylesheet" href="../style.css?v=20">
+<link rel="stylesheet" href="mondo.css?v=1">
+</head>
+<body class="mondo">
+<div id="app">
+  <header id="barra">
+    <span id="luogo">Wittenberg</span>
+    <span id="data">primavera 1517</span>
+  </header>
+  <nav id="strumenti" aria-label="Strumenti">
+    <button id="apri-taccuino" class="strumento" aria-label="Taccuino dello storico">📜 Taccuino</button>
+    <button id="apri-borsa" class="strumento" aria-label="Borsa">🎒 Borsa</button>
+    <button id="apri-diario" class="strumento" aria-label="Diario delle conversazioni">📖 Diario</button>
+    <button id="apri-lettura" class="strumento" aria-label="Opzioni di lettura">Aa Lettura</button>
+  </nav>
+
+  <main id="scena-box">
+    <canvas id="mondo" aria-label="Mappa di gioco: tocca il terreno per camminare, tocca persone e cose."></canvas>
+    <button id="mostra-oggetti" class="aiuto" aria-label="Mostra persone e oggetti">👁 Mostra</button>
+  </main>
+
+  <div id="foglio-box" hidden>
+    <div id="foglio-carta" role="dialog" aria-modal="true" aria-labelledby="foglio-titolo">
+      <div id="foglio-titolo"></div>
+      <div id="foglio-testo"></div>
+      <div class="riga-pulsanti"><button id="foglio-chiudi">Chiudi</button><button class="ascolta" type="button" aria-pressed="false">🔈 Ascolta</button></div>
+    </div>
+  </div>
+  <div id="glossario" hidden role="dialog" aria-modal="true">
+    <div id="glossario-carta"><div id="glossario-parola"></div><div id="glossario-testo"></div><div class="riga-pulsanti"><button id="glossario-chiudi">Ho capito</button><button class="ascolta" type="button" aria-pressed="false">🔈 Ascolta</button></div></div>
+  </div>
+  <div id="mini" hidden role="dialog" aria-modal="true" aria-labelledby="mini-titolo">
+    <div id="mini-carta"><div id="mini-titolo"></div><div id="mini-corpo"></div></div>
+  </div>
+  <div id="taccuino" hidden role="dialog" aria-modal="true" aria-labelledby="taccuino-titolo">
+    <div id="taccuino-carta">
+      <div id="taccuino-titolo">Taccuino dello storico</div>
+      <div class="tac-schede" role="tablist">
+        <button type="button" class="tac-scheda on" role="tab" data-scheda="fonti" aria-selected="true">Fonti</button>
+        <button type="button" class="tac-scheda" role="tab" data-scheda="linea" aria-selected="false">Linea del tempo</button>
+      </div>
+      <div id="taccuino-corpo"></div>
+      <button id="taccuino-chiudi">Chiudi</button>
+    </div>
+  </div>
+  <div id="lettura" hidden role="dialog" aria-modal="true" aria-labelledby="lettura-titolo">
+    <div id="lettura-carta"><div id="lettura-titolo">Opzioni di lettura</div><div id="lettura-corpo"></div><button id="lettura-chiudi">Chiudi</button></div>
+  </div>
+  <div id="borsa" class="pannello" hidden role="dialog" aria-modal="true" aria-labelledby="borsa-titolo">
+    <div class="pannello-carta"><div id="borsa-titolo" class="pannello-titolo">La borsa di Lena</div><div id="borsa-corpo" class="pannello-corpo"></div><button id="borsa-chiudi" class="pannello-chiudi">Chiudi</button></div>
+  </div>
+  <div id="diario" class="pannello" hidden role="dialog" aria-modal="true" aria-labelledby="diario-titolo">
+    <div class="pannello-carta"><div id="diario-titolo" class="pannello-titolo">Diario</div><div id="diario-corpo" class="pannello-corpo"></div><button id="diario-chiudi" class="pannello-chiudi">Chiudi</button></div>
+  </div>
+  <div id="avviso-borsa" aria-live="polite" hidden></div>
+
+  <section id="dialogo" aria-live="polite">
+    <div class="dialogo-testa"><div id="ritratto" hidden></div><div id="chi"></div><button class="ascolta" type="button" aria-pressed="false">🔈 Ascolta</button></div>
+    <div id="testo"></div>
+    <div id="scelte"></div>
+    <div id="argomenti" hidden></div>
+    <form id="parla" autocomplete="off">
+      <input id="parla-testo" type="text" enterkeyhint="send" maxlength="60" placeholder="Scrivi una parola: nome, lavoro, notizie…" aria-label="Scrivi una parola da dire a chi è vicino">
+      <button type="submit">Di'</button>
+    </form>
+  </section>
+</div>
+<script src="../js/lettura.js?v=20"></script>
+<script src="../js/stanze.js?v=20"></script>
+<script src="mappa.js?v=2"></script>
+<script src="abitanti.js?v=1"></script>
+<script src="texture.js?v=1"></script>
+<script src="disegno.js?v=2"></script>
+<script src="motore.js?v=2"></script>
+<script src="../js/minigiochi.js?v=20"></script>
+<script src="../js/taccuino.js?v=20"></script>
+</body>
+</html>

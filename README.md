@@ -15,8 +15,8 @@ La stessa storia del capitolo 1, giocata in un altro modo:
 
 1. Wittenberg e la strada per Jüterbog sono una mappa unica, vista dall'alto in diagonale.
 2. Lena cammina libera: tocca il terreno, oppure usa le frecce o WASD.
-3. I personaggi girano per la città e ogni tanto parlano da soli.
-4. Si parla per parole chiave: scrivi una parola (nome, lavoro, notizie, indulgenza…) o tocca una parola proposta.
+3. I personaggi girano per la città. Sopra di loro non ci sono scritte: il pulsante «Mostra» segna per un momento persone e oggetti con un anello oro.
+4. Si parla toccando le persone, oppure scrivendo una parola (nome, lavoro, notizie, indulgenza…).
 5. Ci sono abitanti nuovi: il mercante Kunz, la guardia Ulrich, lo studente Peter, la pellegrina Margarethe, lo scrivano della cassa e il contadino Gregor.
 6. Il tetto sparisce quando Lena entra in una casa.
 7. Il «Diario» tiene tutto quello che si è detto. La «Borsa» mostra gli oggetti.

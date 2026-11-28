@@ -375,6 +375,8 @@ function aggiornaPersona(p, dt, ora) {
       }
     }
   }
+  // Le frasi da sole sopra la testa non si mostrano più (niente scritte sopra le persone).
+  return;
   // Ogni tanto dice qualcosa, se Lena è vicina.
   if (ora > p.prossimaFrase) {
     p.prossimaFrase = ora + 9000 + Math.random() * 14000;
@@ -646,6 +648,9 @@ function dici(parola) {
 
 /* Parole da toccare, per chi gioca sul telefono. */
 function mostraArgomenti() {
+  // Niente parole da toccare sotto il dialogo: si parla toccando le persone o scrivendo.
+  nascondiArgomenti();
+  return;
   const box = $('argomenti');
   const p = interlocutorePer();
   if (!p || sceltaInSospeso()) { nascondiArgomenti(); return; }
@@ -836,8 +841,9 @@ function disegna(ora) {
     if (d.tipo === 'muro') disegnaMuro(d.x, d.y, d.m, R, d.basso);
     else if (d.tipo === 'arco') arco(ctx, d.x, d.y, d.asse, d.casa);
     else if (d.tipo === 'prop') {
-      disegnaProp(ctx, d.ref, t);
-      if (d.ref.ogg) bersagli.push({ tipo: 'prop', ref: d.ref, r: d.r });
+      const hp = disegnaProp(ctx, d.ref, t) || 30;
+      // Zona da toccare: alta quanto l'oggetto disegnato, non quanto il rettangolo per l'ordine.
+      if (d.ref.ogg) bersagli.push({ tipo: 'prop', ref: d.ref, r: [d.r[0], P(d.ref.x, d.ref.y)[1] - hp, d.r[2], d.r[3]] });
     } else if (d.tipo === 'persona') disegnaPersona(d.ref, t, ora);
     else if (d.tipo === 'lena') disegnaLena(ora);
     else if (d.tipo === 'tetto') { disegnaTetto(ctx, d.ref); d.ref.fumoOra = ora; }
@@ -1105,8 +1111,8 @@ function testi(ora, k) {
     if (!p.visibile) continue;
     const H = 84 * (p.alto || 1) + (p.z || 0);
     const [sx, sy] = sch(...P(...dove(p), H));
-    if (nomi || sopra === p) scrivi(p.nome, sx, sy, '#e2c25a', maxW);
-    if (p.fumetto && ora < p.fumetto.fino) scrivi(p.fumetto.testo, sx, sy - ((nomi || sopra === p) ? 19 * dpr : 0), '#f3eee2', maxW);
+    // Niente scritte sopra le persone: «Mostra» le segna solo con l'anello oro a terra.
+    void sx; void sy;
   }
   if (nomi || sopra) {
     const og = [...mappa.props.filter(p => p.ogg && attivo(p)), ...mappa.pareti.filter(p => p.ogg), ...mappa.porte];
@@ -1120,12 +1126,8 @@ function testi(ora, k) {
       ctx.save(); ctx.setTransform(k, 0, 0, k, -camera.x * k, -camera.y * k);
       for (let y = p.y; y < p.y + (p.d || 1); y++) for (let x = p.x; x < p.x + (p.w || 1); x++) poli(ctx, [P(x, y), P(x + 1, y), P(x + 1, y + 1), P(x, y + 1)], 'rgba(201,162,39,.18)', ORO, 1.4);
       ctx.restore();
-      scrivi(o.nome, sx, sy, '#e2c25a', maxW);
+      void sx; void sy;   // niente nome scritto: il riquadro oro basta
     }
-  }
-  if (lena.fumetto && ora < lena.fumetto.fino) {
-    const [sx, sy] = sch(...P(stato.x, stato.y, 88));
-    scrivi(lena.fumetto.testo, sx, sy, '#ffffff', maxW);
   }
 }
 

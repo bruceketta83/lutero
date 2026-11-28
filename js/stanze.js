@@ -208,10 +208,12 @@ const STANZE = {
       {
         id: 'mercato', etichetta: '⟵ Mercato', x: 8, y: 214, vaiA: 40, verso: 'mercato', arrivo: 345,
         aperta: () => flag('risma'),
-        chiusa: [
-          'Prima devo sentire cosa vuole il Mastro. Sta borbottando da un\'ora.',
-          'Non posso uscire senza il permesso di Mastro Grunenberg.',
-        ],
+        get chiusa() {
+          // Dopo il compito: Lena deve ancora prendere la risma.
+          return flag('compito')
+            ? ['Prima prendo la risma per il dottor Martin. Le risme sono vicino alla lampada.', 'Senza la carta il Mastro non mi lascia uscire. La risma è vicino alla lampada.']
+            : ['Prima devo sentire cosa vuole il Mastro. Sta borbottando da un\'ora.', 'Non posso uscire senza il permesso di Mastro Grunenberg.'];
+        },
       },
     ],
   },

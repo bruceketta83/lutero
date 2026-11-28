@@ -4,7 +4,7 @@
 const TEXTURE = {
   suoli: ['ciottoli', 'terra', 'erba', 'campo', 'legno', 'pietra'],
   muri: ['pietra', 'scuro', 'intonaco', 'mura'],
-  tetti: ['tegole'],
+  tetti: ['tegole', 'ardesia', 'paglia', 'scandole'],
   oggetti: [],
   abitanti: [],
 };

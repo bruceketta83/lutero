@@ -464,10 +464,11 @@ function spriteCasa(v, R, o) {
 
 /* ---------- Tetti ---------- */
 const TETTI = {
-  tegole: { falda: '#3a3631', scuro: '#2a2723', righe: '#1d1b18' },
-  ardesia: { falda: '#33353a', scuro: '#25272b', righe: '#16171a' },
-  paglia: { falda: '#6e6553', scuro: '#57503f', righe: '#3e382c' },
-  scandole: { falda: '#5a544a', scuro: '#46413a', righe: '#2a2620', tacche: true },
+  // velo: un tono sopra la texture, così i tipi di tetto si distinguono anche da lontano.
+  tegole: { falda: '#3a3631', scuro: '#2a2723', righe: '#1d1b18', velo: null },
+  ardesia: { falda: '#33353a', scuro: '#25272b', righe: '#16171a', velo: 'rgba(16,18,24,.42)' },
+  paglia: { falda: '#6e6553', scuro: '#57503f', righe: '#3e382c', velo: 'rgba(150,128,84,.22)' },
+  scandole: { falda: '#5a544a', scuro: '#46413a', righe: '#2a2620', tacche: true, velo: 'rgba(92,72,48,.2)' },
 };
 function disegnaTetto(c, t) {
   const T = TETTI[t.tipo] || TETTI.tegole;
@@ -491,6 +492,7 @@ function disegnaTetto(c, t) {
       pat.setTransform(new DOMMatrix([U[0] / S, U[1] / S, V[0] / S, V[1] / S, a[0], a[1]]));
       c.save(); ritaglia(c, [a, b, R1, R0]);
       c.fillStyle = pat; c.fill();
+      if (T.velo) poli(c, [a, b, R1, R0], T.velo, null);
       if (col === T.scuro) poli(c, [a, b, R1, R0], 'rgba(0,0,0,.28)', null);
       c.restore();
       poli(c, [a, b, R1, R0], null, INK, 1.2);

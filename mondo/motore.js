@@ -228,6 +228,18 @@ function preparaMappa(m) {
   for (const p of m.porte) m.portaA[p.y * m.w + p.x] = p;
   for (const v of m.varchi) for (const [x, y] of v.caselle) m.varcoA[y * m.w + x] = v;
   for (const p of m.pareti) { p.zonaOgg = p.ogg ? p.ogg.split(':')[0] : null; m.pareteA[p.y * m.w + p.x] = p; }
+  // Case a due piani: per ogni muro, il piano terra e le facce sulla strada (dove il piano sporge).
+  m.casaA = new Array(N).fill(null);
+  for (const e of m.edifici || []) {
+    if (e.piani !== 2) continue;
+    for (let y = e.y0; y <= e.y1; y++) for (let x = e.x0; x <= e.x1; x++) {
+      if (x !== e.x0 && x !== e.x1 && y !== e.y0 && y !== e.y1) continue;
+      const i = y * m.w + x;
+      const prima = m.casaA[i];
+      m.casaA[i] = { terra: e.terra, sx: y === e.y1 || !!prima?.sx, dx: x === e.x1 || !!prima?.dx, h1: CASA.h1, h: CASA.h1 + CASA.h2 };
+    }
+  }
+  for (const v of m.varchi) for (const [x, y] of v.caselle) { const c = m.casaA[y * m.w + x]; if (c) v.casa = c; }
   m.pronta = true;
 }
 
@@ -741,7 +753,8 @@ function disegna(ora) {
     if (!m || m === 'staccionata') continue;
     const [sx, sy] = P(x, y);
     if (!visibile(sx, sy)) continue;
-    ombraBlocco(ctx, x, y, 1, 1, basso(x, y) ? 0.25 : 1);
+    const casa = mappa.casaA[idx(x, y)];
+    ombraBlocco(ctx, x, y, 1, 1, basso(x, y) ? 0.25 : (casa ? 1.6 : 1));
   }
   for (const p of mappa.props) if (OGGETTI_OMBRA.has(p.tipo) && attivo(p) && visibile(...P(p.x, p.y))) ombraBlocco(ctx, p.x + 0.1, p.y + 0.1, p.w - 0.2, p.d - 0.2, 0.6);
   ctx.fillStyle = 'rgba(0,0,0,.24)'; ctx.fill();
@@ -768,7 +781,7 @@ function disegna(ora) {
     const [sx, sy] = P(x, y);
     if (!visibile(sx, sy)) continue;
     const b = m !== 'staccionata' && basso(x, y);
-    const h = m === 'staccionata' ? 24 : (b ? 12 : MURI[m].h);
+    const h = m === 'staccionata' ? 24 : (b ? 12 : (mappa.casaA[idx(x, y)] ? CASA.h1 + CASA.h2 + 8 : MURI[m].h));
     roba.push({ tipo: 'muro', x, y, m, basso: b, x0: x, y0: y, x1: x + 1, y1: y + 1, r: rettangolo(x, y, x + 1, y + 1, h), k: x + y });
   }
   for (const v of mappa.varchi) if (v.arco) for (const [x, y] of v.caselle) {
@@ -776,7 +789,7 @@ function disegna(ora) {
     const [sx, sy] = P(x, y);
     if (!visibile(sx, sy)) continue;
     const box = v.arco === 'x' ? [x, y + 0.45, x + 1, y + 0.55] : [x + 0.45, y, x + 0.55, y + 1];
-    roba.push({ tipo: 'arco', x, y, asse: v.arco, x0: box[0], y0: box[1], x1: box[2], y1: box[3], r: rettangolo(x, y, x + 1, y + 1, WH + 8), k: x + y + 0.5 });
+    roba.push({ tipo: 'arco', x, y, asse: v.arco, x0: box[0], y0: box[1], x1: box[2], y1: box[3], r: rettangolo(x, y, x + 1, y + 1, (v.casa ? v.casa.h : WH) + 8), k: x + y + 0.5, casa: v.casa });
   }
   for (const p of mappa.props) {
     if (p.piatto || !attivo(p)) continue;
@@ -798,14 +811,20 @@ function disegna(ora) {
   roba.push(lenaD);
   for (const tt of mappa.tetti) {
     if (tettoNascosto(tt)) continue;
-    const r = rettangolo(tt.x0, tt.y0, tt.x1 + 1, tt.y1 + 1, (MURI[tt.muri] || MURI.pietra).h + 90);
+    const r = rettangolo(tt.x0, tt.y0, tt.x1 + 1, tt.y1 + 1, (tt.piani === 2 ? CASA.h1 + CASA.h2 : (MURI[tt.muri] || MURI.pietra).h) + 125);
     if (r[2] < vx0 || r[0] > vx1 || r[3] < vy0 || r[1] > vy1) continue;
     roba.push({ tipo: 'tetto', ref: tt, x0: tt.x0, y0: tt.y0, x1: tt.x1 + 1, y1: tt.y1 + 1, r, k: tt.x1 + tt.y1 + 2, dentro: true });
   }
   // Un tetto copre tutto quello che sta sotto, dentro la casa.
   for (const d of roba) if (d.tipo !== 'tetto') d.dentro = false;
   const ordinati = ordina(roba);
-  const davanti = (d) => d !== lenaD && d.tipo !== 'persona' &&
+  // Dentro una casa: i tetti delle case davanti che coprono la stanza diventano trasparenti.
+  const qui = casa[0];
+  const rQui = qui ? rettangolo(qui.x0, qui.y0, qui.x1 + 1, qui.y1 + 1, 0) : null;
+  const copreLaStanza = (d) => qui && d.tipo === 'tetto' && !casa.includes(d.ref) &&
+    !(d.x1 <= qui.x0 || d.y1 <= qui.y0) &&
+    !(d.r[2] <= rQui[0] || rQui[2] <= d.r[0] || d.r[3] <= rQui[1] || rQui[3] <= d.r[1]);
+  const davanti = (d) => copreLaStanza(d) || d !== lenaD && d.tipo !== 'persona' &&
     !(d.x1 <= lenaD.x0 + 1e-3 || d.y1 <= lenaD.y0 + 1e-3) &&
     (lenaD.x1 <= d.x0 + 1e-3 || lenaD.y1 <= d.y0 + 1e-3 || d.tipo === 'tetto') &&
     !(d.r[2] <= lenaD.r[0] || lenaD.r[2] <= d.r[0] || d.r[3] <= lenaD.r[1] || lenaD.r[3] <= d.r[1]);
@@ -815,7 +834,7 @@ function disegna(ora) {
     const trasparente = davanti(d);
     if (trasparente) ctx.globalAlpha = d.tipo === 'tetto' ? 0.25 : 0.38;
     if (d.tipo === 'muro') disegnaMuro(d.x, d.y, d.m, R, d.basso);
-    else if (d.tipo === 'arco') arco(ctx, d.x, d.y, d.asse);
+    else if (d.tipo === 'arco') arco(ctx, d.x, d.y, d.asse, d.casa);
     else if (d.tipo === 'prop') {
       disegnaProp(ctx, d.ref, t);
       if (d.ref.ogg) bersagli.push({ tipo: 'prop', ref: d.ref, r: d.r });
@@ -857,9 +876,17 @@ function disegnaMuro(x, y, m, R, basso) {
     staccionata(ctx, x, y, lungoX && !(mappa.muro[idx(x, y - 1)] === 'staccionata' && mappa.muro[idx(x, y + 1)] === 'staccionata'));
     return;
   }
-  const sp = spriteMuro(m, varianteMuro(m, x, y), R, basso);
   const [sx, sy] = P(x, y);
-  ctx.drawImage(sp.cv, sx - TW / 2 - 1, sy - sp.h - 1, TW + 2, TH + sp.h + 2);
+  const casa = mappa.casaA[idx(x, y)];
+  let sp;
+  if (casa && !basso) {
+    sp = spriteCasa(hash(x, y) % 9, R, { terra: casa.terra, sx: casa.sx, dx: casa.dx, deco: !!(mappa.pareteA[idx(x, y)] || mappa.portaA[idx(x, y)]) });
+    ctx.drawImage(sp.cv, sx - TW / 2 - sp.pad, sy - sp.h - sp.pad, TW + sp.pad * 2, TH + sp.h + sp.pad * 2);
+    sp = { h: casa.h1 };   // le decorazioni (porte, insegne, finestre) vanno sul piano terra
+  } else {
+    sp = spriteMuro(casa && casa.terra === 'pietra' ? 'pietra' : m, varianteMuro(m, x, y), R, basso);
+    ctx.drawImage(sp.cv, sx - TW / 2 - 1, sy - sp.h - 1, TW + 2, TH + sp.h + 2);
+  }
   const pa = mappa.pareteA[idx(x, y)];
   const po = mappa.portaA[idx(x, y)];
   if (basso) {

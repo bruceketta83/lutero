@@ -150,6 +150,14 @@ straight across the image, rough and uneven, a little darker and rotten in place
 ```
 `python3 tools/texture_mondo.py tetto paglia originali/mondo/paglia.png`
 
+**13b. `scandole.png` — Scandole di legno** (case povere, vedi GRAFICA.md, sezione 8)
+```
+Roof of split wooden shingles seen from above, in straight overlapping rows that
+run straight across the image. Grey weathered wood, some shingles cracked,
+curled or missing, a little moss.
+```
+`python3 tools/texture_mondo.py tetto scandole originali/mondo/scandole.png`
+
 ## Oggetti
 
 L'immagine poggia sull'angolo davanti della sua base. Disegna l'oggetto intero, ruotato di 45°.

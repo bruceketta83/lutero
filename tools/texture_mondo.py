@@ -7,6 +7,8 @@ Uso:
   python3 tools/texture_mondo.py oggetto pozzo originali/mondo/pozzo.png
   python3 tools/texture_mondo.py abitante kunz originali/personaggi/kunz.jpg
   python3 tools/texture_mondo.py elenco          (riscrive solo mondo/texture.js)
+  python3 tools/texture_mondo.py suolo terra originali/mondo/terra.jpg --scurisci 30
+                                                 (più scura di 30 livelli di grigio, su 255)
 
 Texture (suolo, muro, tetto):
   1. taglia al quadrato centrale e porta a 512 × 512;
@@ -29,7 +31,7 @@ sys.path.insert(0, QUI)
 NOMI = {
     'suolo': ['ciottoli', 'terra', 'erba', 'campo', 'legno', 'pietra'],
     'muro': ['pietra', 'scuro', 'intonaco', 'mura'],
-    'tetto': ['tegole', 'ardesia', 'paglia'],
+    'tetto': ['tegole', 'ardesia', 'paglia', 'scandole'],
     'oggetto': ['torchio', 'casse', 'tavolo-mazzi', 'stendino', 'lampada', 'risme', 'botte', 'cesto', 'pozzo',
                 'bancarella', 'bacheca', 'albero', 'legna', 'panca', 'scaffale', 'scrittoio', 'tavolino-candela',
                 'leggio', 'scaffale-reliquie', 'croce-argento', 'candelabro', 'teca', 'scrigno', 'tavolo-libro',
@@ -50,7 +52,7 @@ def ripetibile(a):
     return a * w + spostata * (1 - w)
 
 
-def texture(tipo, nome, src):
+def texture(tipo, nome, src, scurisci=0):
     im = Image.open(src).convert('L')
     lato = min(im.size)
     im = im.crop(((im.width - lato) // 2, (im.height - lato) // 2, (im.width + lato) // 2, (im.height + lato) // 2))
@@ -64,6 +66,9 @@ def texture(tipo, nome, src):
         corr = np.clip(media, *obiettivo) - media
         a = a + corr
         print(f'  luminosità media {media:.0f}: corretta di {corr:+.0f} (valori buoni {obiettivo[0]}–{obiettivo[1]})')
+    if scurisci:
+        a = a - scurisci
+        print(f'  più scura di {scurisci} (luminosità media {a.mean():.0f})')
     out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'L').convert('RGB')
     dst = os.path.join(RADICE, 'img', 'mondo', f'{tipo}-{nome}.webp')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -117,6 +122,11 @@ def main(args):
     if args[:1] == ['elenco']:
         elenco()
         return
+    scurisci = 0
+    if '--scurisci' in args:
+        i = args.index('--scurisci')
+        scurisci = int(args[i + 1])
+        args = args[:i] + args[i + 2:]
     if len(args) != 3:
         print(__doc__)
         sys.exit(1)
@@ -129,7 +139,7 @@ def main(args):
         if nome not in NOMI[tipo]:
             sys.exit(f'Nome sconosciuto per {tipo}: {nome}. Nomi validi: {", ".join(NOMI[tipo])}')
         print(f'{tipo} {nome}: {src}')
-        oggetto(nome, src) if tipo == 'oggetto' else texture(tipo, nome, src)
+        oggetto(nome, src) if tipo == 'oggetto' else texture(tipo, nome, src, scurisci)
     else:
         sys.exit(f'Tipo sconosciuto: {tipo}. Tipi validi: suolo, muro, tetto, oggetto, abitante, elenco')
     elenco()

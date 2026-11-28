@@ -126,8 +126,8 @@ const SUOLI = {
   ciottoli: '#a19b8f', terra: '#6f685e', erba: '#7d7b6e', campo: '#5e574d', legno: '#8b7e6a', pietra: '#918c82',
 };
 const cacheSuoli = {};
-/* Con una texture: una texture copre 4 × 4 caselle. Senza: 8 varianti, con crepe, pozzanghere, sassi. */
-const varianteSuolo = (tipo, x, y) => TEX['suolo-' + tipo] ? (x & 3) + ((y & 3) << 2) : hash(x, y) % 8;
+/* Con una texture: una texture copre 2 × 2 caselle. Senza: 8 varianti, con crepe, pozzanghere, sassi. */
+const varianteSuolo = (tipo, x, y) => TEX['suolo-' + tipo] ? (x & 1) + ((y & 1) << 1) : hash(x, y) % 8;
 function spriteSuolo(tipo, v, R) {
   const k = `${tipo}:${v}:${R}:${TEX['suolo-' + tipo] ? 1 : 0}`;
   if (cacheSuoli[k]) return cacheSuoli[k];
@@ -143,8 +143,10 @@ function spriteSuolo(tipo, v, R) {
   ritaglia(c, rombo);
   const tex = TEX['suolo-' + tipo];
   if (tex) {
-    const ox = v & 3, oy = v >> 2;
-    suPiano(c, tex, [4 * TW / 2, 4 * TH / 2], [-4 * TW / 2, 4 * TH / 2], [(oy - ox) * TW / 2, -(ox + oy) * TH / 2]);
+    const ox = v & 1, oy = v >> 1;
+    suPiano(c, tex, [2 * TW / 2, 2 * TH / 2], [-2 * TW / 2, 2 * TH / 2], [(oy - ox) * TW / 2, -(ox + oy) * TH / 2]);
+    // Un velo del colore del suolo: meno contrasto, così le persone si vedono bene.
+    poli(c, rombo, SUOLI[tipo] + '40', null);
     c.restore();
     cacheSuoli[k] = { cv, pad };
     return cacheSuoli[k];
@@ -223,6 +225,7 @@ const MURI = {
   graticcio: { h: WH, top: '#2c2620', sx: '#d6cfbf', dx: '#bdb6a6', travi: '#2c2620' },
 };
 const cacheMuri = {};
+const varianteMuro = (tipo, x, y) => TEX['muro-' + (tipo === 'graticcio' ? 'intonaco' : tipo)] ? hash(x, y) % 9 : hash(x, y) % 2;
 /* basso = muro tagliato: quando Lena è dentro una casa, i muri davanti non coprono la stanza. */
 function spriteMuro(tipo, v, R, basso = false) {
   const tex = TEX['muro-' + (tipo === 'graticcio' ? 'intonaco' : tipo)];
@@ -240,11 +243,12 @@ function spriteMuro(tipo, v, R, basso = false) {
   const fDx = [q(1, 0, h), q(1, 1, h), q(1, 1, 0), q(1, 0, 0)];
   poli(c, fSx, M.sx, null); poli(c, fDx, M.dx, null);
   if (tex) {
-    // Texture sulle due facce: un quadrato della texture = una casella di larghezza, 64 di altezza.
-    const alto = 64;
+    // Texture sulle due facce: la texture copre 3 caselle di larghezza e 3 altezze di muro.
+    // Ogni casella ne mostra un pezzo diverso (v da 0 a 8), così le macchie non si ripetono.
+    const alto = 64, i = v % 3, j = Math.floor(v / 3) % 3;
     for (const [f, U, O, ombra] of [[fSx, [TW / 2, TH / 2], [-TW / 2, TH / 2], 0], [fDx, [-TW / 2, TH / 2], [TW / 2, TH / 2], 0.22]]) {
       c.save(); ritaglia(c, f);
-      suPiano(c, tex, U, [0, alto], [O[0], O[1] - alto]);
+      suPiano(c, tex, [U[0] * 3, U[1] * 3], [0, alto * 3], [O[0] - i * U[0], O[1] - alto - j * alto]);
       if (ombra) poli(c, f, `rgba(0,0,0,${ombra})`, null);
       c.restore();
     }
@@ -339,12 +343,119 @@ function decorazione(c, x, y, faccia, tipo, h = WH) {
 }
 
 /* Arco sopra un varco aperto in un muro. asse: 'x' muro in fila lungo x, 'y' lungo y. */
-function arco(c, x, y, asse) {
+function arco(c, x, y, asse, casa) {
+  const hp = casa ? casa.h1 : WH;          // altezza del passaggio
   const a = asse === 'x' ? P(x, y + 0.5) : P(x + 0.5, y);
   const b = asse === 'x' ? P(x + 1, y + 0.5) : P(x + 0.5, y + 1);
-  linea(c, a, [a[0], a[1] - WH], '#2c2620', 4);
-  linea(c, b, [b[0], b[1] - WH], '#2c2620', 4);
-  poli(c, [[a[0], a[1] - WH - 6], [b[0], b[1] - WH - 6], [b[0], b[1] - WH + 2], [a[0], a[1] - WH + 2]], '#3a3229', INK, 1);
+  linea(c, a, [a[0], a[1] - hp], '#2c2620', 4);
+  linea(c, b, [b[0], b[1] - hp], '#2c2620', 4);
+  poli(c, [[a[0], a[1] - hp - 6], [b[0], b[1] - hp - 6], [b[0], b[1] - hp + 2], [a[0], a[1] - hp + 2]], '#3a3229', INK, 1);
+  if (casa) {
+    // Il piano di sopra continua sopra la porta: niente buco nella facciata.
+    const j = CASA.J;
+    const w = asse === 'x' ? [x, y + 0.45, 1, 0.55 + j] : [x + 0.45, y, 0.55 + j, 1];
+    scatola(c, w[0], w[1], w[2], w[3], casa.h - hp, hp, ['#2c2620', '#d2cbbb', '#bab3a3']);
+    const f = asse === 'x' ? suFacciaSx(x, y + 1 + j, 1, hp, casa.h - hp) : suFacciaDx(x + 1 + j, y, 1, hp, casa.h - hp);
+    for (const u of [0.02, 0.5, 0.98]) linea(c, f(u, 0), f(u, 1), '#2c2620', 2.4);
+    linea(c, f(0, 0.04), f(1, 0.04), '#2c2620', 2.6);
+    linea(c, f(0, 0.97), f(1, 0.97), '#2c2620', 2.4);
+  }
+}
+
+/* ---------- Case a due piani (Germania centrale, verso il 1500) ----------
+   Piano terra in muratura (intonaco o pietra), piano di sopra a graticcio che sporge
+   un poco sulla strada, con travi fitte, rinforzi a «Mann» e finestre piccole con imposte.
+   Fonti e limiti: GRAFICA.md, sezione 8. */
+const CASA = { h1: 46, h2: 46, J: 0.1 };
+const cacheCase = {};
+function spriteCasa(v, R, o) {
+  // o: { terra: 'intonaco' | 'pietra', sx, dx (facce sulla strada: il piano sporge), deco (c'è una decorazione) }
+  const k = `${v}:${R}:${o.terra}:${o.sx ? 1 : 0}${o.dx ? 1 : 0}${o.deco ? 1 : 0}:${TEX['muro-intonaco'] ? 1 : 0}`;
+  if (cacheCase[k]) return cacheCase[k];
+  const { h1, h2, J } = CASA, H = h1 + h2, pad = 10;
+  const cv = document.createElement('canvas');
+  cv.width = Math.ceil((TW + pad * 2) * R); cv.height = Math.ceil((TH + H + pad * 2) * R);
+  const c = cv.getContext('2d');
+  c.scale(R, R); c.translate(pad + TW / 2, pad + H);
+  const tex = TEX['muro-intonaco'];
+  const pietra = o.terra === 'pietra';
+  const conTexture = (f, U, O, alto, ombra) => {
+    if (!tex) return;
+    c.save(); ritaglia(c, f);
+    const i = v % 3;
+    suPiano(c, tex, [U[0] * 3, U[1] * 3], [0, 64 * 3], [O[0] - i * U[0], O[1] - alto - (Math.floor(v / 3) % 3) * 64]);
+    if (ombra) poli(c, f, `rgba(0,0,0,${ombra})`, null);
+    c.restore();
+  };
+  // 1. Piano terra.
+  const tSx = [P(0, 1, h1), P(1, 1, h1), P(1, 1, 0), P(0, 1, 0)];
+  const tDx = [P(1, 0, h1), P(1, 1, h1), P(1, 1, 0), P(1, 0, 0)];
+  const colT = pietra ? ['#8c867b', '#6f6a61'] : ['#d2cbbb', '#bab3a3'];
+  poli(c, tSx, colT[0], null); poli(c, tDx, colT[1], null);
+  if (!pietra) { conTexture(tSx, [TW / 2, TH / 2], [-TW / 2, TH / 2], h1, 0); conTexture(tDx, [-TW / 2, TH / 2], [TW / 2, TH / 2], h1, 0.22); }
+  else {
+    for (const [f, pt] of [[tSx, (u, z) => P(u, 1, z)], [tDx, (u, z) => P(1, u, z)]]) {
+      for (let i = 1; i < 5; i++) linea(c, pt(0, i * h1 / 5), pt(1, i * h1 / 5), '#4e4a43', 0.7);
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) { const u = (j + (i % 2 ? 0.25 : 0.75)) / 2; linea(c, pt(u, i * h1 / 5), pt(u, (i + 1) * h1 / 5), '#4e4a43', 0.6); }
+      void f;
+    }
+  }
+  // Zoccolo scuro (umidità e fango della strada).
+  poli(c, [P(0, 1, 6), P(1, 1, 6), P(1, 1, 0), P(0, 1, 0)], 'rgba(40,34,28,.35)', null);
+  poli(c, [P(1, 0, 6), P(1, 1, 6), P(1, 1, 0), P(1, 0, 0)], 'rgba(40,34,28,.35)', null);
+  // Piano terra: una porta o una finestrella sulle facce della strada.
+  if (!o.deco) {
+    if (o.sx && v % 7 === 3) {
+      const f = suFacciaSx(0, 1, 1, 0, h1);
+      poli(c, [f(0.28, 0), f(0.72, 0), f(0.72, 0.78), f(0.5, 0.9), f(0.28, 0.78)], '#3a2d20', INK, 1.2);
+      poli(c, [f(0.22, 0), f(0.28, 0), f(0.28, 0.8), f(0.5, 0.94), f(0.72, 0.8), f(0.72, 0), f(0.78, 0), f(0.78, 0.84), f(0.5, 1), f(0.22, 0.84)], pietra ? '#a39d91' : '#9a948a', INK, 0.8);
+    } else if (o.sx && v % 3 === 2) {
+      const f = suFacciaSx(0, 1, 1, 0, h1);
+      poli(c, [f(0.38, 0.4), f(0.62, 0.4), f(0.62, 0.66), f(0.38, 0.66)], '#1e1b17', INK, 1.2);
+      linea(c, f(0.5, 0.4), f(0.5, 0.66), '#5a5248', 1);
+    }
+    if (o.dx && v % 4 === 1) {
+      const f = suFacciaDx(1, 0, 1, 0, h1);
+      poli(c, [f(0.38, 0.4), f(0.62, 0.4), f(0.62, 0.66), f(0.38, 0.66)], '#1e1b17', INK, 1.2);
+    }
+  }
+  poli(c, tSx, null, INK, 1); poli(c, tDx, null, INK, 1);
+  // 2. Piano di sopra: sporge sulle facce della strada.
+  const ax = o.dx ? J : 0, ay = o.sx ? J : 0;
+  const z0 = h1, z1 = H;
+  const uSx = [P(0, 1 + ay, z1), P(1 + ax, 1 + ay, z1), P(1 + ax, 1 + ay, z0), P(0, 1 + ay, z0)];
+  const uDx = [P(1 + ax, 0, z1), P(1 + ax, 1 + ay, z1), P(1 + ax, 1 + ay, z0), P(1 + ax, 0, z0)];
+  // Sotto lo sporto: ombra e teste delle travi.
+  if (ay) poli(c, [P(0, 1, z0), P(1 + ax, 1, z0), P(1 + ax, 1 + ay, z0), P(0, 1 + ay, z0)], '#1f1b17', INK, 0.8);
+  if (ax) poli(c, [P(1, 0, z0), P(1, 1 + ay, z0), P(1 + ax, 1 + ay, z0), P(1 + ax, 0, z0)], '#1f1b17', INK, 0.8);
+  if (ay) for (let i = 0; i < 4; i++) { const m = P((i + 0.5) / 4, 1 + ay, z0 - 2); c.fillStyle = '#2c2620'; c.fillRect(m[0] - 2, m[1] - 1, 4, 4); }
+  if (ax) for (let i = 0; i < 4; i++) { const m = P(1 + ax, (i + 0.5) / 4, z0 - 2); c.fillStyle = '#2c2620'; c.fillRect(m[0] - 2, m[1] - 1, 4, 4); }
+  poli(c, uSx, '#d6cfbf', null); poli(c, uDx, '#bdb6a6', null);
+  conTexture(uSx, [TW / 2, TH / 2], [-TW / 2 - ay * TW / 2, TH / 2 + ay * TH / 2 - z0], h2, 0);
+  conTexture(uDx, [-TW / 2, TH / 2], [TW / 2 + ax * TW / 2, TH / 2 + ax * TH / 2 - z0], h2, 0.22);
+  const travi = '#2c2620', lw = 2.4;
+  for (const [fc, sul] of [['sx', o.sx], ['dx', o.dx]]) {
+    const pt = fc === 'sx' ? (u, z) => P(u * (1 + ax), 1 + ay, z) : (u, z) => P(1 + ax, u * (1 + ay), z);
+    linea(c, pt(0, z0 + 2), pt(1, z0 + 2), travi, lw + 0.6);         // soglia
+    linea(c, pt(0, z0 + h2 * 0.36), pt(1, z0 + h2 * 0.36), travi, lw * 0.8); // traverso sotto le finestre
+    linea(c, pt(0, z1 - 1.5), pt(1, z1 - 1.5), travi, lw);
+    for (const u of [0.02, 0.5, 0.98]) linea(c, pt(u, z0), pt(u, z1), travi, lw);
+    // Rinforzi: a «Mann» (due diagonali dal montante centrale) o una sola diagonale.
+    if (v % 3 === 0) { linea(c, pt(0.5, z0 + h2 * 0.55), pt(0.06, z0 + 3), travi, lw * 0.8); linea(c, pt(0.5, z0 + h2 * 0.55), pt(0.94, z0 + 3), travi, lw * 0.8); }
+    else linea(c, pt(0.05, z0 + 3), pt(0.45, z0 + h2 * 0.34), travi, lw * 0.8);
+    // Finestra piccola con imposte, solo sulla strada.
+    if (sul && ((fc === 'sx' && v % 3 !== 0) || (fc === 'dx' && v % 3 !== 1))) {
+      const u0 = 0.6, u1 = 0.86, v0 = z0 + h2 * 0.42, v1 = z0 + h2 * 0.8;
+      poli(c, [pt(u0, v1), pt(u1, v1), pt(u1, v0), pt(u0, v0)], '#1e1b17', INK, 1);
+      linea(c, pt((u0 + u1) / 2, v0), pt((u0 + u1) / 2, v1), '#6b6357', 0.8);
+      poli(c, [pt(u0 - 0.1, v1), pt(u0, v1), pt(u0, v0), pt(u0 - 0.1, v0)], '#4a3d2f', INK, 0.7);   // imposte aperte
+      poli(c, [pt(u1, v1), pt(u1 + 0.1, v1), pt(u1 + 0.1, v0), pt(u1, v0)], '#4a3d2f', INK, 0.7);
+    }
+  }
+  poli(c, uSx, null, INK, 1); poli(c, uDx, null, INK, 1);
+  poli(c, [P(0, 0, z1), P(1 + ax, 0, z1), P(1 + ax, 1 + ay, z1), P(0, 1 + ay, z1)], '#2c2620', INK, 1);
+  cacheCase[k] = { cv, pad, h: H };
+  return cacheCase[k];
 }
 
 /* ---------- Tetti ---------- */
@@ -352,22 +463,25 @@ const TETTI = {
   tegole: { falda: '#3a3631', scuro: '#2a2723', righe: '#1d1b18' },
   ardesia: { falda: '#33353a', scuro: '#25272b', righe: '#16171a' },
   paglia: { falda: '#6e6553', scuro: '#57503f', righe: '#3e382c' },
+  scandole: { falda: '#5a544a', scuro: '#46413a', righe: '#2a2620', tacche: true },
 };
 function disegnaTetto(c, t) {
   const T = TETTI[t.tipo] || TETTI.tegole;
   const o = 0.18;
   const X0 = t.x0 - o, Y0 = t.y0 - o, X1 = t.x1 + 1 + o, Y1 = t.y1 + 1 + o;
-  const h = (MURI[t.muri] || MURI.pietra).h;
-  const lungoX = (X1 - X0) >= (Y1 - Y0);
-  const rh = Math.min(22 + Math.min(X1 - X0, Y1 - Y0) * 7, 78);
+  const h = t.piani === 2 ? CASA.h1 + CASA.h2 : (MURI[t.muri] || MURI.pietra).h;
+  const lungoX = t.colmo ? t.colmo === 'x' : (X1 - X0) >= (Y1 - Y0);
+  // Tetti ripidi, come nella Germania del tempo (circa 50–60°).
+  const rh = Math.min(30 + (lungoX ? Y1 - Y0 : X1 - X0) * 15, 110);
   const tex = TEX['tetto-' + t.tipo];
   const fascia = (a, b, R0, R1, col, n) => {
     poli(c, [a, b, R1, R0], col, INK, 1.2);
     if (tex) {
-      // Una texture = una casella lungo il colmo e un terzo della falda.
-      const lung = Math.max(1, (lungoX ? X1 - X0 : Y1 - Y0));
+      // Una texture = 2 caselle lungo il colmo e un terzo della falda.
+      const lung = Math.max(1, (lungoX ? X1 - X0 : Y1 - Y0) / 2);   // una texture = 2 caselle lungo il colmo
       const U = [(b[0] - a[0]) / lung, (b[1] - a[1]) / lung];
-      const V = [(R0[0] - a[0]) / 3, (R0[1] - a[1]) / 3];
+      const nV = Math.max(2, Math.hypot(R0[0] - a[0], R0[1] - a[1]) / 42);   // un pezzo di texture ogni 42 px di falda
+      const V = [(R0[0] - a[0]) / nV, (R0[1] - a[1]) / nV];
       const pat = c.createPattern(tex, 'repeat');
       const S = tex.naturalWidth;
       pat.setTransform(new DOMMatrix([U[0] / S, U[1] / S, V[0] / S, V[1] / S, a[0], a[1]]));
@@ -378,7 +492,17 @@ function disegnaTetto(c, t) {
       poli(c, [a, b, R1, R0], null, INK, 1.2);
       return;
     }
-    for (let i = 1; i < n; i++) { const tt = i / n; linea(c, mix(a, R0, tt), mix(b, R1, tt), T.righe, 0.7); }
+    const nn = Math.max(n, Math.round(Math.hypot(R0[0] - a[0], R0[1] - a[1]) / 9));
+    for (let i = 1; i < nn; i++) {
+      const tt = i / nn; const p0 = mix(a, R0, tt), p1 = mix(b, R1, tt);
+      linea(c, p0, p1, T.righe, 0.7);
+      if (T.tacche) {
+        // Scandole di legno: righe sfalsate.
+        const q0 = mix(a, R0, (i - 1) / nn), q1 = mix(b, R1, (i - 1) / nn);
+        const lung = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), passi = Math.max(2, Math.round(lung / 7));
+        for (let j = 0; j < passi; j++) { const u = (j + (i % 2 ? 0.25 : 0.75)) / passi; linea(c, mix(q0, q1, u), mix(p0, p1, u), T.righe, 0.5); }
+      }
+    }
   };
   // Camino sulla falda davanti: da qui esce il fumo (motore.js).
   const camino = (xc, yc, zc) => {
@@ -387,13 +511,19 @@ function disegnaTetto(c, t) {
     t.fumo = P(xc, yc, zc + 20);
   };
   const gable = t.muri === 'graticcio' ? '#cfc8b8' : (MURI[t.muri] || MURI.pietra).sx;
+  // Timpano a graticcio: travi orizzontali e una finestrella in alto.
+  const timpano = (a, b, R) => {
+    for (const tt of [0.33, 0.62]) linea(c, mix(a, R, tt), mix(b, R, tt), '#2c2620', 1.8);
+    const m = mix(mix(a, b, 0.5), R, 0.42);
+    poli(c, [[m[0] - 3, m[1] - 4], [m[0] + 3, m[1] - 2], [m[0] + 3, m[1] + 5], [m[0] - 3, m[1] + 3]], '#1e1b17', INK, 0.8);
+  };
   if (lungoX) {
     const ym = (Y0 + Y1) / 2;
     const R0 = P(X0, ym, h + rh), R1 = P(X1, ym, h + rh);
     fascia(P(X0, Y0, h), P(X1, Y0, h), R0, R1, T.scuro, 6);
     fascia(P(X0, Y1, h), P(X1, Y1, h), R0, R1, T.falda, 7);
     poli(c, [P(X1, Y0, h), P(X1, Y1, h), R1], gable, INK, 1.2);
-    if (t.muri === 'graticcio') linea(c, P(X1, ym, h), R1, '#2c2620', 2);
+    if (t.muri === 'graticcio') { linea(c, P(X1, ym, h), R1, '#2c2620', 2); timpano(P(X1, Y0, h), P(X1, Y1, h), R1); }
     linea(c, R0, R1, INK, 2);
     camino(X0 + (X1 - X0) * 0.72, ym + (Y1 - ym) * 0.35, h + rh * 0.65);
   } else {
@@ -402,7 +532,7 @@ function disegnaTetto(c, t) {
     fascia(P(X0, Y0, h), P(X0, Y1, h), R0, R1, T.scuro, 6);
     fascia(P(X1, Y0, h), P(X1, Y1, h), R0, R1, T.falda, 7);
     poli(c, [P(X0, Y1, h), P(X1, Y1, h), R1], gable, INK, 1.2);
-    if (t.muri === 'graticcio') linea(c, P(xm, Y1, h), R1, '#2c2620', 2);
+    if (t.muri === 'graticcio') { linea(c, P(xm, Y1, h), R1, '#2c2620', 2); timpano(P(X0, Y1, h), P(X1, Y1, h), R1); }
     linea(c, R0, R1, INK, 2);
     camino(xm + (X1 - xm) * 0.35, Y0 + (Y1 - Y0) * 0.72, h + rh * 0.65);
   }
@@ -873,12 +1003,12 @@ function grana(dpr) {
 /* Tratteggio per il buio: righe diagonali, come in un'incisione. */
 let righeBuio = null;
 function tratteggioBuio(dpr) {
-  const lato = Math.max(4, Math.round(7 * dpr));
+  const lato = Math.max(4, Math.round(4.5 * dpr));
   if (righeBuio && righeBuio.width === lato) return righeBuio;
   const cv = document.createElement('canvas');
   cv.width = cv.height = lato;
   const c = cv.getContext('2d');
-  c.strokeStyle = '#000'; c.lineWidth = Math.max(1, dpr * 0.9);
+  c.strokeStyle = '#000'; c.lineWidth = Math.max(1, dpr * 0.6);
   c.beginPath(); c.moveTo(-1, lato + 1); c.lineTo(lato + 1, -1); c.stroke();
   c.beginPath(); c.moveTo(-1, 1); c.lineTo(1, -1); c.moveTo(lato - 1, lato + 1); c.lineTo(lato + 1, lato - 1); c.stroke();
   righeBuio = cv;

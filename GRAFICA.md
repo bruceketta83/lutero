@@ -105,3 +105,20 @@ Gemini fatica a fare neri molto pieni. Il buio si aggiunge nel gioco, sopra lo s
 3. le fonti di luce tremolano leggermente.
 
 Così ogni stanza può cambiare luce durante la storia (per esempio di notte resta solo la candela).
+
+## 8. Le case del «Mondo» (Wittenberg, verso il 1517)
+
+Regole per le case della versione in stile gioco di ruolo online (`mondo/`). Ogni punto dice se è un fatto su Wittenberg o una ricostruzione dalla Germania centrale del tempo.
+
+| Regola | Nel gioco | Base |
+| :--- | :--- | :--- |
+| Dopo il 1486 (residenza del principe) e il 1502 (università) a Wittenberg si costruisce molto, anche in legno. | Molte case a graticcio. | Fatto su Wittenberg: scavi, [JSMV](https://journals.ub.uni-heidelberg.de/index.php/jsmv/article/view/84233/78598). |
+| Una regola della città chiede tegole e non paglia sui tetti delle case nuove e delle botteghe. Tra il 1500 e il 1550 le case dentro le mura passano da circa 390 a circa 470. | Tegole intorno al mercato; paglia e scandole solo nelle case povere verso le mura. | Fatto su Wittenberg, letto solo nel riassunto: [Springer](https://link.springer.com/chapter/10.1007/978-3-030-86600-6_4) (testo completo a pagamento). |
+| Case dei borghesi di 2 piani: piano terra in muratura, piano di sopra a graticcio che sporge un poco sulla strada. | Case a 2 piani nel centro, a 1 piano verso le mura. | Ricostruzione: case tardo gotiche della Germania centrale (per esempio Stolberg, [DDB](https://www.deutsche-digitale-bibliothek.de/item/WUSAFDXN2DXZ3JBVKE2MUTA2W77PXQPH)). |
+| Graticcio fitto: montanti ogni mezza casella, una trave per piano, rinforzi a «Mann». | Disegnato nel codice (`spriteCasa` in `mondo/disegno.js`). | Ricostruzione. |
+| Tetti molto ripidi (circa 50–60°), spesso con la punta verso la strada, lotti stretti. | File di case strette con la punta del tetto verso la piazza. | Ricostruzione. |
+| Finestre piccole con imposte di legno. Il vetro solo nelle case ricche. | Finestre piccole con imposte aperte. | Ricostruzione. |
+| I frontoni rinascimentali di pietra (Melanchthonhaus, 1536) e il municipio di oggi (dal 1522) sono posteriori al 1517. | Non ci sono. Il vecchio municipio è una casa di pietra semplice. | Fatto: [Melanchthonhaus](https://en.wikipedia.org/wiki/Melanchthonhaus_(Wittenberg)). |
+| Chiesa del Castello tardo gotica, costruita tra il 1490 e il 1511. Convento Nero costruito tra il 1504 e il 1507. | Chiesa di pietra con tetto di ardesia; convento scuro. | Fatto: [Chiesa del Castello](https://en.wikipedia.org/wiki/All_Saints%27_Church,_Wittenberg), [Lutherhaus](https://lutherstadt-wittenberg.de/en/see-discover/sights/luther-house). |
+
+Non abbiamo una veduta di Wittenberg del 1517: le prime sono del 1550 e dopo. Se troviamo una fonte migliore, cambiamo le case.

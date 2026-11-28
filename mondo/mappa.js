@@ -38,12 +38,26 @@ function muriRiga(m, x0, x1, y, tipo) { for (let x = x0; x <= x1; x++) muro(m, x
 function muriColonna(m, x, y0, y1, tipo) { for (let y = y0; y <= y1; y++) muro(m, x, y, tipo); }
 function togliMuro(m, x, y) { m.muro[_i(m, x, y)] = null; }
 
-/* Edificio: pavimento dentro, muri sul perimetro, tetto sopra. */
-function edificio(m, x0, y0, x1, y1, { muri = 'graticcio', pavimento = 'legno', tetto = 'tegole', camino = false } = {}) {
+/* Edificio: pavimento dentro, muri sul perimetro, tetto sopra.
+   piani: 1 o 2. Con 2 piani: piano terra in muratura (terra: 'intonaco' o 'pietra'),
+   piano superiore a graticcio che sporge un poco sulla strada (vedi GRAFICA.md, sezione 8).
+   colmo: 'x' o 'y' = verso del colmo del tetto ('y' = punta del tetto verso sud/la piazza). */
+function edificio(m, x0, y0, x1, y1, { muri = 'graticcio', pavimento = 'legno', tetto = 'tegole', camino = false, piani = 1, terra = 'intonaco', colmo = null } = {}) {
   riempi(m, x0, y0, x1, y1, pavimento);
   muriRiga(m, x0, x1, y0, muri); muriRiga(m, x0, x1, y1, muri);
   muriColonna(m, x0, y0, y1, muri); muriColonna(m, x1, y0, y1, muri);
-  if (tetto) m.tetti.push({ x0, y0, x1, y1, tipo: tetto, muri, camino });
+  m.edifici = m.edifici || [];
+  m.edifici.push({ x0, y0, x1, y1, muri, piani, terra });
+  if (tetto) m.tetti.push({ x0, y0, x1, y1, tipo: tetto, muri, camino, piani, colmo });
+}
+/* Fila di case strette, una accanto all'altra, con la punta del tetto verso la strada. */
+function fila(m, x0, x1, y0, y1, larghezze, opz) {
+  let x = x0;
+  larghezze.forEach((w, i) => {
+    const fine = i === larghezze.length - 1 ? x1 : x + w;
+    edificio(m, x, y0, fine, y1, { colmo: 'y', ...opz[i % opz.length] });
+    x = fine;
+  });
 }
 function prop(m, tipo, x, y, extra = {}) { m.props.push({ tipo, x, y, w: 1, d: 1, ...extra }); }
 
@@ -70,18 +84,20 @@ const WITTENBERG = (() => {
   riempi(m, 35, 16, 44, 17, 'terra');
 
   // Case a nord della piazza. La tipografia ha la porta a sud, sulla piazza.
-  edificio(m, 13, 0, 22, 6, { muri: 'pietra', pavimento: 'pietra', tetto: 'tegole' });   // municipio
-  edificio(m, 25, 0, 34, 7, { muri: 'graticcio', pavimento: 'legno', tetto: 'tegole', camino: true }); // tipografia
-  edificio(m, 36, 0, 42, 6, { muri: 'graticcio', tetto: 'paglia', camino: true });
-  edificio(m, 37, 9, 43, 14, { muri: 'graticcio', tetto: 'tegole', camino: true });
+  // Il vecchio municipio: di pietra, due piani (il municipio di oggi è costruito dal 1522).
+  edificio(m, 13, 0, 22, 6, { muri: 'pietra', pavimento: 'pietra', tetto: 'tegole', piani: 2, terra: 'pietra', colmo: 'x' });
+  // Tipografia: due piani, la punta del tetto verso la piazza.
+  edificio(m, 25, 0, 34, 7, { muri: 'graticcio', pavimento: 'legno', tetto: 'tegole', camino: true, piani: 2, colmo: 'y' });
+  fila(m, 36, 42, 0, 6, [3, 3], [{ tetto: 'tegole', piani: 2, camino: true }, { tetto: 'scandole', piani: 2 }]);
+  edificio(m, 37, 9, 43, 14, { muri: 'graticcio', tetto: 'tegole', camino: true, piani: 2, terra: 'pietra', colmo: 'x' });
 
   // Tipografia: porta aperta sulla piazza.
   togliMuro(m, 29, 7);
   m.varchi.push({ caselle: [[29, 7]], arco: 'x', uscite: { tipografia: 'mercato', mercato: 'tipografia' } });
 
   // Il Convento Nero: edificio scuro a nord, cortile chiuso da un muro.
-  edificio(m, 0, 0, 6, 6, { muri: 'scuro', pavimento: 'pietra', tetto: 'ardesia' });
-  edificio(m, 6, 0, 12, 6, { muri: 'scuro', pavimento: 'legno', tetto: 'ardesia', camino: true });
+  edificio(m, 0, 0, 6, 6, { muri: 'scuro', pavimento: 'pietra', tetto: 'tegole', colmo: 'x' });
+  edificio(m, 6, 0, 12, 6, { muri: 'scuro', pavimento: 'legno', tetto: 'tegole', camino: true, colmo: 'x' });
   riempi(m, 1, 7, 11, 20, 'erba');
   riempi(m, 6, 7, 11, 16, 'terra');
   muriColonna(m, 0, 6, 21, 'scuro');
@@ -97,10 +113,11 @@ const WITTENBERG = (() => {
   // Case tra la piazza e la Chiesa del Castello. Una sola strada, con un cancello.
   riempi(m, 0, 22, 0, 24, 'erba');
   muriColonna(m, 0, 22, 24, 'mura');
-  edificio(m, 1, 22, 10, 24, { muri: 'graticcio', tetto: 'paglia' });
-  edificio(m, 11, 22, 20, 24, { muri: 'graticcio', tetto: 'tegole', camino: true });
-  edificio(m, 23, 22, 33, 24, { muri: 'graticcio', tetto: 'tegole', camino: true });
-  edificio(m, 34, 22, 44, 24, { muri: 'graticcio', tetto: 'paglia' });
+  // Verso le mura: case povere, basse, con paglia e scandole. Verso il centro: due piani e tegole.
+  fila(m, 1, 10, 22, 24, [3, 3, 3], [{ tetto: 'paglia' }, { tetto: 'scandole' }, { tetto: 'paglia', camino: true }]);
+  fila(m, 11, 20, 22, 24, [3, 3, 3], [{ tetto: 'tegole', piani: 2, camino: true }, { tetto: 'scandole', piani: 2 }, { tetto: 'tegole', piani: 2, terra: 'pietra' }]);
+  fila(m, 23, 33, 22, 24, [3, 4, 3], [{ tetto: 'tegole', piani: 2 }, { tetto: 'tegole', piani: 2, terra: 'pietra', camino: true }, { tetto: 'scandole', piani: 2 }]);
+  fila(m, 34, 44, 22, 24, [3, 4, 3], [{ tetto: 'scandole', camino: true }, { tetto: 'paglia' }, { tetto: 'scandole' }]);
   riempi(m, 21, 22, 22, 24, 'ciottoli');
   m.varchi.push({ caselle: [[21, 23], [22, 23]], uscite: { mercato: 'chiesa', chiesa: 'mercato-da-chiesa' } });
 
@@ -108,10 +125,10 @@ const WITTENBERG = (() => {
   riempi(m, 1, 25, 44, 34, 'erba');
   riempi(m, 19, 25, 34, 34, 'ciottoli');
   riempi(m, 6, 34, 18, 34, 'terra');
-  edificio(m, 6, 25, 18, 33, { muri: 'pietra', pavimento: 'pietra', tetto: 'ardesia' });
+  edificio(m, 6, 25, 18, 33, { muri: 'pietra', pavimento: 'pietra', tetto: 'ardesia', colmo: 'x' });
   m.porte.push({ x: 18, y: 28, faccia: 'dx', fuori: 'chiesa', dentro: 'reliquie', ogg: 'chiesa:portone', uscita: 'chiesa-da-reliquie', esci: [19, 28], portone: true });
   m.porte.push({ x: 18, y: 29, faccia: 'dx', fuori: 'chiesa', dentro: 'reliquie', ogg: 'chiesa:portone', uscita: 'chiesa-da-reliquie', esci: [19, 29], portone: true });
-  edificio(m, 36, 26, 42, 31, { muri: 'graticcio', tetto: 'tegole' });
+  edificio(m, 36, 26, 42, 31, { muri: 'graticcio', tetto: 'tegole', piani: 2, terra: 'pietra', colmo: 'y', camino: true });
   // Mura della città, con la porta verso la strada di Jüterbog.
   muriColonna(m, 0, 25, 35, 'mura');
   muriColonna(m, 44, 25, 35, 'mura');
@@ -232,11 +249,10 @@ const CAMPAGNA = (() => {
 
   // Jüterbog: la piazza, il palco, la croce con lo stemma del papa.
   riempi(m, 26, 4, 47, 15, 'ciottoli');
-  edificio(m, 26, 0, 31, 3, { muri: 'graticcio', tetto: 'paglia', camino: true });
-  edificio(m, 32, 0, 37, 3, { muri: 'graticcio', tetto: 'tegole' });
-  edificio(m, 38, 0, 47, 3, { muri: 'pietra', pavimento: 'pietra', tetto: 'ardesia' });
-  edificio(m, 26, 16, 36, 19, { muri: 'graticcio', tetto: 'tegole', camino: true });
-  edificio(m, 38, 16, 47, 19, { muri: 'graticcio', tetto: 'paglia' });
+  fila(m, 26, 37, 0, 3, [3, 3, 3], [{ tetto: 'scandole', piani: 2, camino: true }, { tetto: 'tegole', piani: 2 }, { tetto: 'paglia' }]);
+  edificio(m, 38, 0, 47, 3, { muri: 'pietra', pavimento: 'pietra', tetto: 'ardesia', colmo: 'x' });
+  fila(m, 26, 36, 16, 19, [3, 4, 3], [{ tetto: 'tegole', piani: 2, camino: true }, { tetto: 'scandole', piani: 2 }, { tetto: 'paglia' }]);
+  fila(m, 38, 47, 16, 19, [3, 3, 3], [{ tetto: 'paglia' }, { tetto: 'scandole', camino: true }, { tetto: 'paglia' }]);
   muriColonna(m, 37, 16, 19, 'staccionata');
   muriColonna(m, 48, 0, 19, 'mura');
   prop(m, 'palco', 31, 4, { w: 3, d: 2 });

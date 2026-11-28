@@ -99,6 +99,7 @@ function caricaTexture(radice) {
       TEX[chiave] = i;
       for (const k in cacheSuoli) delete cacheSuoli[k];
       for (const k in cacheMuri) delete cacheMuri[k];
+      for (const k in cacheCase) delete cacheCase[k];
     };
     i.src = radice + src;
   };
@@ -370,7 +371,7 @@ const CASA = { h1: 46, h2: 46, J: 0.1 };
 const cacheCase = {};
 function spriteCasa(v, R, o) {
   // o: { terra: 'intonaco' | 'pietra', sx, dx (facce sulla strada: il piano sporge), deco (c'è una decorazione) }
-  const k = `${v}:${R}:${o.terra}:${o.sx ? 1 : 0}${o.dx ? 1 : 0}${o.deco ? 1 : 0}:${TEX['muro-intonaco'] ? 1 : 0}`;
+  const k = `${v}:${R}:${o.terra}:${o.sx ? 1 : 0}${o.dx ? 1 : 0}${o.deco ? 1 : 0}:${TEX['muro-intonaco'] ? 1 : 0}${TEX['muro-pietra'] ? 1 : 0}`;
   if (cacheCase[k]) return cacheCase[k];
   const { h1, h2, J } = CASA, H = h1 + h2, pad = 10;
   const cv = document.createElement('canvas');
@@ -379,7 +380,8 @@ function spriteCasa(v, R, o) {
   c.scale(R, R); c.translate(pad + TW / 2, pad + H);
   const tex = TEX['muro-intonaco'];
   const pietra = o.terra === 'pietra';
-  const conTexture = (f, U, O, alto, ombra) => {
+  const conTexture = (f, U, O, alto, ombra, t = tex) => {
+    const tex = t;
     if (!tex) return;
     c.save(); ritaglia(c, f);
     const i = v % 3;
@@ -392,7 +394,9 @@ function spriteCasa(v, R, o) {
   const tDx = [P(1, 0, h1), P(1, 1, h1), P(1, 1, 0), P(1, 0, 0)];
   const colT = pietra ? ['#8c867b', '#6f6a61'] : ['#d2cbbb', '#bab3a3'];
   poli(c, tSx, colT[0], null); poli(c, tDx, colT[1], null);
+  const texPietra = TEX['muro-pietra'];
   if (!pietra) { conTexture(tSx, [TW / 2, TH / 2], [-TW / 2, TH / 2], h1, 0); conTexture(tDx, [-TW / 2, TH / 2], [TW / 2, TH / 2], h1, 0.22); }
+  else if (texPietra) { conTexture(tSx, [TW / 2, TH / 2], [-TW / 2, TH / 2], h1, 0, texPietra); conTexture(tDx, [-TW / 2, TH / 2], [TW / 2, TH / 2], h1, 0.22, texPietra); }
   else {
     for (const [f, pt] of [[tSx, (u, z) => P(u, 1, z)], [tDx, (u, z) => P(1, u, z)]]) {
       for (let i = 1; i < 5; i++) linea(c, pt(0, i * h1 / 5), pt(1, i * h1 / 5), '#4e4a43', 0.7);

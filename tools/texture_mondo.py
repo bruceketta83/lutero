@@ -62,6 +62,8 @@ def texture(tipo, nome, src, scurisci=0):
     media = a.mean()
     # Un suolo troppo scuro nasconde le persone; uno troppo chiaro abbaglia sotto il buio.
     obiettivo = {'suolo': (95, 175), 'muro': (80, 200), 'tetto': (40, 120)}[tipo]
+    if (tipo, nome) == ('muro', 'scuro'):
+        obiettivo = (30, 90)   # il Convento Nero resta scuro
     if not obiettivo[0] <= media <= obiettivo[1]:
         corr = np.clip(media, *obiettivo) - media
         a = a + corr

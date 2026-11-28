@@ -104,6 +104,14 @@ def abitante(nome, src):
     from scontorna_bn import scontorna
     dst = os.path.join(RADICE, 'img', 'chars', f'{nome}.webp')
     scontorna([src], [dst])
+    # Stessa tela degli altri personaggi (GRAFICA.md, sezione 4): 560 × 720, figura alta 700,
+    # piedi a 716, figura al centro. Così il gioco la mette alla stessa scala.
+    fig = Image.open(dst).convert('RGBA')
+    fig = fig.crop(fig.getbbox())
+    fig = fig.resize((round(fig.width * 700 / fig.height), 700), Image.LANCZOS)
+    tela = Image.new('RGBA', (560, 720), (0, 0, 0, 0))
+    tela.paste(fig, ((560 - fig.width) // 2, 716 - 700), fig)
+    tela.save(dst, 'WEBP', quality=88, method=6)
     print(f'  → {os.path.relpath(dst, RADICE)}')
 
 

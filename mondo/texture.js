@@ -6,5 +6,5 @@ const TEXTURE = {
   muri: ['pietra', 'scuro', 'intonaco', 'mura'],
   tetti: ['tegole', 'ardesia', 'paglia', 'scandole'],
   oggetti: ['torchio', 'pozzo', 'bancarella', 'carro', 'croce-grande', 'cassa-offerte'],
-  abitanti: [],
+  abitanti: ['kunz', 'ulrich', 'peter', 'margarethe', 'scrivano', 'gregor'],
 };

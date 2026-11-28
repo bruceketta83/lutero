@@ -65,7 +65,7 @@ test('la storia funziona nella mappa: dalla tipografia alla missione di Lutero',
   await continua();
   expect(await page.evaluate(() => flag('compito'))).toBe(true);
   // Parole chiave: Grunenberg risponde.
-  await expect(page.locator('#argomenti button', { hasText: 'Lavoro' })).toBeVisible();
+  await expect(page.locator('#argomenti button')).toHaveCount(0);
   await page.fill('#parla-testo', 'carta');
   await page.press('#parla-testo', 'Enter');
   await expect(page.locator('#chi')).toHaveText('Mastro Grunenberg');

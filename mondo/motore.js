@@ -648,6 +648,9 @@ function dici(parola) {
 
 /* Parole da toccare, per chi gioca sul telefono. */
 function mostraArgomenti() {
+  // Niente parole da toccare sotto il dialogo: si parla toccando le persone o scrivendo.
+  nascondiArgomenti();
+  return;
   const box = $('argomenti');
   const p = interlocutorePer();
   if (!p || sceltaInSospeso()) { nascondiArgomenti(); return; }
@@ -1108,8 +1111,8 @@ function testi(ora, k) {
     if (!p.visibile) continue;
     const H = 84 * (p.alto || 1) + (p.z || 0);
     const [sx, sy] = sch(...P(...dove(p), H));
-    // Niente scritte sopra le persone: i nomi solo con «Mostra».
-    if (nomi) scrivi(p.nome, sx, sy, '#e2c25a', maxW);
+    // Niente scritte sopra le persone: «Mostra» le segna solo con l'anello oro a terra.
+    void sx; void sy;
   }
   if (nomi || sopra) {
     const og = [...mappa.props.filter(p => p.ogg && attivo(p)), ...mappa.pareti.filter(p => p.ogg), ...mappa.porte];
@@ -1123,7 +1126,7 @@ function testi(ora, k) {
       ctx.save(); ctx.setTransform(k, 0, 0, k, -camera.x * k, -camera.y * k);
       for (let y = p.y; y < p.y + (p.d || 1); y++) for (let x = p.x; x < p.x + (p.w || 1); x++) poli(ctx, [P(x, y), P(x + 1, y), P(x + 1, y + 1), P(x, y + 1)], 'rgba(201,162,39,.18)', ORO, 1.4);
       ctx.restore();
-      scrivi(o.nome, sx, sy, '#e2c25a', maxW);
+      void sx; void sy;   // niente nome scritto: il riquadro oro basta
     }
   }
 }

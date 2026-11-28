@@ -174,6 +174,7 @@ function ritratto(chi) {
   let src = null;
   if (chi === 'Lena') src = 'img/chars/lena.webp';
   else for (const s of Object.values(STANZE)) for (const p of s.personaggi || []) if (p.nome === chi) src = p.img;
+  if (!src) { const a = ABITANTI.find(q => q.nome === chi && haImmagine(q)); if (a) src = `img/chars/${a.id}.webp`; }
   if (!src) { r.hidden = true; return; }
   r.style.backgroundImage = `url("${RADICE}${src}")`;
   r.hidden = false;
@@ -317,6 +318,7 @@ function creaPersone(idMappa) {
     if (a.mappa !== idMappa) continue;
     out.push(nuovaPersona({
       ...a, alto: a.aspetto.alto || 1, z: 0, raggio: a.raggio || 0, abitante: a,
+      img: haImmagine(a) ? `img/chars/${a.id}.webp` : null,
       zona: MAPPE[idMappa].zona[a.y * MAPPE[idMappa].w + a.x], verso: a.verso || 1,
     }));
   }
@@ -463,6 +465,7 @@ function caricaMappa(id) {
   stato.idMappa = id;
   persone = creaPersone(id);
   interlocutore = null;
+  impronte.length = 0; polvere.length = 0; fumi.length = 0;
 }
 function teletrasporta(idMappa, x, y, poi) {
   stato.cammina = null;
@@ -713,15 +716,36 @@ function disegna(ora) {
   const lenaX = Math.floor(stato.x), lenaY = Math.floor(stato.y);
   const visibile = (sx, sy) => sx > vx0 && sx < vx1 && sy > vy0 && sy < vy1;
 
+  const tettoNascosto = (tt) => lenaX >= tt.x0 && lenaX <= tt.x1 && lenaY >= tt.y0 && lenaY <= tt.y1;
+  const casa = mappa.tetti.filter(tettoNascosto);
+  // Dentro una casa: i muri a sud e a est si tagliano bassi, così la stanza si vede.
+  const basso = (x, y) => casa.some(tt => (y === tt.y1 && x >= tt.x0 && x <= tt.x1) || (x === tt.x1 && y >= tt.y0 && y <= tt.y1));
+
   // 1. Suolo
   for (let y = 0; y < mappa.h; y++) for (let x = 0; x < mappa.w; x++) {
     const s = mappa.suolo[idx(x, y)];
     if (s === 'vuoto') continue;
     const [sx, sy] = P(x, y);
     if (!visibile(sx, sy)) continue;
-    const sp = spriteSuolo(s, hash(x, y) % 4, R);
+    const sp = spriteSuolo(s, varianteSuolo(s, x, y), R);
     ctx.drawImage(sp.cv, sx - TW / 2 - sp.pad, sy - sp.pad, TW + sp.pad * 2, TH + sp.pad * 2);
   }
+  // Neve di dicembre sul terreno all'aperto.
+  const neve = flag('mappa') && zonaAperta();
+  if (neve) { ctx.fillStyle = 'rgba(232,228,219,.34)'; ctx.fillRect(vx0, vy0, vx1 - vx0, vy1 - vy0); }
+  // Ombre a terra di muri e oggetti solidi (un solo tracciato: le ombre non si sommano).
+  ctx.beginPath();
+  for (let y = 0; y < mappa.h; y++) for (let x = 0; x < mappa.w; x++) {
+    const m = mappa.muro[idx(x, y)];
+    if (!m || m === 'staccionata') continue;
+    const [sx, sy] = P(x, y);
+    if (!visibile(sx, sy)) continue;
+    ombraBlocco(ctx, x, y, 1, 1, basso(x, y) ? 0.25 : 1);
+  }
+  for (const p of mappa.props) if (OGGETTI_OMBRA.has(p.tipo) && attivo(p) && visibile(...P(p.x, p.y))) ombraBlocco(ctx, p.x + 0.1, p.y + 0.1, p.w - 0.2, p.d - 0.2, 0.6);
+  ctx.fillStyle = 'rgba(0,0,0,.24)'; ctx.fill();
+  // Orme nella neve, polvere sotto i piedi.
+  orme(ora, neve);
   // Oggetti piatti (neve, foglie) e segno del tocco
   for (const p of mappa.props) if (p.piatto && attivo(p)) DISEGNI[p.tipo](ctx, p, t);
   if (segno && ora < segno.fino) {
@@ -736,10 +760,6 @@ function disegna(ora) {
     const a = P(x0, y1), b = P(x1, y0), c = P(x0, y0), d = P(x1, y1);
     return [a[0], c[1] - h, b[0], d[1]];
   };
-  const tettoNascosto = (tt) => lenaX >= tt.x0 && lenaX <= tt.x1 && lenaY >= tt.y0 && lenaY <= tt.y1;
-  const casa = mappa.tetti.filter(tettoNascosto);
-  // Dentro una casa: i muri a sud e a est si tagliano bassi, così la stanza si vede.
-  const basso = (x, y) => casa.some(tt => (y === tt.y1 && x >= tt.x0 && x <= tt.x1) || (x === tt.x1 && y >= tt.y0 && y <= tt.y1));
   for (let y = 0; y < mappa.h; y++) for (let x = 0; x < mappa.w; x++) {
     const i = idx(x, y);
     const m = mappa.muro[i];
@@ -761,7 +781,7 @@ function disegna(ora) {
     if (p.piatto || !attivo(p)) continue;
     const [sx, sy] = P(p.x, p.y);
     if (!visibile(sx, sy + 40)) continue;
-    const h = p.tipo === 'torre' ? 230 : (p.tipo.startsWith('albero') ? 135 : (p.tipo === 'croce-grande' ? 155 : (p.tipo === 'sbarra' ? 125 : 90)));
+    const h = altezzaProp(p, p.tipo === 'torre' ? 230 : (p.tipo.startsWith('albero') ? 135 : (p.tipo === 'croce-grande' ? 155 : (p.tipo === 'sbarra' ? 125 : 90))));
     const extra = p.tipo === 'sbarra' && !flag('passaggio') ? 5 : 0;
     roba.push({ tipo: 'prop', ref: p, x0: p.x, y0: p.y, x1: p.x + p.w, y1: p.y + p.d + (extra ? 0 : 0), r: rettangolo(p.x, p.y, p.x + p.w, p.y + p.d + extra, h), k: p.x + p.y + p.w + p.d });
   }
@@ -796,13 +816,14 @@ function disegna(ora) {
     if (d.tipo === 'muro') disegnaMuro(d.x, d.y, d.m, R, d.basso);
     else if (d.tipo === 'arco') arco(ctx, d.x, d.y, d.asse);
     else if (d.tipo === 'prop') {
-      DISEGNI[d.ref.tipo](ctx, d.ref, t);
+      disegnaProp(ctx, d.ref, t);
       if (d.ref.ogg) bersagli.push({ tipo: 'prop', ref: d.ref, r: d.r });
     } else if (d.tipo === 'persona') disegnaPersona(d.ref, t, ora);
     else if (d.tipo === 'lena') disegnaLena(ora);
-    else if (d.tipo === 'tetto') disegnaTetto(ctx, d.ref);
+    else if (d.tipo === 'tetto') { disegnaTetto(ctx, d.ref); d.ref.fumoOra = ora; }
     ctx.globalAlpha = 1;
   }
+  fumo(ora, dtDisegno);
   // Le persone si toccano prima degli oggetti.
   for (const p of persone) if (p.visibile) { const [sx, sy] = P(p.px, p.py); const H = 76 * (p.alto || 1) + (p.z || 0); bersagli.push({ tipo: 'persona', ref: p, r: [sx - 16, sy - H, sx + 16, sy + 6] }); }
 
@@ -810,6 +831,12 @@ function disegna(ora) {
   luci(ora, k);
   // 4. Pioggia d'autunno, neve di dicembre
   meteo(t, k);
+  // Grana della carta su tutto.
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = ctx.createPattern(grana(dpr), 'repeat');
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.restore();
   // 5. Testi sopra le teste
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   testi(ora, k);
@@ -898,8 +925,61 @@ function disegnaLena(ora) {
   const [sx, sy] = P(stato.x, stato.y);
   ombra(sx, sy);
   const c = stato.cammina;
-  const src = (c && (c.dest || c.passi.length)) ? LENA_POSE[Math.floor((ora - c.t0) / DURATA_POSA) % LENA_POSE.length] : LENA_FERMA;
+  const src = (c && (c.dest || c.passi.length)) ? LENA_POSE[Math.floor(Math.max(0, ora - c.t0) / DURATA_POSA) % LENA_POSE.length] : LENA_FERMA;
   disegnaImmagine(src, sx, sy, 80, stato.verso);
+}
+
+/* Abitanti con un'immagine fatta con Gemini (texture.js), come i personaggi della storia. */
+const haImmagine = (a) => typeof TEXTURE !== 'undefined' && (TEXTURE.abitanti || []).includes(a.id);
+
+/* Fumo dai camini. */
+const fumi = [];
+let dtDisegno = 0;
+function fumo(ora, dt) {
+  if (!ridotto()) for (const tt of mappa.tetti) {
+    if (!tt.camino || !tt.fumo || tt.fumoOra !== ora) continue;
+    if (Math.random() < dt * 2.2) fumi.push({ x: tt.fumo[0], y: tt.fumo[1], t0: ora, s: Math.random() });
+  }
+  const vento = flag('autunno') ? 14 : 7;
+  for (let i = fumi.length - 1; i >= 0; i--) {
+    const f = fumi[i], e = (ora - f.t0) / 4200;
+    if (e >= 1) { fumi.splice(i, 1); continue; }
+    const x = f.x + e * vento * 3 + Math.sin(e * 6 + f.s * 9) * 4, y = f.y - e * 70;
+    ctx.beginPath(); ctx.arc(x, y, 3 + e * 13, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,195,186,${0.32 * (1 - e)})`; ctx.fill();
+  }
+}
+
+/* Orme nella neve e polvere sulla terra, quando Lena cammina. */
+const impronte = [], polvere = [];
+let ultimaOrma = null, latoOrma = 1;
+function orme(ora, neve) {
+  const c = stato.cammina;
+  const sta = c && (c.dest || c.passi.length);
+  const suolo = mappa.suolo[idx(Math.floor(stato.x), Math.floor(stato.y))];
+  if (sta) {
+    if (!ultimaOrma || Math.hypot(stato.x - ultimaOrma[0], stato.y - ultimaOrma[1]) > 0.38) {
+      ultimaOrma = [stato.x, stato.y];
+      latoOrma = -latoOrma;
+      if (neve) impronte.push({ x: stato.x, y: stato.y, l: latoOrma, t: ora });
+      else if (!ridotto() && (suolo === 'terra' || suolo === 'campo')) polvere.push({ x: stato.x, y: stato.y, t: ora });
+      if (impronte.length > 70) impronte.shift();
+    }
+  }
+  for (const o of impronte) {
+    const e = (ora - o.t) / 16000;
+    if (e >= 1) continue;
+    const [sx, sy] = P(o.x, o.y);
+    ctx.beginPath(); ctx.ellipse(sx + o.l * 3, sy + o.l * 1, 2.4, 1.3, 0.45, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(70,64,56,${0.5 * (1 - e)})`; ctx.fill();
+  }
+  for (let i = polvere.length - 1; i >= 0; i--) {
+    const o = polvere[i], e = (ora - o.t) / 700;
+    if (e >= 1) { polvere.splice(i, 1); continue; }
+    const [sx, sy] = P(o.x, o.y);
+    ctx.beginPath(); ctx.ellipse(sx, sy - e * 4, 3 + e * 7, 1.5 + e * 3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(150,142,128,${0.28 * (1 - e)})`; ctx.fill();
+  }
 }
 
 /* Buio della zona, con le luci (lampade, candele, finestre) e la luce intorno a Lena. */
@@ -914,8 +994,13 @@ function luci(ora, k) {
   lctx.globalCompositeOperation = 'source-over';
   lctx.setTransform(1, 0, 0, 1, 0, 0);
   lctx.clearRect(0, 0, lc.width, lc.height);
-  lctx.fillStyle = `rgba(6,5,4,${buio})`;
+  // Buio: un velo scuro e sopra un tratteggio, come le ombre di un'incisione.
+  lctx.fillStyle = `rgba(6,5,4,${buio * 0.78})`;
   lctx.fillRect(0, 0, lc.width, lc.height);
+  lctx.globalAlpha = Math.min(0.85, buio * 1.15);
+  lctx.fillStyle = lctx.createPattern(tratteggioBuio(dpr), 'repeat');
+  lctx.fillRect(0, 0, lc.width, lc.height);
+  lctx.globalAlpha = 1;
   lctx.globalCompositeOperation = 'destination-out';
   const fonti = [...mappa.luci, { x: stato.x, y: stato.y, r: 3.4, forza: 0.75 }];
   for (const l of fonti) {
@@ -927,7 +1012,7 @@ function luci(ora, k) {
     lctx.save();
     lctx.translate(sx, sy); lctx.scale(1, 0.72);
     const g = lctx.createRadialGradient(0, 0, 0, 0, 0, rr);
-    const f = l.forza ?? 1;
+    const f = (l.forza ?? 1) * (l.tremola ? 0.88 + Math.sin(ora / 90 + l.x * 7) * 0.08 + Math.sin(ora / 41) * 0.04 : 1);
     g.addColorStop(0, `rgba(0,0,0,${f})`); g.addColorStop(0.55, `rgba(0,0,0,${f * 0.55})`); g.addColorStop(1, 'rgba(0,0,0,0)');
     lctx.fillStyle = g; lctx.beginPath(); lctx.arc(0, 0, rr, 0, Math.PI * 2); lctx.fill();
     lctx.restore();
@@ -1106,6 +1191,7 @@ let ultimo = 0, conta = 0;
 function ciclo(ora) {
   const dt = Math.min(0.05, (ora - (ultimo || ora)) / 1000);
   ultimo = ora;
+  dtDisegno = dt;
   passoTastiera();
   aggiornaLena(dt);
   for (const p of persone) aggiornaPersona(p, dt, ora);
@@ -1194,6 +1280,7 @@ window.addEventListener('DOMContentLoaded', () => {
   for (const s of [LENA_FERMA, ...LENA_POSE]) immagine(s);
   for (const s of Object.values(STANZE)) for (const p of s.personaggi || []) immagine(p.img);
 
+  caricaTexture(RADICE);
   cv.addEventListener('click', tocco);
   cv.addEventListener('pointermove', muoviPuntatore);
   cv.addEventListener('pointerleave', () => { sopra = null; });

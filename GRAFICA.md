@@ -72,6 +72,7 @@ File dei prompt:
 | Strumento | Cosa fa |
 | :--- | :--- |
 | `tools/scontorna_bn.py` | Toglie il fondo magenta dai personaggi in bianco e nero. Calcola il magenta pixel per pixel, quindi non resta alone viola. Lascia intatti i colori voluti (nastro azzurro, sigilli rossi). |
+| `tools/texture_mondo.py` | Prepara texture e oggetti per «Il mondo» (`mondo/`): rende le texture ripetibili, toglie il colore e il fondo magenta, aggiorna `mondo/texture.js`. Prompt in [docs/PROMPT-MONDO.md](docs/PROMPT-MONDO.md). |
 | `tools/camminata.py` | Prepara posa ferma e camminata: separa le 2 pose di ogni immagine, porta tutte le figure alla stessa altezza (700 px), allinea testa e piedi. Con `--sfondo` crea un'anteprima animata. |
 
 Esempio (Lena):

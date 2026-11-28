@@ -18,7 +18,11 @@ function rng(seed) {
   let s = (seed * 2654435761) >>> 0 || 1;
   return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
 }
-const hash = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
+const hash = (x, y) => {
+  let h = Math.imul(x, 374761393) + Math.imul(y, 668265263);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return (h ^ (h >>> 16)) >>> 0;
+};
 
 function poli(c, pts, fill, stroke = INK, lw = 1) {
   c.beginPath();
@@ -83,13 +87,49 @@ function cilindro(c, cx, cy, r, h, z, chiaro, scuro, sopra) {
   return { sx, sy, rx, ry };
 }
 
+/* ---------- Texture fatte con Gemini ----------
+   L'elenco dei file pronti è in texture.js (lo scrive tools/texture_mondo.py).
+   Se una texture manca, quella cosa resta disegnata nel codice. */
+const TEX = {};
+function caricaTexture(radice) {
+  if (typeof TEXTURE === 'undefined') return;
+  const carica = (chiave, src) => {
+    const i = new Image();
+    i.onload = () => {
+      TEX[chiave] = i;
+      for (const k in cacheSuoli) delete cacheSuoli[k];
+      for (const k in cacheMuri) delete cacheMuri[k];
+    };
+    i.src = radice + src;
+  };
+  for (const n of TEXTURE.suoli || []) carica('suolo-' + n, `img/mondo/suolo-${n}.webp`);
+  for (const n of TEXTURE.muri || []) carica('muro-' + n, `img/mondo/muro-${n}.webp`);
+  for (const n of TEXTURE.tetti || []) carica('tetto-' + n, `img/mondo/tetto-${n}.webp`);
+  for (const n of TEXTURE.oggetti || []) carica('oggetto-' + n, `img/mondo/oggetto-${n}.webp`);
+}
+/* Disegna un'immagine quadrata su un piano: (s, t) del quadrato → u·U + v·V + O sullo schermo. */
+function suPiano(c, img, U, V, O) {
+  const S = img.naturalWidth;
+  c.save();
+  c.transform(U[0] / S, U[1] / S, V[0] / S, V[1] / S, O[0], O[1]);
+  c.drawImage(img, 0, 0);
+  c.restore();
+}
+function ritaglia(c, pts) {
+  c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+  c.closePath(); c.clip();
+}
+
 /* ---------- Suoli: una piccola immagine per tipo e variante, rifatta quando cambia la scala ---------- */
 const SUOLI = {
   ciottoli: '#a19b8f', terra: '#6f685e', erba: '#7d7b6e', campo: '#5e574d', legno: '#8b7e6a', pietra: '#918c82',
 };
 const cacheSuoli = {};
+/* Con una texture: una texture copre 4 × 4 caselle. Senza: 8 varianti, con crepe, pozzanghere, sassi. */
+const varianteSuolo = (tipo, x, y) => TEX['suolo-' + tipo] ? (x & 3) + ((y & 3) << 2) : hash(x, y) % 8;
 function spriteSuolo(tipo, v, R) {
-  const k = `${tipo}:${v}:${R}`;
+  const k = `${tipo}:${v}:${R}:${TEX['suolo-' + tipo] ? 1 : 0}`;
   if (cacheSuoli[k]) return cacheSuoli[k];
   const pad = 2;
   const cv = document.createElement('canvas');
@@ -100,9 +140,30 @@ function spriteSuolo(tipo, v, R) {
   const rombo = [[0, -e], [TW / 2 + e * 2, TH / 2], [0, TH + e], [-TW / 2 - e * 2, TH / 2]];
   poli(c, rombo, SUOLI[tipo], null);
   c.save();
-  c.beginPath(); rombo.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.clip();
+  ritaglia(c, rombo);
+  const tex = TEX['suolo-' + tipo];
+  if (tex) {
+    const ox = v & 3, oy = v >> 2;
+    suPiano(c, tex, [4 * TW / 2, 4 * TH / 2], [-4 * TW / 2, 4 * TH / 2], [(oy - ox) * TW / 2, -(ox + oy) * TH / 2]);
+    c.restore();
+    cacheSuoli[k] = { cv, pad };
+    return cacheSuoli[k];
+  }
   const r = rng(v * 977 + tipo.length * 131 + 7);
   const punto = () => { const a = r(), b = r(); return P(a, b); };
+  const crepa = (col) => {
+    let [x, y] = punto(); c.beginPath(); c.moveTo(x, y);
+    for (let i = 0; i < 4; i++) { x += 3 + r() * 4; y += (r() - 0.5) * 4; c.lineTo(x, y); }
+    c.strokeStyle = col; c.lineWidth = 0.8; c.stroke();
+  };
+  const sasso = () => { const [x, y] = punto(); c.beginPath(); c.ellipse(x, y, 2.6, 1.6, 0, 0, Math.PI * 2); c.fillStyle = '#9a948a'; c.fill(); c.strokeStyle = INK; c.lineWidth = 0.6; c.stroke(); };
+  const pozza = () => {
+    const [x, y] = P(0.35 + r() * 0.3, 0.35 + r() * 0.3);
+    c.beginPath(); c.ellipse(x, y, 9 + r() * 4, 3.5 + r() * 1.5, 0, 0, Math.PI * 2);
+    c.fillStyle = '#4c473f'; c.fill(); c.strokeStyle = '#2f2b26'; c.lineWidth = 0.8; c.stroke();
+    linea(c, [x - 5, y - 1], [x + 2, y - 1.6], 'rgba(236,230,216,.45)', 0.8);
+  };
+  const paglia = () => { for (let i = 0; i < 5; i++) { const [x, y] = punto(); linea(c, [x, y], [x + 4 * (r() - 0.3), y + 1.5 * (r() - 0.5)], '#c2b796', 0.7); } };
   if (tipo === 'ciottoli') {
     for (let i = 0; i < 9; i++) {
       const [x, y] = punto();
@@ -110,6 +171,9 @@ function spriteSuolo(tipo, v, R) {
       c.fillStyle = r() < 0.5 ? '#b5afa3' : '#a8a296'; c.fill();
       c.strokeStyle = '#4a453e'; c.lineWidth = 0.7; c.stroke();
     }
+    if (v === 5) crepa('#3c3832');
+    if (v === 6) { const [x, y] = punto(); c.beginPath(); c.ellipse(x, y, 4, 2, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(60,55,48,.55)'; c.fill(); }
+    if (v === 7) paglia();
   } else if (tipo === 'terra' || tipo === 'campo') {
     c.strokeStyle = tipo === 'campo' ? '#3c362f' : '#4a443c'; c.lineWidth = 0.7;
     if (tipo === 'campo') {
@@ -121,21 +185,30 @@ function spriteSuolo(tipo, v, R) {
     }
     c.fillStyle = '#8a8378';
     for (let i = 0; i < 5; i++) { const [x, y] = punto(); c.fillRect(x, y, 1.2, 1.2); }
+    if (tipo === 'terra' && (v === 5 || v === 7)) pozza();
+    if (v === 6) { sasso(); sasso(); }
   } else if (tipo === 'erba') {
     c.strokeStyle = '#4b4a41'; c.lineWidth = 0.7;
     for (let i = 0; i < 16; i++) {
       const [x, y] = punto();
       c.beginPath(); c.moveTo(x - 1.5, y - 2.5); c.lineTo(x, y); c.lineTo(x + 1.2, y - 3); c.stroke();
     }
+    if (v === 5) { c.fillStyle = '#e6dfcf'; for (let i = 0; i < 6; i++) { const [x, y] = punto(); c.fillRect(x, y, 1.4, 1.4); } }
+    if (v === 6) sasso();
+    if (v === 7) { c.strokeStyle = '#2f2e28'; for (let i = 0; i < 8; i++) { const [x, y] = P(0.4 + r() * 0.2, 0.4 + r() * 0.2); c.beginPath(); c.moveTo(x - 2, y - 4); c.lineTo(x, y); c.lineTo(x + 2, y - 4); c.stroke(); } }
   } else if (tipo === 'legno') {
     for (let i = 1; i < 4; i++) linea(c, P(0, i / 4), P(1, i / 4), '#4b4237', 0.8);
     c.fillStyle = '#3d352c';
     for (let i = 0; i < 4; i++) { const [x, y] = P(r(), (Math.floor(r() * 4) + 0.5) / 4); c.fillRect(x, y, 1, 1); }
     for (let i = 0; i < 3; i++) { const t = (Math.floor(r() * 4) + 0.5) / 4; const u = r(); linea(c, P(u, t - 0.12), P(u, t + 0.12), '#4b4237', 0.6); }
+    if (v === 5) { const [x, y] = punto(); c.beginPath(); c.ellipse(x, y, 7, 3, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(20,16,12,.25)'; c.fill(); }
+    if (v === 6) { const [x, y] = punto(); c.beginPath(); c.ellipse(x, y, 2.2, 1.2, 0.46, 0, Math.PI * 2); c.strokeStyle = '#3d352c'; c.lineWidth = 0.8; c.stroke(); }
   } else if (tipo === 'pietra') {
     linea(c, P(0.5, 0), P(0.5, 1), '#5a554d', 0.8);
     linea(c, P(0, 0.5), P(1, 0.5), '#5a554d', 0.8);
-    c.fillStyle = 'rgba(255,255,255,.08)'; poli(c, [P(0, 0), P(0.5, 0), P(0.5, 0.5), P(0, 0.5)], 'rgba(255,255,255,.07)', null);
+    poli(c, [P(0, 0), P(0.5, 0), P(0.5, 0.5), P(0, 0.5)], 'rgba(255,255,255,.07)', null);
+    if (v === 5) crepa('#4a463f');
+    if (v === 6) { const [x, y] = P(0.5, 0.5); c.beginPath(); c.ellipse(x, y, 12, 5, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,.06)'; c.fill(); }
   }
   c.restore();
   cacheSuoli[k] = { cv, pad };
@@ -152,7 +225,8 @@ const MURI = {
 const cacheMuri = {};
 /* basso = muro tagliato: quando Lena è dentro una casa, i muri davanti non coprono la stanza. */
 function spriteMuro(tipo, v, R, basso = false) {
-  const k = `${tipo}:${v}:${R}:${basso ? 1 : 0}`;
+  const tex = TEX['muro-' + (tipo === 'graticcio' ? 'intonaco' : tipo)];
+  const k = `${tipo}:${v}:${R}:${basso ? 1 : 0}:${tex ? 1 : 0}`;
   if (cacheMuri[k]) return cacheMuri[k];
   const M = MURI[tipo];
   const h = basso ? 12 : M.h;
@@ -165,8 +239,18 @@ function spriteMuro(tipo, v, R, basso = false) {
   const fSx = [q(0, 1, h), q(1, 1, h), q(1, 1, 0), q(0, 1, 0)];
   const fDx = [q(1, 0, h), q(1, 1, h), q(1, 1, 0), q(1, 0, 0)];
   poli(c, fSx, M.sx, null); poli(c, fDx, M.dx, null);
+  if (tex) {
+    // Texture sulle due facce: un quadrato della texture = una casella di larghezza, 64 di altezza.
+    const alto = 64;
+    for (const [f, U, O, ombra] of [[fSx, [TW / 2, TH / 2], [-TW / 2, TH / 2], 0], [fDx, [-TW / 2, TH / 2], [TW / 2, TH / 2], 0.22]]) {
+      c.save(); ritaglia(c, f);
+      suPiano(c, tex, U, [0, alto], [O[0], O[1] - alto]);
+      if (ombra) poli(c, f, `rgba(0,0,0,${ombra})`, null);
+      c.restore();
+    }
+  }
   const r = rng(v * 31 + tipo.length);
-  if (M.righe && !basso) {
+  if (M.righe && !basso && !tex) {
     // Corsi di pietre sfalsati.
     for (const [x0, y0, x1, y1, f] of [[0, 1, 1, 1, 'sx'], [1, 0, 1, 1, 'dx']]) {
       const n = Math.round(h / 9);
@@ -276,9 +360,31 @@ function disegnaTetto(c, t) {
   const h = (MURI[t.muri] || MURI.pietra).h;
   const lungoX = (X1 - X0) >= (Y1 - Y0);
   const rh = Math.min(22 + Math.min(X1 - X0, Y1 - Y0) * 7, 78);
+  const tex = TEX['tetto-' + t.tipo];
   const fascia = (a, b, R0, R1, col, n) => {
     poli(c, [a, b, R1, R0], col, INK, 1.2);
+    if (tex) {
+      // Una texture = una casella lungo il colmo e un terzo della falda.
+      const lung = Math.max(1, (lungoX ? X1 - X0 : Y1 - Y0));
+      const U = [(b[0] - a[0]) / lung, (b[1] - a[1]) / lung];
+      const V = [(R0[0] - a[0]) / 3, (R0[1] - a[1]) / 3];
+      const pat = c.createPattern(tex, 'repeat');
+      const S = tex.naturalWidth;
+      pat.setTransform(new DOMMatrix([U[0] / S, U[1] / S, V[0] / S, V[1] / S, a[0], a[1]]));
+      c.save(); ritaglia(c, [a, b, R1, R0]);
+      c.fillStyle = pat; c.fill();
+      if (col === T.scuro) poli(c, [a, b, R1, R0], 'rgba(0,0,0,.28)', null);
+      c.restore();
+      poli(c, [a, b, R1, R0], null, INK, 1.2);
+      return;
+    }
     for (let i = 1; i < n; i++) { const tt = i / n; linea(c, mix(a, R0, tt), mix(b, R1, tt), T.righe, 0.7); }
+  };
+  // Camino sulla falda davanti: da qui esce il fumo (motore.js).
+  const camino = (xc, yc, zc) => {
+    if (!t.camino) return;
+    scatola(c, xc - 0.16, yc - 0.16, 0.32, 0.32, 26, zc - 8, ['#2a2622', '#6f6a61', '#55514a']);
+    t.fumo = P(xc, yc, zc + 20);
   };
   const gable = t.muri === 'graticcio' ? '#cfc8b8' : (MURI[t.muri] || MURI.pietra).sx;
   if (lungoX) {
@@ -289,6 +395,7 @@ function disegnaTetto(c, t) {
     poli(c, [P(X1, Y0, h), P(X1, Y1, h), R1], gable, INK, 1.2);
     if (t.muri === 'graticcio') linea(c, P(X1, ym, h), R1, '#2c2620', 2);
     linea(c, R0, R1, INK, 2);
+    camino(X0 + (X1 - X0) * 0.72, ym + (Y1 - ym) * 0.35, h + rh * 0.65);
   } else {
     const xm = (X0 + X1) / 2;
     const R0 = P(xm, Y0, h + rh), R1 = P(xm, Y1, h + rh);
@@ -297,6 +404,7 @@ function disegnaTetto(c, t) {
     poli(c, [P(X0, Y1, h), P(X1, Y1, h), R1], gable, INK, 1.2);
     if (t.muri === 'graticcio') linea(c, P(xm, Y1, h), R1, '#2c2620', 2);
     linea(c, R0, R1, INK, 2);
+    camino(xm + (X1 - xm) * 0.35, Y0 + (Y1 - Y0) * 0.72, h + rh * 0.65);
   }
 }
 
@@ -710,3 +818,69 @@ const DISEGNI = {
     return 76;
   },
 };
+
+/* Oggetti con un'immagine (texture.js): l'immagine poggia sull'angolo davanti della base. */
+const OGGETTI_FISSI = new Set(['sbarra', 'folla', 'albero-corvi']);   // si muovono: restano nel codice
+function immagineOggetto(p) { return OGGETTI_FISSI.has(p.tipo) ? null : TEX['oggetto-' + p.tipo] || null; }
+function disegnaProp(c, p, t) {
+  const im = immagineOggetto(p);
+  if (!im) return DISEGNI[p.tipo](c, p, t);
+  const lx = P(p.x, p.y + p.d)[0], rx = P(p.x + p.w, p.y)[0], by = P(p.x + p.w, p.y + p.d)[1];
+  const w = rx - lx, h = w * im.naturalHeight / im.naturalWidth;
+  c.drawImage(im, lx, by - h, w, h);
+  return h;
+}
+function altezzaProp(p, base) {
+  const im = immagineOggetto(p);
+  if (!im) return base;
+  const w = (p.w + p.d) * TW / 2;
+  return Math.max(base, w * im.naturalHeight / im.naturalWidth - (p.w + p.d) * TH / 2);
+}
+
+/* Ombre a terra: la luce viene da nord-ovest. Pezzi solidi della mappa. */
+const OGGETTI_OMBRA = new Set(['torchio', 'casse', 'scaffale', 'scaffale-reliquie', 'bancarella', 'casotto', 'carro', 'torre', 'palco', 'legna', 'botte', 'pozzo', 'risme', 'cassa-offerte', 'scrigno', 'teca', 'libro-grande', 'cesto']);
+function ombraBlocco(c, x, y, w, d, l) {
+  const a = l * 0.55, b = l * 0.18;
+  const pts = [[x, y], [x + w, y], [x + w + a, y + b], [x + w + a, y + d + b], [x + a, y + d + b], [x, y + d]].map(([u, v]) => P(u, v));
+  c.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+  c.closePath();
+}
+
+/* Carta: una grana leggera su tutto, come un foglio stampato. */
+let granaCarta = null;
+function grana(dpr) {
+  const lato = Math.round(220 * dpr);
+  if (granaCarta && granaCarta.width === lato) return granaCarta;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = lato;
+  const c = cv.getContext('2d');
+  const img = c.createImageData(lato, lato);
+  const r = rng(12345);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = 236 + Math.floor(r() * 20);
+    img.data[i] = v; img.data[i + 1] = v - 2; img.data[i + 2] = v - 6; img.data[i + 3] = 255;
+  }
+  c.putImageData(img, 0, 0);
+  c.strokeStyle = 'rgba(120,108,90,.18)'; c.lineWidth = dpr * 0.7;
+  for (let i = 0; i < 70; i++) {
+    const x = r() * lato, y = r() * lato, a = r() * Math.PI, l = (6 + r() * 16) * dpr;
+    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l / 2 + r() * 3, y + Math.sin(a) * l / 2, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+  }
+  granaCarta = cv;
+  return cv;
+}
+/* Tratteggio per il buio: righe diagonali, come in un'incisione. */
+let righeBuio = null;
+function tratteggioBuio(dpr) {
+  const lato = Math.max(4, Math.round(7 * dpr));
+  if (righeBuio && righeBuio.width === lato) return righeBuio;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = lato;
+  const c = cv.getContext('2d');
+  c.strokeStyle = '#000'; c.lineWidth = Math.max(1, dpr * 0.9);
+  c.beginPath(); c.moveTo(-1, lato + 1); c.lineTo(lato + 1, -1); c.stroke();
+  c.beginPath(); c.moveTo(-1, 1); c.lineTo(1, -1); c.moveTo(lato - 1, lato + 1); c.lineTo(lato + 1, lato - 1); c.stroke();
+  righeBuio = cv;
+  return cv;
+}

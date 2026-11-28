@@ -1,0 +1,228 @@
+# Prompt per le texture e le immagini del «Mondo» (Gemini)
+
+Immagini per la versione in stile gioco di ruolo online (`mondo/`). Leggi prima [GRAFICA.md](../GRAFICA.md).
+Ogni immagine che manca resta disegnata nel codice: puoi aggiungerle una alla volta.
+
+## Come usare i prompt
+
+1. Apri una chat nuova per ogni immagine.
+2. Allega come riferimento di stile `originali/sfondi/tipografia.jpg`.
+3. Dalla seconda texture in poi, allega anche la prima texture riuscita.
+4. Incolla il blocco di stile giusto, poi il prompt dell'immagine.
+5. Scarica in PNG alla massima risoluzione.
+6. Salva il file in `originali/mondo/` con il nome indicato.
+7. Esegui il comando indicato sotto il prompt.
+8. Cambia `?v=N` di `texture.js` in `mondo/index.html`.
+9. Apri `mondo/` e controlla il risultato da vicino e da lontano.
+
+Inizia da queste 3 texture, che coprono gran parte della mappa: **ciottoli**, **intonaco**, **tegole**.
+
+## Blocco di stile: texture (suoli, muri, tetti)
+
+```
+Seamless tileable texture, seen perfectly from above (flat, orthographic, no
+perspective, no horizon, no vanishing point). Black and white ink illustration:
+dense cross-hatching, pen linework, soft grey ink wash, the look of an old
+engraving printed on paper. Germany, early 16th century.
+Even lighting over the whole image: no strong shadow on one side, no vignette,
+no bright spot in the centre. Same density of detail everywhere, so the texture
+can repeat without visible seams or patterns.
+NO colour at all, only black, white and grey. No text, no letters, no numbers,
+no watermark, no frame, no objects, no people, no animals.
+Square image, 2048 x 2048 pixels.
+```
+
+## Blocco di stile: oggetti
+
+```
+Black and white ink illustration of a single object for a 2D isometric game,
+seen from above at a 3/4 angle (camera about 30 degrees above the ground,
+object turned 45 degrees, like classic isometric games). Dense cross-hatching,
+heavy black shadows, detailed realistic pen linework. Germany, early 16th century.
+The object stands alone in the centre, whole, nothing cut off at the edges.
+Solid flat magenta background (#FF00FF), no shadow on the background, no floor.
+Do NOT use magenta or pink anywhere in the object.
+NO colour at all, only black, white and grey, unless a colour is listed below.
+No text, no letters, no watermark, no frame, no people.
+Square image, 2048 x 2048 pixels.
+```
+
+## Suoli
+
+**1. `ciottoli.png` — Ciottoli della piazza**
+```
+Old cobblestone pavement of a medieval town square: rounded river stones of
+different sizes, packed tightly, with dark mud and grit in the gaps. A few
+stones are cracked or missing. Worn and uneven.
+```
+`python3 tools/texture_mondo.py suolo ciottoli originali/mondo/ciottoli.png`
+
+**2. `terra.png` — Strada di terra**
+```
+Muddy dirt road: packed earth with cart ruts, small stones, footprints,
+a few small puddles drawn with fine ink lines. Wet and dark.
+```
+`python3 tools/texture_mondo.py suolo terra originali/mondo/terra.png`
+
+**3. `erba.png` — Erba rada**
+```
+Short, sparse, trampled grass on cold ground, early spring. Small tufts,
+bare patches of earth, a few dry leaves and small stones.
+```
+`python3 tools/texture_mondo.py suolo erba originali/mondo/erba.png`
+
+**4. `campo.png` — Campo arato**
+```
+Ploughed field in late winter: straight parallel furrows of dark earth,
+clods of soil, a few old stalks. The furrows run straight across the image.
+```
+`python3 tools/texture_mondo.py suolo campo originali/mondo/campo.png`
+
+**5. `legno.png` — Pavimento di assi**
+```
+Old wooden floor of a workshop: long planks running straight across the
+image, wood grain, knots, nail heads, ink stains and scratches.
+```
+`python3 tools/texture_mondo.py suolo legno originali/mondo/legno.png`
+
+**6. `pietra.png` — Pavimento di lastre di pietra**
+```
+Floor of a Gothic church: large square stone slabs, worn smooth in places,
+thin dark joints, small cracks, faint dust.
+```
+`python3 tools/texture_mondo.py suolo pietra originali/mondo/pietra.png`
+
+## Muri
+
+Una texture copre una casella di larghezza e tutta l'altezza del muro.
+
+**7. `intonaco.png` — Intonaco delle case a graticcio**
+```
+Rough lime plaster wall, off-white, with cracks, stains, damp marks at the
+bottom and small patches where the plaster has fallen and shows bricks.
+No wooden beams: only the plaster.
+```
+`python3 tools/texture_mondo.py muro intonaco originali/mondo/intonaco.png`
+
+Le travi scure del graticcio restano disegnate nel codice, sopra l'intonaco.
+
+**8. `pietra-muro.png` — Muro di pietra**
+```
+Wall of rough cut stone blocks laid in regular horizontal courses, thick
+mortar joints, weathered edges, moss in some joints.
+```
+`python3 tools/texture_mondo.py muro pietra originali/mondo/pietra-muro.png`
+
+**9. `scuro.png` — Muro del Convento Nero**
+```
+Wall of very dark, old stone blocks, almost black, soot-stained, with
+irregular courses and deep shadows in the joints.
+```
+`python3 tools/texture_mondo.py muro scuro originali/mondo/scuro.png`
+
+**10. `mura.png` — Mura della città**
+```
+Massive town wall of large irregular field stones and rubble, thick mortar,
+weathered and cracked, a few small plants growing in the gaps.
+```
+`python3 tools/texture_mondo.py muro mura originali/mondo/mura.png`
+
+## Tetti
+
+**11. `tegole.png` — Tegole**
+```
+Roof of old clay tiles seen from above, in straight overlapping rows that run
+straight across the image. Some tiles broken or moss-covered.
+```
+`python3 tools/texture_mondo.py tetto tegole originali/mondo/tegole.png`
+
+**12. `ardesia.png` — Ardesia**
+```
+Roof of dark slate shingles seen from above, in straight overlapping rows
+that run straight across the image. Some shingles cracked or slightly shifted.
+```
+`python3 tools/texture_mondo.py tetto ardesia originali/mondo/ardesia.png`
+
+**13. `paglia.png` — Paglia**
+```
+Thatched roof seen from above: thick straw bundles in straight rows that run
+straight across the image, rough and uneven, a little darker and rotten in places.
+```
+`python3 tools/texture_mondo.py tetto paglia originali/mondo/paglia.png`
+
+## Oggetti
+
+L'immagine poggia sull'angolo davanti della sua base. Disegna l'oggetto intero, ruotato di 45°.
+
+**14. `torchio.png` — Il torchio** (base 2 × 2 caselle)
+```
+A heavy wooden printing press of the early 1500s: two tall upright posts,
+a crossbeam, a big wooden screw with a long lever, the flat platen and the
+bed with an inked forme of metal type.
+```
+`python3 tools/texture_mondo.py oggetto torchio originali/mondo/torchio.png`
+
+**15. `pozzo.png` — Il pozzo** (1 × 1)
+```
+A round stone well of a town square, with two wooden posts, a small pointed
+wooden roof, a rope and a wooden bucket.
+```
+`python3 tools/texture_mondo.py oggetto pozzo originali/mondo/pozzo.png`
+
+**16. `bancarella.png` — La bancarella** (1 × 2)
+```
+A simple wooden market stall with a table, four poles and a cloth awning with
+wide grey and white stripes. A few baskets and round cheeses on the table.
+```
+`python3 tools/texture_mondo.py oggetto bancarella originali/mondo/bancarella.png`
+
+**17. `carro.png` — Il carro di Hans** (2 × 1)
+```
+A two-wheeled wooden farm cart with high spoked wheels caked with mud,
+two shafts for a horse, a little straw and a rolled blanket on the bed.
+No horse.
+```
+`python3 tools/texture_mondo.py oggetto carro originali/mondo/carro.png`
+
+**18. `croce-grande.png` — La croce di Jüterbog** (1 × 1)
+```
+A very tall, plain wooden cross planted in the ground on a small wooden base.
+On it hangs a shield with the papal coat of arms: two crossed keys under a
+papal tiara. The ONLY colour: the shield is deep dark red (#8b1e1e), the keys
+are off-white.
+```
+`python3 tools/texture_mondo.py oggetto croce-grande originali/mondo/croce-grande.png`
+
+**19. `cassa-offerte.png` — La cassa delle offerte** (1 × 1)
+```
+A heavy wooden chest bound with thick iron bands, with two iron padlocks and
+a slot in the lid for coins.
+```
+`python3 tools/texture_mondo.py oggetto cassa-offerte originali/mondo/cassa-offerte.png`
+
+Altri nomi validi per gli oggetti: `casse`, `scaffale`, `scrittoio`, `leggio`, `bacheca`, `botte`, `legna`, `palco`, `casotto`, `torre`, `teca`, `scrigno`, `stendardo` (vedi `tools/texture_mondo.py`).
+
+## Abitanti nuovi
+
+Stesso formato dei personaggi della storia: verticale 2:3, figura intera, fondo magenta. Usa il blocco di stile di [PROMPT-PERSONAGGI.md](PROMPT-PERSONAGGI.md).
+
+| File | Abitante | Descrizione per il prompt |
+| :--- | :--- | :--- |
+| `kunz.png` | Kunz il mercante | Cloth merchant, about 45, plump, fur-trimmed wool coat, flat cap, a roll of cloth under one arm. |
+| `ulrich.png` | Ulrich la guardia | Town gate guard, about 35, padded jacket, simple iron kettle helmet, holding a long spear. |
+| `peter.png` | Peter lo studente | University student, about 19, thin, long dark gown, small cap, a book held to his chest. |
+| `margarethe.png` | Margarethe la pellegrina | Old pilgrim woman, about 65, plain grey dress, white linen headscarf, walking staff, worn shoes. |
+| `scrivano.png` | Lo scrivano della cassa | Clerk, about 50, dark robe, black skullcap, an open ledger and a quill in his hands. |
+| `gregor.png` | Gregor il contadino | Peasant, about 40, rough tunic with a hood, muddy boots, hands clasped, worried face. |
+
+`python3 tools/texture_mondo.py abitante kunz originali/mondo/kunz.png`
+
+## Lista di controllo
+
+1. La texture si ripete senza righe visibili e senza una macchia che si ripete in modo evidente.
+2. La luce è uguale in tutta la texture: niente lato più scuro.
+3. Nel gioco, le persone si vedono bene sopra il suolo (il suolo non è troppo scuro).
+4. Niente colore, tranne il rosso dello stemma del papa.
+5. Niente testo, lettere o numeri.
+6. Gli oggetti sono interi, ruotati di 45°, e il fondo è tutto magenta.
+7. Le righe di tegole, assi e solchi vanno dritte da un lato all'altro.

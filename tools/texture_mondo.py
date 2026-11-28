@@ -1,0 +1,139 @@
+"""Prepara texture e immagini per «Il mondo» (mondo/) e aggiorna mondo/texture.js.
+
+Uso:
+  python3 tools/texture_mondo.py suolo ciottoli originali/mondo/ciottoli.png
+  python3 tools/texture_mondo.py muro intonaco originali/mondo/intonaco.png
+  python3 tools/texture_mondo.py tetto tegole originali/mondo/tegole.png
+  python3 tools/texture_mondo.py oggetto pozzo originali/mondo/pozzo.png
+  python3 tools/texture_mondo.py abitante kunz originali/personaggi/kunz.jpg
+  python3 tools/texture_mondo.py elenco          (riscrive solo mondo/texture.js)
+
+Texture (suolo, muro, tetto):
+  1. taglia al quadrato centrale e porta a 512 × 512;
+  2. toglie il colore (bianco e nero, GRAFICA.md);
+  3. allarga i grigi e controlla la luminosità;
+  4. rende la texture ripetibile: i bordi destro/sinistro e alto/basso si uniscono senza righe.
+Oggetti: toglie il fondo magenta (come tools/scontorna_bn.py), ritaglia, larghezza 384 px.
+Abitanti: come gli altri personaggi (tools/scontorna_bn.py), in img/chars/<nome>.webp.
+"""
+import os
+import re
+import sys
+import numpy as np
+from PIL import Image, ImageOps
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+RADICE = os.path.dirname(QUI)
+sys.path.insert(0, QUI)
+
+NOMI = {
+    'suolo': ['ciottoli', 'terra', 'erba', 'campo', 'legno', 'pietra'],
+    'muro': ['pietra', 'scuro', 'intonaco', 'mura'],
+    'tetto': ['tegole', 'ardesia', 'paglia'],
+    'oggetto': ['torchio', 'casse', 'tavolo-mazzi', 'stendino', 'lampada', 'risme', 'botte', 'cesto', 'pozzo',
+                'bancarella', 'bacheca', 'albero', 'legna', 'panca', 'scaffale', 'scrittoio', 'tavolino-candela',
+                'leggio', 'scaffale-reliquie', 'croce-argento', 'candelabro', 'teca', 'scrigno', 'tavolo-libro',
+                'libro-grande', 'croce-vaso', 'carro', 'casotto', 'torre', 'palco', 'croce-grande', 'stendardo',
+                'cassa-offerte'],
+}
+GRUPPI = {'suolo': 'suoli', 'muro': 'muri', 'tetto': 'tetti', 'oggetto': 'oggetti'}
+LATO = 512
+
+
+def ripetibile(a):
+    """Unisce la texture con sé stessa spostata di mezzo lato: al bordo resta solo la copia spostata."""
+    n = a.shape[0]
+    spostata = np.roll(np.roll(a, n // 2, axis=0), n // 2, axis=1)
+    t = np.linspace(0, 1, n)
+    w1 = 1 - np.abs(2 * t - 1)                    # 0 al bordo, 1 al centro
+    w = np.outer(w1, w1) ** 0.6
+    return a * w + spostata * (1 - w)
+
+
+def texture(tipo, nome, src):
+    im = Image.open(src).convert('L')
+    lato = min(im.size)
+    im = im.crop(((im.width - lato) // 2, (im.height - lato) // 2, (im.width + lato) // 2, (im.height + lato) // 2))
+    im = im.resize((LATO, LATO), Image.LANCZOS)
+    im = ImageOps.autocontrast(im, cutoff=1)
+    a = ripetibile(np.asarray(im).astype(np.float32))
+    media = a.mean()
+    # Un suolo troppo scuro nasconde le persone; uno troppo chiaro abbaglia sotto il buio.
+    obiettivo = {'suolo': (95, 175), 'muro': (80, 200), 'tetto': (40, 120)}[tipo]
+    if not obiettivo[0] <= media <= obiettivo[1]:
+        corr = np.clip(media, *obiettivo) - media
+        a = a + corr
+        print(f'  luminosità media {media:.0f}: corretta di {corr:+.0f} (valori buoni {obiettivo[0]}–{obiettivo[1]})')
+    out = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'L').convert('RGB')
+    dst = os.path.join(RADICE, 'img', 'mondo', f'{tipo}-{nome}.webp')
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    out.save(dst, 'WEBP', quality=82, method=6)
+    print(f'  → {os.path.relpath(dst, RADICE)} ({os.path.getsize(dst) // 1024} KB)')
+
+
+def oggetto(nome, src):
+    from scontorna_bn import maschera
+    im = maschera(src)
+    box = im.getbbox()
+    im = im.crop(box)
+    w = 384
+    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    dst = os.path.join(RADICE, 'img', 'mondo', f'oggetto-{nome}.webp')
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    im.save(dst, 'WEBP', quality=85, method=6)
+    print(f'  → {os.path.relpath(dst, RADICE)} ({im.width} × {im.height})')
+
+
+def abitante(nome, src):
+    from scontorna_bn import scontorna
+    dst = os.path.join(RADICE, 'img', 'chars', f'{nome}.webp')
+    scontorna([src], [dst])
+    print(f'  → {os.path.relpath(dst, RADICE)}')
+
+
+def ids_abitanti():
+    testo = open(os.path.join(RADICE, 'mondo', 'abitanti.js'), encoding='utf-8').read()
+    return re.findall(r"\{\s*id: '([a-z0-9-]+)', nome:", testo)
+
+
+def elenco():
+    """Riscrive mondo/texture.js con i file che esistono davvero."""
+    cartella = os.path.join(RADICE, 'img', 'mondo')
+    file = set(os.listdir(cartella)) if os.path.isdir(cartella) else set()
+    gruppi = {g: [n for n in NOMI[t] if f'{t}-{n}.webp' in file] for t, g in GRUPPI.items()}
+    chars = set(os.listdir(os.path.join(RADICE, 'img', 'chars')))
+    gruppi['abitanti'] = [i for i in ids_abitanti() if f'{i}.webp' in chars]
+    righe = ',\n'.join(f"  {g}: [{', '.join(repr(n) for n in v)}]" for g, v in gruppi.items())
+    js = ("/* Texture e immagini del mondo fatte con Gemini.\n"
+          "   NON modificare a mano: lo scrive tools/texture_mondo.py.\n"
+          "   Ogni nome qui ha un file in ../img/mondo/ (abitanti: in ../img/chars/). */\n"
+          f"const TEXTURE = {{\n{righe},\n}};\n")
+    open(os.path.join(RADICE, 'mondo', 'texture.js'), 'w', encoding='utf-8').write(js)
+    print('mondo/texture.js aggiornato:', {g: len(v) for g, v in gruppi.items()})
+    print('Ricorda: cambia ?v=N di texture.js in mondo/index.html.')
+
+
+def main(args):
+    if args[:1] == ['elenco']:
+        elenco()
+        return
+    if len(args) != 3:
+        print(__doc__)
+        sys.exit(1)
+    tipo, nome, src = args
+    if tipo == 'abitante':
+        if nome not in ids_abitanti():
+            sys.exit(f'Abitante sconosciuto: {nome}. Nomi validi: {", ".join(ids_abitanti())}')
+        abitante(nome, src)
+    elif tipo in NOMI:
+        if nome not in NOMI[tipo]:
+            sys.exit(f'Nome sconosciuto per {tipo}: {nome}. Nomi validi: {", ".join(NOMI[tipo])}')
+        print(f'{tipo} {nome}: {src}')
+        oggetto(nome, src) if tipo == 'oggetto' else texture(tipo, nome, src)
+    else:
+        sys.exit(f'Tipo sconosciuto: {tipo}. Tipi validi: suolo, muro, tetto, oggetto, abitante, elenco')
+    elenco()
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

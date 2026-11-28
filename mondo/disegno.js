@@ -958,19 +958,32 @@ const DISEGNI = {
 /* Oggetti con un'immagine (texture.js): l'immagine poggia sull'angolo davanti della base. */
 const OGGETTI_FISSI = new Set(['sbarra', 'folla', 'albero-corvi']);   // si muovono: restano nel codice
 function immagineOggetto(p) { return OGGETTI_FISSI.has(p.tipo) ? null : TEX['oggetto-' + p.tipo] || null; }
+/* Grandezza dell'immagine rispetto alla base (Lena è alta 80: circa 1,6 m). */
+const SCALA_OGGETTI = { torchio: 0.72, pozzo: 0.95, bancarella: 0.95, carro: 1.05, 'croce-grande': 1.5, 'cassa-offerte': 0.8 };
+/* Le immagini hanno il lato lungo lungo l'asse y della mappa: se l'oggetto è lungo x, si specchia. */
+const OGGETTI_LUNGHI = new Set(['carro', 'bancarella']);
+function misuraProp(p, im) {
+  const lx = P(p.x, p.y + p.d)[0], rx = P(p.x + p.w, p.y)[0], by = P(p.x + p.w, p.y + p.d)[1];
+  const k = SCALA_OGGETTI[p.tipo] || 1;
+  const w = (rx - lx) * k, h = w * im.naturalHeight / im.naturalWidth;
+  return { x: (lx + rx) / 2 - w / 2, y: by - h + (1 - Math.min(1, k)) * TH * 0.5, w, h };
+}
 function disegnaProp(c, p, t) {
   const im = immagineOggetto(p);
   if (!im) return DISEGNI[p.tipo](c, p, t);
-  const lx = P(p.x, p.y + p.d)[0], rx = P(p.x + p.w, p.y)[0], by = P(p.x + p.w, p.y + p.d)[1];
-  const w = rx - lx, h = w * im.naturalHeight / im.naturalWidth;
-  c.drawImage(im, lx, by - h, w, h);
-  return h;
+  const m = misuraProp(p, im);
+  if (OGGETTI_LUNGHI.has(p.tipo) && p.w > p.d) {
+    c.save(); c.translate(m.x + m.w / 2, 0); c.scale(-1, 1);
+    c.drawImage(im, -m.w / 2, m.y, m.w, m.h);
+    c.restore();
+  } else c.drawImage(im, m.x, m.y, m.w, m.h);
+  return m.h;
 }
 function altezzaProp(p, base) {
   const im = immagineOggetto(p);
   if (!im) return base;
-  const w = (p.w + p.d) * TW / 2;
-  return Math.max(base, w * im.naturalHeight / im.naturalWidth - (p.w + p.d) * TH / 2);
+  const m = misuraProp(p, im);
+  return Math.max(base, P(p.x + p.w, p.y + p.d)[1] - m.y - (p.w + p.d) * TH / 2);
 }
 
 /* Ombre a terra: la luce viene da nord-ovest. Pezzi solidi della mappa. */

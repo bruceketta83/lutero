@@ -5,6 +5,6 @@ const TEXTURE = {
   suoli: ['ciottoli', 'terra', 'erba', 'campo', 'legno', 'pietra'],
   muri: ['pietra', 'scuro', 'intonaco', 'mura'],
   tetti: ['tegole', 'ardesia', 'paglia', 'scandole'],
-  oggetti: [],
+  oggetti: ['torchio', 'pozzo', 'bancarella', 'carro', 'croce-grande', 'cassa-offerte'],
   abitanti: [],
 };

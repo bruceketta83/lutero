@@ -81,6 +81,15 @@ def texture(tipo, nome, src, scurisci=0):
 def oggetto(nome, src):
     from scontorna_bn import maschera
     im = maschera(src)
+    # Negli oggetti il fondo magenta resta anche chiuso tra le parti (tra i pali, sotto il telo):
+    # anche lì diventa trasparente.
+    rgb = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)
+    m = np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]
+    ref = np.median(rgb[:8, :8].reshape(-1, 3), axis=0)
+    k = np.clip(m / max(1.0, min(ref[0], ref[2]) - ref[1]), 0, 1)
+    a = np.asarray(im).copy()
+    a[..., 3] = np.where(k > 0.85, 0, a[..., 3])
+    im = Image.fromarray(a, 'RGBA')
     box = im.getbbox()
     im = im.crop(box)
     w = 384

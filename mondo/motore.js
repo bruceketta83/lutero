@@ -375,6 +375,8 @@ function aggiornaPersona(p, dt, ora) {
       }
     }
   }
+  // Le frasi da sole sopra la testa non si mostrano più (niente scritte sopra le persone).
+  return;
   // Ogni tanto dice qualcosa, se Lena è vicina.
   if (ora > p.prossimaFrase) {
     p.prossimaFrase = ora + 9000 + Math.random() * 14000;
@@ -836,8 +838,9 @@ function disegna(ora) {
     if (d.tipo === 'muro') disegnaMuro(d.x, d.y, d.m, R, d.basso);
     else if (d.tipo === 'arco') arco(ctx, d.x, d.y, d.asse, d.casa);
     else if (d.tipo === 'prop') {
-      disegnaProp(ctx, d.ref, t);
-      if (d.ref.ogg) bersagli.push({ tipo: 'prop', ref: d.ref, r: d.r });
+      const hp = disegnaProp(ctx, d.ref, t) || 30;
+      // Zona da toccare: alta quanto l'oggetto disegnato, non quanto il rettangolo per l'ordine.
+      if (d.ref.ogg) bersagli.push({ tipo: 'prop', ref: d.ref, r: [d.r[0], P(d.ref.x, d.ref.y)[1] - hp, d.r[2], d.r[3]] });
     } else if (d.tipo === 'persona') disegnaPersona(d.ref, t, ora);
     else if (d.tipo === 'lena') disegnaLena(ora);
     else if (d.tipo === 'tetto') { disegnaTetto(ctx, d.ref); d.ref.fumoOra = ora; }
@@ -1105,8 +1108,8 @@ function testi(ora, k) {
     if (!p.visibile) continue;
     const H = 84 * (p.alto || 1) + (p.z || 0);
     const [sx, sy] = sch(...P(...dove(p), H));
-    if (nomi || sopra === p) scrivi(p.nome, sx, sy, '#e2c25a', maxW);
-    if (p.fumetto && ora < p.fumetto.fino) scrivi(p.fumetto.testo, sx, sy - ((nomi || sopra === p) ? 19 * dpr : 0), '#f3eee2', maxW);
+    // Niente scritte sopra le persone: i nomi solo con «Mostra».
+    if (nomi) scrivi(p.nome, sx, sy, '#e2c25a', maxW);
   }
   if (nomi || sopra) {
     const og = [...mappa.props.filter(p => p.ogg && attivo(p)), ...mappa.pareti.filter(p => p.ogg), ...mappa.porte];
@@ -1122,10 +1125,6 @@ function testi(ora, k) {
       ctx.restore();
       scrivi(o.nome, sx, sy, '#e2c25a', maxW);
     }
-  }
-  if (lena.fumetto && ora < lena.fumetto.fino) {
-    const [sx, sy] = sch(...P(stato.x, stato.y, 88));
-    scrivi(lena.fumetto.testo, sx, sy, '#ffffff', maxW);
   }
 }
 

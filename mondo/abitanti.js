@@ -224,6 +224,21 @@ const ABITANTI = [
   { id: 'folla-3', nome: 'Un vecchio nella folla', mappa: 'campagna', x: 38, y: 7, raggio: 0, verso: -1,
     aspetto: { veste: '#4d4740', cappello: 'cappuccio', alto: 1.0, bastone: true },
     saluto: ['Ho camminato tutta la notte. Non ho più l\'età.'], frasi: ['Signore, pietà.'], argomenti: {} },
+  { id: 'folla-4', nome: 'Una madre con il bambino', mappa: 'campagna', x: 36, y: 8, raggio: 0, verso: 1,
+    aspetto: { veste: '#5a544a', cappello: 'velo', alto: 1.02 },
+    saluto: ['Il bambino ha freddo. Ma il frate dice che oggi si salvano le anime.'], frasi: ['Sta\' buono, piccolo.', 'Ancora un poco, poi torniamo.'], argomenti: {} },
+  { id: 'folla-5', nome: 'Un mendicante', mappa: 'campagna', x: 30, y: 9, raggio: 0, verso: 1,
+    aspetto: { veste: '#4a453e', cappello: 'cappuccio', alto: 1.1, bastone: true },
+    saluto: ['Un pezzo di pane, per l\'amor di Dio.', 'Dio te ne renda merito, ragazza.'], frasi: ['Per l\'amor di Dio…', 'Un pezzo di pane…'], argomenti: {} },
+  { id: 'lavandaia', nome: 'Una lavandaia', mappa: 'wittenberg', x: 21, y: 13, raggio: 1,
+    aspetto: { veste: '#5f594f', cappello: 'velo', alto: 1.02 },
+    saluto: ['Attenta, che ti bagno. Il secchio pesa.', 'Ancora tu? Allora porta il secchio con me.'], frasi: ['Acqua gelata, mani gelate.', 'Questo secchio pesa come un peccato.'], argomenti: {} },
+  { id: 'garzone', nome: 'Il garzone del fornaio', mappa: 'wittenberg', x: 26, y: 12, raggio: 3,
+    aspetto: { veste: '#8a8274', cappello: 'cuffia', alto: 0.88 },
+    saluto: ['Pane caldo! Ma non è per te, è per il municipio.', 'Non posso fermarmi, il mastro mi aspetta.'], frasi: ['Pane caldo!', 'Largo, largo!'], argomenti: {} },
+  { id: 'frate', nome: 'Un giovane frate', mappa: 'wittenberg', x: 5, y: 13, raggio: 3,
+    aspetto: { veste: '#1f1c19', cappello: null, alto: 1.12 },
+    saluto: ['Pace a te. Il portinaio è vicino alla porta.', 'Spazzo il cortile. Anche questo è pregare, dice il priore.'], frasi: ['Le foglie non finiscono mai.', 'Ave Maria…'], argomenti: {} },
 ];
 
 /* Fatti usati nei testi nuovi (fonti: PROGETTO.md, glossario di stanze.js, storia generale):

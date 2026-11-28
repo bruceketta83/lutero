@@ -260,7 +260,8 @@ const CAMPAGNA = (() => {
   prop(m, 'croce-grande', 30, 5, { ogg: 'jueterbog:croce' });
   prop(m, 'stendardo', 29, 7, { ogg: 'jueterbog:stemma' });
   prop(m, 'cassa-offerte', 33, 7, { ogg: 'jueterbog:cassa' });
-  prop(m, 'folla', 36, 9, { ogg: 'jueterbog:folla' });
+  // La folla ora è fatta di comparse (abitanti.js): qui resta solo il punto da toccare.
+  prop(m, 'folla', 36, 9, { ogg: 'jueterbog:folla', piatto: true });
   prop(m, 'carro', 44, 13, { w: 2, se: () => flag('passaggio') });
   prop(m, 'botte', 46, 12, { se: () => flag('passaggio') });
   m.pareti.push({ x: 42, y: 3, faccia: 'sx', disegno: 'portale', ogg: 'jueterbog:chiesa-j' });

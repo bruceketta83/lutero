@@ -1029,10 +1029,9 @@ const DISEGNI = {
     return 20;
   },
   folla(c, p, t) {
-    persona(c, p.x + 0.25, p.y + 0.35, { veste: '#4d4740', cappello: 'cappuccio', alto: 1.08 }, -1, t);
-    persona(c, p.x + 0.75, p.y + 0.3, { veste: '#605a50', cappello: 'velo', alto: 0.98 }, -1, t + 1);
-    persona(c, p.x + 0.5, p.y + 0.8, { veste: '#3d3934', cappello: 'berretto', alto: 1.12 }, -1, t + 2);
-    return 76;
+    // La folla sono le comparse disegnate con Gemini: qui niente, solo il punto da toccare.
+    void c; void p; void t;
+    return 0;
   },
 };
 

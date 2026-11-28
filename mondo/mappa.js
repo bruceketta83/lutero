@@ -184,7 +184,8 @@ const WITTENBERG = (() => {
   m.pareti.push({ x: 10, y: 0, faccia: 'sx', disegno: 'finestra', ogg: 'cella:finestra-cella' });
 
   // Piazza della Chiesa del Castello
-  prop(m, 'torre', 31, 26, { w: 2, d: 2, ogg: 'chiesa:torre' });
+  // La torre rotonda del castello, attaccata alla chiesa (angolo sud-est), non in mezzo alla piazza.
+  prop(m, 'torre', 19, 32, { w: 2, d: 2, ogg: 'chiesa:torre' });
   prop(m, 'foglie', 24, 27, { piatto: true, ogg: 'chiesa:foglie' });
   prop(m, 'albero', 3, 28);
   prop(m, 'albero', 2, 32);

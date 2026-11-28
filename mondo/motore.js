@@ -795,7 +795,7 @@ function disegna(ora) {
     if (p.piatto || !attivo(p)) continue;
     const [sx, sy] = P(p.x, p.y);
     if (!visibile(sx, sy + 40)) continue;
-    const h = altezzaProp(p, p.tipo === 'torre' ? 230 : (p.tipo.startsWith('albero') ? 135 : (p.tipo === 'croce-grande' ? 155 : (p.tipo === 'sbarra' ? 125 : 90))));
+    const h = altezzaProp(p, p.tipo === 'torre' ? 260 : (p.tipo.startsWith('albero') ? 135 : (p.tipo === 'croce-grande' ? 155 : (p.tipo === 'sbarra' ? 125 : 90))));
     const extra = p.tipo === 'sbarra' && !flag('passaggio') ? 5 : 0;
     roba.push({ tipo: 'prop', ref: p, x0: p.x, y0: p.y, x1: p.x + p.w, y1: p.y + p.d + (extra ? 0 : 0), r: rettangolo(p.x, p.y, p.x + p.w, p.y + p.d + extra, h), k: p.x + p.y + p.w + p.d });
   }

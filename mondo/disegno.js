@@ -955,16 +955,34 @@ const DISEGNI = {
     }
     for (let i = 1; i < 12 && !tp; i++) { c.beginPath(); c.ellipse(s.sx, s.sy - i * 12.5, s.rx, s.ry, 0, 0, Math.PI); c.strokeStyle = '#5a554d'; c.lineWidth = 0.7; c.stroke(); }
     for (const [dx, z] of [[-10, 60], [8, 100], [-4, 130]]) { c.fillStyle = '#1a1714'; c.fillRect(s.sx + dx - 2.5, s.sy - z, 5, 10); }
-    poli(c, [[s.sx - s.rx - 4, s.sy - 150], [s.sx + s.rx + 4, s.sy - 150], [s.sx, s.sy - 222]], '#2b2824', INK, 1.2);
-    const cono = [[s.sx - s.rx - 4, s.sy - 150], [s.sx + s.rx + 4, s.sy - 150], [s.sx, s.sy - 222]];
-    // Tetto a cono in ardesia, come la chiesa; più scuro a destra.
-    if (conTex(c, cono, TEX['tetto-ardesia'], [s.rx * 1.2, 0], [0, -40], cono[0], 0.35)) {
-      const g = c.createLinearGradient(cono[0][0], 0, cono[1][0], 0);
-      g.addColorStop(0, 'rgba(255,255,255,.06)'); g.addColorStop(1, 'rgba(0,0,0,.4)');
-      c.save(); ritaglia(c, cono); c.fillStyle = g; c.fill(); c.restore();
-      poli(c, cono, null, INK, 1.2);
-    } else tratteggio(c, cono, [s.sx, 0], [s.sx + 5, 0], 10, 'rgba(255,255,255,.12)', 0.7);
-    return 222;
+    // Cornicione di pietra in cima alla torre.
+    c.beginPath(); c.ellipse(s.sx, s.sy - 150, s.rx + 3, s.ry + 1.5, 0, 0, Math.PI * 2); c.fillStyle = '#4a463f'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1; c.stroke();
+    // Tetto a cono di ardesia: corsi di lastre che girano intorno al cono, più scuro a destra.
+    const base = s.sy - 152, cima = s.sy - 238, rx = s.rx + 6, ry = s.ry + 3;
+    const cono = [[s.sx - rx, base]];
+    for (let i = 0; i <= 20; i++) { const a = Math.PI * (1 - i / 20); cono.push([s.sx + Math.cos(a) * rx, base + Math.sin(a) * ry]); }
+    cono.push([s.sx, cima]);
+    const g = c.createLinearGradient(s.sx - rx, 0, s.sx + rx, 0);
+    g.addColorStop(0, '#5a5c62'); g.addColorStop(0.45, '#3a3c41'); g.addColorStop(1, '#1d1e22');
+    poli(c, cono, null, null);
+    c.save(); ritaglia(c, cono); c.fillStyle = g; c.fill();
+    for (let k = 1; k < 12; k++) {            // file di lastre
+      const t = k / 12, r1 = rx * (1 - t), r2 = ry * (1 - t), y = base + (cima - base) * t;
+      c.beginPath(); c.ellipse(s.sx, y, r1, r2, 0, 0, Math.PI); c.strokeStyle = 'rgba(10,10,12,.75)'; c.lineWidth = 0.8; c.stroke();
+      const n = Math.max(3, Math.round(14 * (1 - t)));
+      for (let q = 0; q < n; q++) {           // giunti sfalsati tra le lastre
+        const a = Math.PI * ((q + (k % 2 ? 0.5 : 0)) / n);
+        const t2 = (k + 1) / 12, x1 = s.sx + Math.cos(a) * r1, y1 = y + Math.sin(a) * r2;
+        const x2 = s.sx + Math.cos(a) * rx * (1 - t2), y2 = base + (cima - base) * t2 + Math.sin(a) * ry * (1 - t2);
+        linea(c, [x1, y1], [x2, y2], 'rgba(10,10,12,.45)', 0.5);
+      }
+    }
+    c.restore();
+    poli(c, cono, null, INK, 1.2);
+    // Punta: una piccola sfera e un'asta.
+    linea(c, [s.sx, cima], [s.sx, cima - 12], INK, 1.6);
+    c.beginPath(); c.arc(s.sx, cima - 4, 2.4, 0, Math.PI * 2); c.fillStyle = '#6b6357'; c.fill(); c.stroke();
+    return 252;
   },
   palco(c, p) {
     const { x, y, w, d } = p;

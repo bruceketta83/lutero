@@ -64,3 +64,42 @@ html.car-dislessia :is(#parla input, #argomenti button) { font-family: "OpenDysl
 .pannello-chiudi { flex: none; align-self: flex-start; margin-top: 12px; font: 18px "Fell", Georgia, serif; color: var(--inchiostro); background: transparent; border: 2px solid var(--inchiostro); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { #scelte.scuoti { animation: none; } }
+
+/* ---------- Intestazione compatta: luogo, data e obiettivo ---------- */
+body.mondo #barra { flex-wrap: wrap; row-gap: 2px; }
+body.mondo #luogo { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.mondo #data { flex: none; }
+/* Obiettivo: azzurro = aiuto (GRAFICA.md). */
+#obiettivo { flex: 1 0 100%; color: var(--azzurro); font-size: 15px; line-height: 1.25; }
+#obiettivo:empty { display: none; }
+@media (max-width: 520px) {
+  body.mondo #luogo { font-size: 17px; }
+  body.mondo #data { font-size: 13px; }
+  #obiettivo { font-size: 14px; }
+}
+
+/* ---------- Dialogo ridotto a una riga mentre Lena cammina ---------- */
+body.mondo #dialogo.chiuso { padding-top: 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); cursor: pointer; }
+#dialogo.chiuso .dialogo-testa { display: none; }
+#dialogo.chiuso #testo { font-size: 16px; min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--grigio); }
+#dialogo.chiuso #testo .l { animation: none; }
+#dialogo.chiuso :is(#scelte, #argomenti, #parla, #chiedi) { display: none; }
+
+/* ---------- Chiedi… ---------- */
+#chiedi { margin-top: 10px; font: 16px "Fell", Georgia, serif; color: #0b0b0b; background: var(--azzurro); border: 0; border-radius: 14px; padding: 6px 14px; cursor: pointer; }
+#chiedi[hidden], #parla[hidden] { display: none; }
+
+/* ---------- Mappa nel Taccuino ---------- */
+.mappa-ob { margin: 0 0 8px; font-size: 17px; }
+#mappa-tac { display: block; max-width: 100%; margin: 0 auto; background: #f3eee2; border: 1px solid #c9bfa9; border-radius: 4px; }
+.mappa-leg { margin: 8px 0 0; font-size: 15px; color: var(--grigio); }
+.leg-lena { color: #1d1a16; }
+.leg-meta { color: var(--azzurro); }
+
+/* Sul telefono i pulsanti in alto mostrano solo l'icona: stanno su una riga. */
+@media (max-width: 520px) {
+  body.mondo .strumento .etichetta { display: none; }
+  body.mondo .strumento { font-size: 18px; padding: 5px 12px; min-width: 44px; }
+}
+/* Dialogo ridotto: una sola riga, anche se il testo va a capo. */
+#dialogo.chiuso #testo br { display: none; }

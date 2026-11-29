@@ -66,6 +66,9 @@ test('la storia funziona nella mappa: dalla tipografia alla missione di Lutero',
   expect(await page.evaluate(() => flag('compito'))).toBe(true);
   // Parole chiave: Grunenberg risponde.
   await expect(page.locator('#argomenti button')).toHaveCount(0);
+  // «Chiedi…» si vede vicino a una persona e apre il campo per scrivere.
+  await expect(page.locator('#chiedi')).toBeVisible();
+  await page.click('#chiedi');
   await page.fill('#parla-testo', 'carta');
   await page.press('#parla-testo', 'Enter');
   await expect(page.locator('#chi')).toHaveText('Mastro Grunenberg');
@@ -73,6 +76,8 @@ test('la storia funziona nella mappa: dalla tipografia alla missione di Lutero',
 
   await usa('risme');
   expect(await page.evaluate(() => stato.borsa)).toEqual(['risma']);
+  // L'obiettivo cambia con la storia.
+  await expect(page.locator('#obiettivo')).toContainText('Frau Agnes');
 
   await usa('mercato');
   await page.evaluate(() => MONDO.vai(29, 10)); await fermo();

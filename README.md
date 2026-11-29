@@ -11,7 +11,7 @@ Stato: **inizio del capitolo 1 giocabile**: la tipografia con Mastro Grunenberg,
 
 Indirizzo (quando sarà pubblicato): https://bruceketta83.github.io/lutero/mondo/
 
-La stessa storia del capitolo 1, giocata in un altro modo, con il prologo «La tempesta» (1505) all'inizio:
+La stessa storia del capitolo 1, giocata in un altro modo, con il prologo «La tempesta» (1505) all'inizio e il capitolo 2 (Lipsia, 1519) dopo:
 
 1. Wittenberg e la strada per Jüterbog sono una mappa unica, vista dall'alto in diagonale.
 2. Lena cammina libera: tocca il terreno, oppure usa le frecce o WASD.
@@ -25,10 +25,11 @@ La stessa storia del capitolo 1, giocata in un altro modo, con il prologo «La t
 10. Suoni fatti nel codice (passi, porte, campane, pioggia, vento, torchio), con il pulsante 🔈 per spegnerli.
 11. Dopo il primo viaggio, la porta della città porta direttamente a Jüterbog.
 12. Il prologo: si gioca con Martin, studente di legge, nel temporale di Stotternheim e davanti al convento di Erfurt. Si può saltare.
+13. Il capitolo 2, «Il duello delle parole»: Lena va a Lipsia per la disputa tra Eck e Lutero (1519). Due minigiochi: la disputa e il verbale. Comincia da Frau Agnes, dopo il finale del capitolo 1.
 
 Grafica: suoli, muri, tetti, oggetti e abitanti sono immagini fatte con Gemini. Le case, le ombre, la grana di carta e il buio tratteggiato sono disegnati nel codice. Prompt e strumento: prompt in [docs/PROMPT-MONDO.md](docs/PROMPT-MONDO.md), strumento `tools/texture_mondo.py`.
 
-File in `mondo/`: `mappa.js` (caselle, zone, oggetti, personaggi), `abitanti.js` (parole chiave e abitanti nuovi), `disegno.js` (grafica a inchiostro nel codice), `motore.js`. Dialoghi, prove e fonti vengono da `js/stanze.js`: una modifica alla storia vale per le due versioni. Il salvataggio è separato (`lutero-mondo-v1`).
+File in `mondo/`: `mappa.js` (caselle, zone, oggetti, personaggi), `abitanti.js` (parole chiave e abitanti nuovi), `disegno.js` (grafica a inchiostro nel codice), `motore.js`. Dialoghi, prove e fonti vengono da `js/stanze.js`: una modifica alla storia vale per le due versioni. Il capitolo 2 è in `js/capitolo2.js`, solo per il «mondo». Il salvataggio è separato (`lutero-mondo-v1`).
 
 ## Documenti
 

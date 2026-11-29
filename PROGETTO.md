@@ -3,7 +3,7 @@
 Gioco di storia su Martin Lutero e la Riforma protestante, per la scuola media.
 Avventura punta-e-clicca da esplorare, con personaggi da incontrare, fonti da raccogliere e scelte.
 
-Stato: **prologo** e **capitolo 1** giocabili nel «mondo». Gli altri capitoli sono una bozza.
+Stato: **prologo**, **capitolo 1** e **capitolo 2** giocabili nel «mondo». Gli altri capitoli sono una bozza.
 
 ---
 
@@ -164,7 +164,9 @@ Programma di Storia, 2ª media: Riforma e Controriforma.
 
 ## 10. Capitolo 2 — "Il duello delle parole" (Lipsia, giugno–luglio 1519)
 
-Stato: **progetto approvato** (29 novembre 2026). Fatti controllati (punto 10.9). Prossimo passo: le immagini (prompt in `docs/PROMPT-PERSONAGGI.md` e `docs/PROMPT-MONDO.md`), poi il codice. Solo nel «mondo».
+Stato: **giocabile nel «mondo»** (29 novembre 2026). Codice in `js/capitolo2.js`, mappa `lipsia` in `mondo/mappa.js`, test `tests/capitolo2.spec.js`. Immagini: tutte fatte con Gemini.
+
+**Nel gioco, cambi dal progetto:** la messa è in San Tommaso, il discorso di Mosellano nella sala del castello (come raccontano le fonti). Il viaggio e il ritorno sono scene, non strade da camminare. Il capitolo comincia da Frau Agnes, dopo il finale del capitolo 1.
 
 ### 10.1 Scopo
 

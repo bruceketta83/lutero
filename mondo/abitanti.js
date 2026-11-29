@@ -239,6 +239,19 @@ const ABITANTI = [
   { id: 'frate', nome: 'Un giovane frate', mappa: 'wittenberg', x: 5, y: 13, raggio: 3,
     aspetto: { veste: '#1f1c19', cappello: null, alto: 1.12 },
     saluto: ['Pace a te. Il portinaio è vicino alla porta.', 'Spazzo il cortile. Anche questo è pregare, dice il priore.'], frasi: ['Le foglie non finiscono mai.', 'Ave Maria…'], argomenti: {} },
+  // Capitolo 2 (Lipsia, 1519): comparse.
+  { id: 'studente-wittenberg', nome: 'Uno studente di Wittenberg', mappa: 'lipsia', x: 30, y: 12, raggio: 2,
+    aspetto: { veste: '#3a3631', cappello: 'cappuccio', alto: 1.08 },
+    saluto: ['Con le alabarde nessuno ci tocca.', 'Il nostro rettore è un duca, sai? Il giovane duca Barnim di Pomerania.'], frasi: ['Viva Wittenberg!', 'Dove si mangia, qui?'], argomenti: {} },
+  { id: 'studente-wittenberg-2', nome: 'Uno studente di Wittenberg', mappa: 'lipsia', x: 23, y: 18, raggio: 2,
+    aspetto: { veste: '#2c2824', cappello: 'cappuccio', alto: 1.06 },
+    saluto: ['Lo spiedo? Per il viaggio. Le strade non sono sicure.', 'Il dottor Martin parlerà. E Eck dovrà ascoltare.'], frasi: ['Lipsia è grande, ma Wittenberg è meglio.', 'Che caldo.'], argomenti: {} },
+  { id: 'studente-lipsia', nome: 'Uno studente di Lipsia', mappa: 'lipsia', x: 22, y: 14, raggio: 2,
+    aspetto: { veste: '#2c2824', cappello: 'cappuccio', alto: 1.04 },
+    saluto: ['Quelli di Wittenberg vengono qui con le armi. Che maniere.', 'Il nostro dottor Eck li rimanderà a casa.'], frasi: ['Eck! Eck!', 'Wittenberg? Un villaggio.'], argomenti: {} },
+  { id: 'venditore-fogli', nome: 'Il venditore di fogli', mappa: 'lipsia', x: 15, y: 16, raggio: 1,
+    aspetto: { veste: '#4a453e', cappello: 'cappello', alto: 1.04 },
+    saluto: ['Fogli nuovi! Le tesi di Lutero, le tesi di Eck! Chi compra?', 'Tutti vogliono leggere. Chi non sa leggere, se le fa leggere.'], frasi: ['Fogli nuovi!', 'Le tesi, le tesi!'], argomenti: {} },
 ];
 
 /* Fatti usati nei testi nuovi (fonti: PROGETTO.md, glossario di stanze.js, storia generale):

@@ -709,7 +709,10 @@ function ridimensiona() {
   if (!scala || scala === 1) scala = scalaFuori;
 }
 
-function zonaAperta() { return ['mercato', 'cortile', 'chiesa', 'confine', 'jueterbog', 'campi', 'tempesta', 'erfurt'].includes(stato.idStanza); }
+function zonaAperta() { return ['mercato', 'cortile', 'chiesa', 'confine', 'jueterbog', 'campi', 'tempesta', 'erfurt', 'grimma', 'lipsia-mercato', 'tommaso', 'castello'].includes(stato.idStanza); }
+/* Stagione del capitolo 1 (autunno e dicembre 1517). Nel capitolo 2 è estate: niente pioggia e niente neve. */
+const autunno1517 = () => flag('autunno') && !flag('cap2');
+const neve1517 = () => flag('mappa') && !flag('cap2');
 /* Prologo: il temporale d'estate sui campi vicino a Stotternheim. */
 const temporale = () => stato.idMappa === 'turingia';
 /* Lampo: luce bianca su tutto, poi il tuono. forte = il fulmine del voto. */
@@ -788,7 +791,7 @@ function disegna(ora) {
     ctx.drawImage(sp.cv, sx - TW / 2 - sp.pad, sy - sp.pad, TW + sp.pad * 2, TH + sp.pad * 2);
   }
   // Neve di dicembre sul terreno all'aperto.
-  const neve = flag('mappa') && zonaAperta();
+  const neve = neve1517() && zonaAperta();
   if (neve) { ctx.fillStyle = 'rgba(232,228,219,.34)'; ctx.fillRect(vx0, vy0, vx1 - vx0, vy1 - vy0); }
   // Ombre a terra di muri e oggetti solidi (un solo tracciato: le ombre non si sommano).
   ctx.beginPath();
@@ -1137,7 +1140,7 @@ function fumo(ora, dt) {
     if (!tt.camino || !tt.fumo || tt.fumoOra !== ora) continue;
     if (Math.random() < dt * 2.2) fumi.push({ x: tt.fumo[0], y: tt.fumo[1], t0: ora, s: Math.random() });
   }
-  const vento = flag('autunno') ? 14 : 7;
+  const vento = autunno1517() ? 14 : 7;
   for (let i = fumi.length - 1; i >= 0; i--) {
     const f = fumi[i], e = (ora - f.t0) / 4200;
     if (e >= 1) { fumi.splice(i, 1); continue; }
@@ -1183,7 +1186,7 @@ function orme(ora, neve) {
 let lc = null, lctx = null;
 function luci(ora, k) {
   const b = mappa.buio[stato.idStanza] ?? 0.2;
-  const autunno = flag('autunno') && zonaAperta() ? 0.18 : 0;
+  const autunno = autunno1517() && zonaAperta() ? 0.18 : 0;
   const buio = Math.min(0.85, b + autunno);
   if (buio <= 0.02) return;
   if (!lc) { lc = document.createElement('canvas'); lctx = lc.getContext('2d'); }
@@ -1219,7 +1222,7 @@ function luci(ora, k) {
 
 function meteo(t, k) {
   if (ridotto() || !zonaAperta()) return;
-  const neve = flag('mappa') && !temporale(), forte = temporale(), pioggia = (flag('autunno') && !neve) || forte;
+  const neve = neve1517() && !temporale(), forte = temporale(), pioggia = (autunno1517() && !neve) || forte;
   if (!neve && !pioggia) return;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   const n = neve ? 70 : (forte ? 150 : 90);
@@ -1410,7 +1413,7 @@ function ciclo(ora) {
     aggiornaTitolo();
     if (typeof aggiornaObiettivo === 'function') aggiornaObiettivo();
     aggiornaChiedi();
-    if (typeof Suoni !== 'undefined') Suoni.ambiente({ zona: stato.idStanza, aperto: zonaAperta(), pioggia: (flag('autunno') && !flag('mappa')) || temporale(), neve: flag('mappa') && !temporale() });
+    if (typeof Suoni !== 'undefined') Suoni.ambiente({ zona: stato.idStanza, aperto: zonaAperta(), pioggia: (autunno1517() && !neve1517()) || temporale(), neve: neve1517() && !temporale() });
   }
   if (larg > 0 && alt > 0) disegna(ora);
   requestAnimationFrame(ciclo);

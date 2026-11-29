@@ -307,7 +307,7 @@ const LENA_POSE = [1, 2, 3, 4, 5, 6, 7, 8].map(i => `img/chars/lena-cammina-${i}
 /* Chi gioca: Martin nel prologo (mappa della Turingia, 1505), poi Lena. */
 const PROTAGONISTI = {
   Lena: { ferma: LENA_FERMA, pose: LENA_POSE, alto: 1 },
-  Martin: { ferma: 'img/chars/martin-giovane.webp', pose: [1, 2, 3, 4, 5, 6, 7, 8].map(i => `img/chars/martin-giovane-cammina-${i}.webp`), alto: 1.1 },
+  Martin: { ferma: 'img/chars/martin-giovane.webp', pose: [1, 2, 3, 4, 5, 6, 7, 8].map(i => `img/chars/martin-giovane-cammina-${i}.webp`), alto: 1.17 },   // GRAFICA.md, sezione 4
 };
 function protagonista() { return ['turingia', 'erfurt'].includes(stato.idMappa) ? 'Martin' : 'Lena'; }
 

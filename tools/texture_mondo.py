@@ -36,7 +36,7 @@ NOMI = {
                 'bancarella', 'bacheca', 'albero', 'legna', 'panca', 'scaffale', 'scrittoio', 'tavolino-candela',
                 'leggio', 'scaffale-reliquie', 'croce-argento', 'candelabro', 'teca', 'scrigno', 'tavolo-libro',
                 'libro-grande', 'croce-vaso', 'carro', 'casotto', 'torre', 'palco', 'croce-grande', 'stendardo',
-                'cassa-offerte'],
+                'cassa-offerte', 'cartello', 'libro'],
 }
 GRUPPI = {'suolo': 'suoli', 'muro': 'muri', 'tetto': 'tetti', 'oggetto': 'oggetti'}
 LATO = 512

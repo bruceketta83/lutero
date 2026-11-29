@@ -855,8 +855,6 @@ function disegna(ora) {
 
   // 3. Luce e buio
   luci(ora, k);
-  // Uscite segnate in blu (azzurro = aiuto, GRAFICA.md): sopra il buio, così si vedono sempre.
-  uscite(ora);
   // 4. Pioggia d'autunno, neve di dicembre
   meteo(t, k);
   // Grana della carta su tutto.
@@ -865,6 +863,8 @@ function disegna(ora) {
   ctx.fillStyle = ctx.createPattern(grana(dpr), 'repeat');
   ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.restore();
+  // Uscite segnate in azzurro (azzurro = aiuto, GRAFICA.md): sopra il buio e la carta, così si vedono sempre.
+  uscite(ora);
   // 5. Testi sopra le teste
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   testi(ora, k);
@@ -996,9 +996,38 @@ function rombo(x, y, a, freccia) {
     ctx.strokeStyle = `rgba(${r},${g},${b},${a})`; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt';
   }
 }
+/* Alone azzurro dove c'è la porta: una luce morbida che si vede da lontano, anche al buio. */
+function alone(x, y, a, grande) {
+  const [r, g, b] = AZZURRO;
+  const [cx, cy] = P(x, y, 26);
+  const R = grande ? 96 : 70;
+  const gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
+  // Azzurro pieno (non bianco): al centro più forte, ai bordi sfuma.
+  gr.addColorStop(0, `rgba(80,145,220,${0.95 * a})`);
+  gr.addColorStop(0.35, `rgba(95,150,210,${0.7 * a})`);
+  gr.addColorStop(0.7, `rgba(${r},${g},${b},${0.3 * a})`);
+  gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  ctx.save();
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.translate(cx, cy); ctx.scale(1, 0.8); ctx.translate(-cx, -cy);
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
 function uscite(ora) {
   const a = ridotto() ? 1 : 0.7 + 0.3 * Math.sin(ora / 420);
   const z = stato.idStanza;
+  // Lena è dentro un edificio? Allora l'alone della porta è più grande.
+  const lx = Math.floor(stato.x), ly = Math.floor(stato.y);
+  const inCasa = mappa.tetti.some(t => lx >= t.x0 && lx <= t.x1 && ly >= t.y0 && ly <= t.y1);
+  for (const v of mappa.varchi) {
+    if (!v.uscite[z]) continue;
+    const m = v.caselle[Math.floor(v.caselle.length / 2)];
+    alone(m[0] + 0.5, m[1] + 0.5, a, inCasa);
+  }
+  for (const p of mappa.porte) {
+    if (z !== p.dentro && z !== p.fuori) continue;
+    alone(p.x + 0.5, p.y + 0.5, a, inCasa);
+  }
   for (const v of mappa.varchi) {
     if (!v.uscite[z]) continue;
     for (const [x, y] of v.caselle) {

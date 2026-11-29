@@ -164,7 +164,7 @@ Programma di Storia, 2ª media: Riforma e Controriforma.
 
 ## 10. Capitolo 2 — "Il duello delle parole" (Lipsia, giugno–luglio 1519)
 
-Stato: **progetto**. Niente codice e niente immagini. Prima di scrivere i dialoghi: controllare i fatti del punto 10.9.
+Stato: **progetto approvato** (29 novembre 2026). Fatti controllati (punto 10.9). Prossimo passo: le immagini (prompt in `docs/PROMPT-PERSONAGGI.md` e `docs/PROMPT-MONDO.md`), poi il codice. Solo nel «mondo».
 
 ### 10.1 Scopo
 
@@ -177,7 +177,7 @@ Stato: **progetto**. Niente codice e niente immagini. Prima di scrivere i dialog
 
 1. Il capitolo 1 finisce nell'agosto 1518: una lettera da Roma chiama Lutero a rispondere delle tesi.
 2. Il capitolo 2 comincia nella primavera del 1519. Il Taccuino riassume quello che è successo nel mezzo, con 2 fatti:
-   - ottobre 1518, Augusta: Lutero incontra il cardinale Caetano e non ritratta;
+   - 12–14 ottobre 1518, Augusta: Lutero incontra il cardinale Caetano nella casa dei Fugger e non ritratta. Nella notte del 20 ottobre lascia la città di nascosto;
    - il principe Federico non consegna Lutero a Roma.
 3. Johann Eck, professore di Ingolstadt, sfida Karlstadt, collega di Lutero, a una disputa pubblica. Ma il suo bersaglio vero è Lutero.
 4. Lena ha 15 anni. Lavora ancora da Mastro Grunenberg e ora sa comporre una pagina da sola.
@@ -189,12 +189,12 @@ Stato: **progetto**. Niente codice e niente immagini. Prima di scrivere i dialog
 | **Lena** | 15 anni. Va a Lipsia per la bottega. | Inventato |
 | **Martin Lutero** | 35 anni, professore a Wittenberg. Stessa immagine del capitolo 1. | Storico |
 | **Mastro Grunenberg** | Manda Lena a Lipsia. Vuole stampare per primo il racconto della disputa. | Storico |
-| **Johann Eck** | 33 anni, professore a Ingolstadt. Grande memoria, voce forte, parla senza libri. Non è un cattivo: crede di difendere la Chiesa. | Storico |
-| **Andreas Karlstadt** | 33 anni, professore a Wittenberg. Il primo a disputare con Eck. | Storico |
+| **Johann Eck** | 32 anni (nato nel novembre 1486), professore a Ingolstadt. Alto e robusto, vivace, grande memoria, parla senza libri. Non è un cattivo: crede di difendere la Chiesa. | Storico |
+| **Andreas Karlstadt** | Circa 33 anni, professore a Wittenberg. Piccolo, pallido, voce monotona. Il primo a disputare con Eck. | Storico |
 | **Filippo Melantone** | 22 anni, giovane professore di greco a Wittenberg. Calmo, prende appunti. | Storico |
-| **Il duca Giorgio di Sassonia** | Signore di Lipsia, cugino del principe Federico. Cattolico fedele, ma vuole la disputa nel suo castello. | Storico |
-| **Pietro Mosellano** | Professore di Lipsia. Fa il discorso di apertura. Descrive Lutero, Karlstadt ed Eck in una lettera. | Storico |
-| **Kaspar** | 15 anni, apprendista di una tipografia di Lipsia. All'inizio sta con Eck e prende in giro Lena. Poi diventa un amico. Mostra il punto di vista di Lipsia. | Inventato |
+| **Il duca Giorgio di Sassonia** | 47 anni, detto «il Barbuto». Signore di Lipsia, cugino del principe Federico. Cattolico fedele, ma vuole la disputa nel suo castello. | Storico |
+| **Pietro Mosellano** | 26 anni, professore di greco a Lipsia. Fa il discorso di apertura, con voce debole. Descrive la disputa in una lettera del dicembre 1519. | Storico |
+| **Kaspar** | 15 anni, apprendista nella bottega del tipografo Melchior Lotter a Lipsia. Il suo padrone stampa Lutero perché si vende, ma Kaspar all'inizio sta con Eck e prende in giro Lena. Poi diventa un amico. Mostra il punto di vista di Lipsia. | Inventato |
 | **Il notaio** | Uno dei notai che scrivono il verbale della disputa. Prende Lena come aiutante. | Inventato (i notai sono storici) |
 | **Il Cercatore di libri** | Si vede a Lipsia vicino agli uomini di Eck. Compra tutti i fogli di Lutero che trova. | Inventato |
 | **Studenti di Wittenberg e di Lipsia** | Comparse. Litigano per strada. | Storici come gruppo |
@@ -206,9 +206,9 @@ Stato: **progetto**. Niente codice e niente immagini. Prima di scrivere i dialog
 | Tipografia di Wittenberg (inizio) | Il torchio, le tesi di Eck e di Lutero appena stampate. | Grunenberg, Lutero |
 | Strada per Lipsia | I carri dei Wittenberghesi, gli studenti a piedi con spiedi e alabarde. | Karlstadt, Melantone, studenti |
 | Lipsia, Grimmaische Straße | Il carro di Karlstadt rotto, la folla curiosa. | Karlstadt, Kaspar |
-| Lipsia, piazza del mercato | Il vecchio municipio, bancarelle, una tipografia di Lipsia. | Kaspar, studenti, il Cercatore |
+| Lipsia, piazza del mercato | Il municipio gotico (quello di oggi è del 1556), bancarelle, la tipografia di Melchior Lotter nella Hainstraße, dove alloggia Lutero. | Kaspar, studenti, il Cercatore |
 | Chiesa di San Tommaso | La messa di apertura, il 27 giugno. | Mosellano, il duca Giorgio |
-| Castello della Pleissenburg, la sala | Due cattedre di fronte, i banchi del pubblico, il tavolo dei notai, il posto del duca. | Eck, Karlstadt, Lutero, il notaio, il duca |
+| Castello della Pleissenburg, la sala di corte (Hofstube) | Due cattedre di fronte, coperte di drappi: sopra quella di Lutero un'immagine di san Martino, sopra quella di Eck san Giorgio. I banchi del pubblico, il tavolo dei notai, i seggi dei principi. | Eck, Karlstadt, Lutero, il notaio, il duca |
 | Tipografia di Wittenberg (fine) | La gara per stampare il racconto della disputa. | Grunenberg |
 
 Nel «mondo»: una mappa nuova di Lipsia (porta, Grimmaische Straße, mercato, San Tommaso, castello). Il viaggio da Wittenberg a Lipsia (circa 70 km) è una scena con dissolvenza, non una mappa da camminare.
@@ -216,11 +216,11 @@ Nel «mondo»: una mappa nuova di Lipsia (porta, Grimmaische Straße, mercato, S
 ### 10.5 Svolgimento
 
 1. **La bottega (primavera 1519).** Grunenberg stampa le tesi di Eck e le tesi di Lutero per la disputa. Lena compone la tesi 13 di Lutero, sul potere del papa (minigioco della tipografia, già esistente). Grunenberg le dà un compito: andare a Lipsia, ascoltare tutto e riportare le parole esatte. «Chi stampa per primo, racconta per primo.»
-2. **Il viaggio (24 giugno).** Lena viaggia con i carri di Wittenberg. Davanti c'è Karlstadt, poi Lutero e Melantone. Circa 200 studenti camminano a fianco, armati di spiedi e alabarde. Lena chiede perché le armi: gli studenti hanno paura di quelli di Lipsia.
-3. **L'arrivo.** Nella Grimmaische Straße il carro di Karlstadt si rompe e lui cade. La folla ride. Kaspar, apprendista di Lipsia, prende in giro Lena: «È un brutto segno per i vostri dottori.» Il Taccuino dice: lo racconta una sola fonte dell'epoca.
+2. **Il viaggio (24 giugno).** Lena viaggia con i carri di Wittenberg. Davanti c'è Karlstadt, poi Lutero e Melantone. Circa 200 studenti camminano a fianco, armati di spiedi e alabarde, con il loro rettore, il giovane duca Barnim di Pomerania. Lena chiede perché le armi: gli studenti hanno paura di quelli di Lipsia.
+3. **L'arrivo.** I carri entrano dalla porta di Grimma. Nella Grimmaische Straße una ruota del carro di Karlstadt si stacca e lui cade nel fango. La folla ride. Kaspar, apprendista di Lipsia, prende in giro Lena: «È un brutto segno per i vostri dottori.» Lutero alloggia dal tipografo Melchior Lotter: Lena dorme nella sua bottega, dove lavora Kaspar.
 4. **Lipsia.** Lena cerca un posto nella sala. Senza un permesso non entra. Al mercato aiuta un notaio della disputa a portare la carta: lui la prende come aiutante. Lena vede il Cercatore di libri che compra fogli di Lutero da un venditore.
 5. **L'apertura (27 giugno).** Messa nella chiesa di San Tommaso, poi una processione fino al castello. Mosellano fa un discorso lunghissimo in latino: chiede ai dottori di disputare con calma. Il duca Giorgio ascolta in prima fila.
-6. **Eck contro Karlstadt (27 giugno–3 luglio).** Karlstadt legge dai suoi libri. Eck parla a memoria, svelto. Il pubblico si annoia con Karlstadt e si sveglia con Eck. Lena capisce che in una disputa conta anche come si parla.
+6. **Eck contro Karlstadt (27 giugno–3 luglio).** Karlstadt legge le citazioni dai suoi libri. Eck protesta: secondo le regole si parla a memoria. Il pubblico si annoia con Karlstadt e si sveglia con Eck. Lena capisce che in una disputa conta anche come si parla.
 7. **Eck contro Lutero (dal 4 luglio) — minigioco della disputa.** Il tema: il potere del papa viene da Dio o dagli uomini? Vedi il punto 10.6.
 8. **La trappola di Hus.** Eck dice che le idee di Lutero sono le stesse di Jan Hus, condannato al rogo al Concilio di Costanza nel 1415. Lutero risponde che alcune idee di Hus erano cristiane. Quindi anche un concilio può sbagliare. La sala si agita. Il Taccuino spiega perché in Sassonia il nome di Hus fa paura: le guerre degli Hussiti, cento anni prima.
 9. **Il verbale — minigioco di Lena.** Fuori dalla sala tutti raccontano la disputa in modo diverso. Lena confronta le voci della strada con il verbale del notaio: che cosa è stato detto davvero? Vedi il punto 10.6.
@@ -254,18 +254,18 @@ Nel «mondo»: una mappa nuova di Lipsia (porta, Grimmaische Straße, mercato, S
 
 | Fonte | Tipo | Chi, quando |
 | :--- | :--- | :--- |
-| Le tesi di Eck e la tesi 13 di Lutero | Fonte primaria | Eck e Lutero, inizio 1519 |
-| Lettera di Mosellano a Julius Pflug: com'erano Lutero, Karlstadt ed Eck | Fonte primaria | Pietro Mosellano, 1519 |
+| Le tesi di Eck e la tesi 13 di Lutero: i decreti dei papi degli ultimi 400 anni contro 1100 anni di storia, la Scrittura e il Concilio di Nicea | Fonte primaria | Eck e Lutero, inizio 1519 |
+| Lettera di Mosellano a Julius Pflug: com'era la disputa; Lutero magro per le preoccupazioni e lo studio | Fonte primaria | Pietro Mosellano, dicembre 1519 |
 | Il verbale dei notai (una pagina, ricostruita e semplificata) | Fonte primaria | I notai della disputa, 1519 |
 | La condanna di Hus al Concilio di Costanza | Fonte primaria, riassunta | Concilio di Costanza, 1415 |
-| Due racconti della disputa: uno a favore di Lutero, uno a favore di Eck | Fonti primarie di parte | Melantone ed Eck, 1519 |
-| L'arrivo dei Wittenberghesi a Lipsia, con gli studenti armati | Cronaca | Fonte da verificare (punto 10.9) |
+| Due racconti della disputa: la lettera di Melantone a Ecolampadio (21 luglio 1519) e la risposta di Eck | Fonti primarie di parte | Melantone ed Eck, 1519 |
+| L'arrivo dei Wittenberghesi a Lipsia, con gli studenti armati | Racconto ricostruito dagli storici | Università di Lipsia, cronache cittadine |
 
 Domanda per il Taccuino sui due racconti: perché lo stesso fatto ha due versioni? Chi l'ha scritto, e per convincere chi?
 
 ### 10.8 Linea del tempo del capitolo 2
 
-ottobre 1518, Augusta: Lutero davanti al cardinale Caetano · fine 1518, Eck pubblica le sue tesi · 24 giugno 1519, i Wittenberghesi arrivano a Lipsia · 27 giugno 1519, apertura della disputa · 4 luglio 1519, Eck contro Lutero · metà luglio 1519, fine senza verdetto · giugno 1520, bolla *Exsurge Domine*.
+12–14 ottobre 1518, Augusta: Lutero davanti al cardinale Caetano · inizio 1519, Eck pubblica le sue tesi · 24 giugno 1519, i Wittenberghesi arrivano a Lipsia · 27 giugno 1519, apertura della disputa · 4 luglio 1519, Eck contro Lutero · metà luglio 1519, fine senza verdetto · giugno 1520, bolla *Exsurge Domine*.
 
 ### 10.9 Fatti
 
@@ -278,30 +278,39 @@ ottobre 1518, Augusta: Lutero davanti al cardinale Caetano · fine 1518, Eck pub
 5. I Wittenberghesi entrano in città con Karlstadt nel primo carro e Lutero e Melantone nel secondo, con circa 200 studenti armati di spiedi e alabarde. Fonti: [Università di Lipsia](https://research.uni-leipzig.de/agintern/UNIGESCH/ug102d.pdf), [L-IZ](https://www.l-iz.de/bildung/zeitreise/2016/02/mit-martin-luther-im-leipziger-barfussgaesschen-50-gulden-zum-doktor-werden-126985).
 6. La disputa porta alla bolla *Exsurge Domine* del giugno 1520. Fonte: [Leipzig Debate](https://en.wikipedia.org/wiki/Leipzig_Debate).
 
-**Da ricontrollare prima dei dialoghi:**
+**Controllati il 29 novembre 2026:**
 
-1. Il carro di Karlstadt che si rompe nella Grimmaische Straße, e la data di arrivo (24 giugno): una sola fonte (L-IZ). Se non si conferma, il gioco lo presenta come racconto incerto o lo toglie.
-2. Le parole del duca Giorgio quando Lutero difende Hus (si racconta che imprecò ad alta voce): nessuna fonte trovata. Per ora non entra nei dialoghi.
-3. Le cattedre decorate: si racconta che quella di Eck avesse l'immagine di san Giorgio e quella di Lutero di san Martino.
-4. Testo della tesi 13 di Lutero e delle tesi di Eck (traduzione italiana da una fonte affidabile).
-5. Dove abitano Lutero ed Eck a Lipsia (forse Lutero dal tipografo Melchior Lotter).
-6. La lettera di Melantone sulla disputa e la risposta di Eck: titoli, date, a chi sono scritte.
-7. Che cosa dice Mosellano dell'aspetto di Lutero (il mazzo di fiori in mano?).
-8. Augusta, ottobre 1518: date precise dell'incontro con il cardinale Caetano.
-9. Il municipio di Lipsia nel 1519: il municipio che si vede oggi è del 1556, quindi nel gioco serve l'edificio più vecchio.
+7. Il carro di Karlstadt: i Wittenberghesi arrivano il 24 giugno dalla porta di Grimma; una ruota del carro di Karlstadt si stacca e lui cade nel fango. Due fonti: [L-IZ](https://www.l-iz.de/bildung/zeitreise/2016/02/mit-martin-luther-im-leipziger-barfussgaesschen-50-gulden-zum-doktor-werden-126985) e W. H. T. Dau, *The Leipzig Debate in 1519* (1919, [archive.org](https://archive.org/stream/cu31924029232372/cu31924029232372_djvu.txt)). Lo stesso libro: 200 studenti armati con il rettore, il duca Barnim di Pomerania.
+8. Le cattedre: sopra quella di Lutero un'immagine di san Martino, sopra quella di Eck san Giorgio. Due fonti dell'Ottocento e del Novecento: Dau (1919) e [D'Aubigné](http://www.godrules.net/library/daubigne/77daubigne_i10.htm). Il duca sceglie la sala di corte della Pleissenburg ([Università di Lipsia](https://research.uni-leipzig.de/agintern/UNIGESCH/ug102.htm)).
+9. Karlstadt legge le citazioni dai libri; Eck chiede che si parli a memoria, come nelle regole. Fonte: Dau (1919).
+10. Tesi 13 di Lutero: i decreti dei papi degli ultimi 400 anni non provano il primato di Roma; contro ci sono 1100 anni di storia, la Scrittura e il Concilio di Nicea. Fonti: [Lutheran Reformation](https://lutheranreformation.org/history/the-leipzig-debate/), [German History Intersections](https://germanhistory-intersections.org/en/knowledge-and-education/ghis:document-10). Le tesi di Eck: le fonti danno dicembre 1518 o febbraio 1519; nel gioco «inizio 1519».
+11. Lutero alloggia dal tipografo Melchior Lotter, nella Hainstraße. Fonte: [Università di Lipsia](https://research.uni-leipzig.de/agintern/UNIGESCH/ug102d.pdf). Lotter stampa più di 160 scritti di Lutero ([Città di Lipsia](https://english.leipzig.de/leisure-culture-and-tourism/reformation-celebrations-2017/reformation-in-leipzig/)).
+12. Melantone scrive a Ecolampadio il 21 luglio 1519 (*Epistola de Lipsica disputatione*). Eck lo attacca; Melantone risponde con la *Defensio contra Johannem Eckium* (1519). Fonti: [Melanchthon-Regesten](https://melanchthon.hadw-bw.de/regest.html?reg_nr=59), [Catholic Encyclopedia](https://en.wikisource.org/wiki/Catholic_Encyclopedia_(1913)/Philipp_Melanchthon).
+13. Mosellano scrive a Julius Pflug nel dicembre 1519. Descrive Lutero di statura media, magro per le preoccupazioni e lo studio. Fonti: [Deutsche Biographie](https://www.deutsche-biographie.de/sfz65643.html), [Digibron](https://www.digibron.nl/viewer/collectie/Digibron/id/tag:ProtestantsNederland,20140301:newsml_ae11eb3748cd7c0b17fc7b376ee7273e).
+14. Augusta: incontri con Caetano dal 12 al 14 ottobre 1518, nella casa dei Fugger; fuga nella notte del 20 ottobre. Fonti: [Schaff](https://ccel.org/ccel/schaff/hcc7/hcc7.ii.iii.vi.html), [1517.org](https://www.1517.org/articles/luther-at-augsburg).
+15. Il municipio di Lipsia nel 1519 è l'edificio tardo gotico del 1480; Hieronymus Lotter lo ricostruisce nel 1556. Fonti: [Old Town Hall (Leipzig)](https://en.wikipedia.org/wiki/Old_Town_Hall_(Leipzig)), [Visit Saxony](https://visitsaxony.com/poi/the-old-guildhall-of-leipzig-leipzig-museum-of-local-history).
 
-### 10.10 Grafiche da preparare (dopo l'approvazione del progetto)
+**Non confermati: restano fuori dal gioco.**
+
+1. Le parole del duca Giorgio quando Lutero difende Hus: nessuna fonte trovata. Una fonte dice solo che dopo le parole su Hus il duca diventa un avversario di Lutero ([Museo di storia della città di Lipsia](https://www.stadtgeschichtliches-museum-leipzig.de/en/exhibitions/past-exhibitions/past-exhibitions-2017-2018/luther-debating/)). Nel gioco: il duca si alza, scuote la testa, senza parole.
+2. Lutero con un mazzo di fiori in mano: nessuna fonte trovata.
+3. Il titolo della risposta di Eck a Melantone: da cercare quando si scrive la fonte.
+
+### 10.10 Grafiche da preparare
 
 1. **Personaggi:** Eck, Karlstadt, Melantone, il duca Giorgio, Mosellano, Kaspar, il notaio, 3 studenti (comparse).
 2. **Oggetti:** 2 cattedre della disputa, il tavolo dei notai, i banchi del pubblico, un arazzo, il carro rotto, lo stemma del duca, bancarelle di Lipsia.
 3. **Texture:** nessuna nuova; si usano quelle di Wittenberg.
-4. I prompt li scrivo in `docs/PROMPT-MONDO.md` e `docs/PROMPT-PERSONAGGI.md` dopo la tua approvazione.
+4. Prompt: `docs/PROMPT-PERSONAGGI.md` (sezione «Capitolo 2») e `docs/PROMPT-MONDO.md` (sezione «Capitolo 2»).
 
-### 10.11 Decisioni da prendere
+### 10.11 Decisioni prese (29 novembre 2026)
 
-1. Lena entra nella sala come aiutante del notaio. Va bene, o preferisci un altro modo?
-2. Kaspar, l'apprendista di Lipsia, va bene come personaggio nuovo?
-3. I due minigiochi (la disputa e il verbale) vanno bene?
-4. Il capitolo 2 solo nel «mondo», come il prologo, o anche nella versione punta-e-clicca?
-5. Durata prevista: come il capitolo 1, circa 45–60 minuti. Va bene?
+Tutti i punti approvati:
+
+
+1. Lena entra nella sala come aiutante del notaio.
+2. Kaspar, l'apprendista di Lipsia, è un personaggio nuovo.
+3. Due minigiochi: la disputa e il verbale.
+4. Il capitolo 2 c'è solo nel «mondo», come il prologo.
+5. Durata prevista: circa 45–60 minuti, come il capitolo 1.
 

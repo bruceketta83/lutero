@@ -447,7 +447,12 @@ function arrivo(c) {
   const v = mappa.varcoA[idx(x, y)];
   if (v && v.vai) {
     const u = uscitaVarco(v);
-    if (!u || apertaUscita(u)) { stato.cammina = null; teletrasporta(v.vai.mappa, v.vai.x, v.vai.y); return; }
+    if (!u || apertaUscita(u)) {
+      stato.cammina = null;
+      // Da Jüterbog a piedi, con le prove: è il ritorno (come con il carro di Hans), si va in tipografia.
+      if (v.vai.mappa === 'wittenberg' && flag('lettera') && !flag('ritorno')) { setFlag('ritorno'); cambiaStanza('tipografia'); return; }
+      teletrasporta(v.vai.mappa, v.vai.x, v.vai.y); return;
+    }
   }
   const z = zonaDi(x, y);
   if (z && z !== stato.idStanza) entraZona(z);

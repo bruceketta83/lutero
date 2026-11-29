@@ -334,15 +334,15 @@ const LIPSIA = (() => {
   muriColonna(m, 43, 0, 29, 'mura');
   togliMuro(m, 43, 13);
   m.varchi.push({ caselle: [[43, 13]], arco: 'y', uscite: { grimma: 'porta-grimma' } });
-  riempi(m, 26, 0, 42, 3, 'erba');
+  riempi(m, 26, 0, 42, 1, 'erba');
   // Il municipio, a nord della piazza.
   edificio(m, 12, 1, 24, 6, { muri: 'pietra', pavimento: 'pietra', tetto: 'tegole', colmo: 'x' });
   m.pareti.push({ x: 18, y: 6, faccia: 'sx', disegno: 'portale' });
   m.pareti.push({ x: 14, y: 6, faccia: 'sx', disegno: 'vetrata' });
   m.pareti.push({ x: 22, y: 6, faccia: 'sx', disegno: 'vetrata' });
   fila(m, 1, 11, 1, 7, [3, 4, 4], [{ tetto: 'tegole', piani: 2, camino: true }, { tetto: 'scandole', piani: 2 }, { tetto: 'tegole', piani: 2, terra: 'pietra' }]);
-  // Grimmaische Straße: case a nord e a sud.
-  fila(m, 26, 42, 4, 10, [3, 4, 3, 3], [{ tetto: 'tegole', piani: 2 }, { tetto: 'tegole', piani: 2, camino: true, terra: 'pietra' }, { tetto: 'scandole', piani: 2 }, { tetto: 'tegole', piani: 2 }]);
+  // Grimmaische Straße: case a nord e a sud. La strada è larga 6 caselle (y 9–14): il carro rotto sta in mezzo.
+  fila(m, 26, 42, 2, 8, [3, 4, 3, 3], [{ tetto: 'tegole', piani: 2 }, { tetto: 'tegole', piani: 2, camino: true, terra: 'pietra' }, { tetto: 'scandole', piani: 2 }, { tetto: 'tegole', piani: 2 }]);
   fila(m, 26, 42, 15, 17, [4, 4, 4], [{ tetto: 'scandole' }, { tetto: 'tegole', camino: true }, { tetto: 'scandole' }]);
   // Bottega di Melchior Lotter, a ovest della piazza: porta aperta sulla piazza.
   edificio(m, 2, 9, 9, 15, { muri: 'graticcio', pavimento: 'legno', tetto: 'tegole', piani: 2, camino: true, colmo: 'y' });
@@ -370,8 +370,8 @@ const LIPSIA = (() => {
   prop(m, 'bancarella', 16, 9, { d: 2 });
   prop(m, 'botte', 24, 8);
   prop(m, 'cesto', 18, 10);
-  prop(m, 'albero', 39, 1);
-  prop(m, 'albero', 30, 2);
+  prop(m, 'albero', 39, 0);
+  prop(m, 'albero', 30, 0);
   prop(m, 'carro-rotto', 35, 11, { w: 2, ogg: 'grimma:carro' });
   prop(m, 'botte', 41, 11);
   // Bottega di Lotter.

@@ -893,6 +893,8 @@ const DISEGNI = {
     }
     return 34;
   },
+  /* Blocco invisibile: chiude una casella senza disegnare niente. */
+  blocco() { return 0; },
   sbarra(c, p) {
     const [sx, sy] = P(p.x + 0.5, p.y + 0.6);
     scatola(c, p.x + 0.35, p.y + 0.45, 0.3, 0.3, 40, 0, LEGNO_SCURO);
@@ -1066,8 +1068,8 @@ const DISEGNI = {
 /* Oggetti con un'immagine (texture.js): l'immagine poggia sull'angolo davanti della base. */
 const OGGETTI_FISSI = new Set(['sbarra', 'folla', 'albero-corvi']);   // si muovono: restano nel codice
 function immagineOggetto(p) {
-  // La sbarra chiusa ha un'immagine (Higgsfield, prova); alzata resta disegnata nel codice.
-  if (p.tipo === 'sbarra') return flag('passaggio') ? null : TEX['oggetto-sbarra'] || null;
+  // Sbarra chiusa e alzata: due immagini con la stessa cornice (tools/sbarra_alzata.py).
+  if (p.tipo === 'sbarra') return TEX[flag('passaggio') ? 'oggetto-sbarra-alzata' : 'oggetto-sbarra'] || null;
   return OGGETTI_FISSI.has(p.tipo) ? null : TEX['oggetto-' + p.tipo] || null;
 }
 /* Base sulla mappa per misurare l'immagine. La sbarra chiusa attraversa la strada: 5,4 caselle lungo y. */

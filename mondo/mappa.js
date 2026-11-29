@@ -239,7 +239,11 @@ const CAMPAGNA = (() => {
   // Ritorno a Wittenberg: il bordo a ovest.
   m.varchi.push({ caselle: [6, 7, 8, 9, 10, 11, 12, 13].map(y => [0, y]), uscite: { confine: 'wittenberg' }, vai: { mappa: 'wittenberg', x: 26, y: 34 } });
   // La sbarra del confine: si passa solo con Hans.
-  muro(m, 16, 6, 'staccionata'); muro(m, 16, 12, 'staccionata'); muro(m, 16, 13, 'staccionata');
+  // Staccionata corta ai lati della sbarra. Dove i pali della sbarra toccano la staccionata
+  // c'è un blocco invisibile: non si passa intorno alla sbarra.
+  muro(m, 16, 13, 'staccionata');
+  prop(m, 'blocco', 16, 6);
+  prop(m, 'blocco', 16, 12);
   m.varchi.push({ caselle: [[16, 8], [16, 9], [16, 10], [16, 11]], uscite: { confine: 'jueterbog' }, sbarra: true });
   prop(m, 'sbarra', 16, 7, { ogg: 'confine:sbarra' });
   prop(m, 'casotto', 18, 6, { w: 2, d: 2, ogg: 'confine:casotto' });

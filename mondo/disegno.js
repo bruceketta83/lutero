@@ -1065,9 +1065,16 @@ const DISEGNI = {
 
 /* Oggetti con un'immagine (texture.js): l'immagine poggia sull'angolo davanti della base. */
 const OGGETTI_FISSI = new Set(['sbarra', 'folla', 'albero-corvi']);   // si muovono: restano nel codice
-function immagineOggetto(p) { return OGGETTI_FISSI.has(p.tipo) ? null : TEX['oggetto-' + p.tipo] || null; }
+function immagineOggetto(p) {
+  // La sbarra chiusa ha un'immagine (Higgsfield, prova); alzata resta disegnata nel codice.
+  if (p.tipo === 'sbarra') return flag('passaggio') ? null : TEX['oggetto-sbarra'] || null;
+  return OGGETTI_FISSI.has(p.tipo) ? null : TEX['oggetto-' + p.tipo] || null;
+}
+/* Base sulla mappa per misurare l'immagine. La sbarra chiusa attraversa la strada: 5,4 caselle lungo y. */
+const baseImmagine = (p) => p.tipo === 'sbarra' ? { ...p, d: 5.4 } : p;
 /* Grandezza dell'immagine rispetto alla base (Lena è alta 80: circa 1,6 m). */
 const SCALA_OGGETTI = {
+  sbarra: 1,
   torchio: 0.72, pozzo: 0.95, bancarella: 0.95, carro: 1.05, 'croce-grande': 1.5, 'cassa-offerte': 0.8,
   casotto: 0.95, stendardo: 0.7, legna: 0.75, panca: 0.7, scaffale: 0.95, scrittoio: 0.65, 'tavolino-candela': 0.5,
   leggio: 0.68, 'scaffale-reliquie': 0.7, 'croce-argento': 0.53, candelabro: 0.48, teca: 0.68, scrigno: 0.6,
@@ -1088,7 +1095,7 @@ function misuraProp(p, im) {
 function disegnaProp(c, p, t) {
   const im = immagineOggetto(p);
   if (!im) return DISEGNI[p.tipo](c, p, t);
-  const m = misuraProp(p, im);
+  const m = misuraProp(baseImmagine(p), im);
   if (OGGETTI_LUNGHI.has(p.tipo) && p.w > p.d) {
     c.save(); c.translate(m.x + m.w / 2, 0); c.scale(-1, 1);
     c.drawImage(im, -m.w / 2, m.y, m.w, m.h);
@@ -1099,7 +1106,7 @@ function disegnaProp(c, p, t) {
 function altezzaProp(p, base) {
   const im = immagineOggetto(p);
   if (!im) return base;
-  const m = misuraProp(p, im);
+  const m = misuraProp(baseImmagine(p), im);
   return Math.max(base, P(p.x + p.w, p.y + p.d)[1] - m.y - (p.w + p.d) * TH / 2);
 }
 

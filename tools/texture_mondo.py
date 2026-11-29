@@ -36,7 +36,7 @@ NOMI = {
                 'bancarella', 'bacheca', 'albero', 'legna', 'panca', 'scaffale', 'scrittoio', 'tavolino-candela',
                 'leggio', 'scaffale-reliquie', 'croce-argento', 'candelabro', 'teca', 'scrigno', 'tavolo-libro',
                 'libro-grande', 'croce-vaso', 'carro', 'casotto', 'torre', 'palco', 'croce-grande', 'stendardo',
-                'cassa-offerte', 'cartello', 'libro',
+                'cassa-offerte', 'cartello', 'libro', 'sbarra',
                 # Capitolo 2 (Lipsia, 1519)
                 'cattedra-martino', 'cattedra-giorgio', 'tavolo-notai', 'banchi', 'seggio', 'carro-rotto',
                 'bancarella-libri', 'drappo'],
@@ -86,7 +86,7 @@ def texture(tipo, nome, src, scurisci=0):
     print(f'  → {os.path.relpath(dst, RADICE)} ({os.path.getsize(dst) // 1024} KB)')
 
 
-def oggetto(nome, src):
+def oggetto(nome, src, un_pezzo=False):
     from scontorna_bn import maschera
     im = maschera(src)
     # Negli oggetti il fondo magenta resta anche chiuso tra le parti (tra i pali, sotto il telo):
@@ -99,6 +99,17 @@ def oggetto(nome, src):
     a[..., 3] = np.where(k > 0.85, 0, a[..., 3])
     im = Image.fromarray(a, 'RGBA')
     box = im.getbbox()
+    if un_pezzo:
+        # Tiene solo il pezzo più grande: toglie le «ombre» staccate che a volte il modello aggiunge.
+        from scipy import ndimage
+        a = np.asarray(im).copy()
+        lab, n = ndimage.label(a[..., 3] > 40)
+        if n > 1:
+            grande = 1 + int(np.argmax(ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))))
+            vicino = ndimage.binary_dilation(lab == grande, iterations=3)
+            a[..., 3] = np.where(vicino, a[..., 3], 0)
+            im = Image.fromarray(a, 'RGBA')
+            box = im.getbbox()
     im = im.crop(box)
     w = 384
     im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
@@ -150,6 +161,8 @@ def main(args):
         elenco()
         return
     scurisci = 0
+    un_pezzo = '--un-pezzo' in args
+    args = [a for a in args if a != '--un-pezzo']
     if '--scurisci' in args:
         i = args.index('--scurisci')
         scurisci = int(args[i + 1])
@@ -167,7 +180,7 @@ def main(args):
         if nome not in NOMI[tipo]:
             sys.exit(f'Nome sconosciuto per {tipo}: {nome}. Nomi validi: {", ".join(NOMI[tipo])}')
         print(f'{tipo} {nome}: {src}')
-        oggetto(nome, src) if tipo == 'oggetto' else texture(tipo, nome, src, scurisci)
+        oggetto(nome, src, un_pezzo) if tipo == 'oggetto' else texture(tipo, nome, src, scurisci)
     else:
         sys.exit(f'Tipo sconosciuto: {tipo}. Tipi validi: suolo, muro, tetto, oggetto, abitante, elenco')
     elenco()

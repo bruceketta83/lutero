@@ -214,7 +214,7 @@ Altri nomi validi per gli oggetti: `casse`, `scaffale`, `scrittoio`, `leggio`, `
 
 Stesso **blocco di stile degli oggetti**. Fra parentesi la base sulla mappa (caselle lungo x × lungo y): disegna l'oggetto ruotato di 45°, con il lato lungo da in alto a sinistra a in basso a destra.
 
-✅ = immagine già nel gioco (originale in `originali/mondo/`). Senza ✅: ancora disegnato nel codice. Restano nel codice anche `sbarra`, `folla` e `albero-corvi` (si muovono), la `torre` e i segni piatti a terra (`neve`, `foglie`, `fango`, `libro`).
+✅ = immagine già nel gioco (originale in `originali/mondo/`). Senza ✅: ancora disegnato nel codice. Restano nel codice anche `folla` e `albero-corvi` (si muovono), la `torre` e i segni piatti a terra (`neve`, `foglie`, `fango`, `libro`).
 
 | File | Dove | Descrizione per il prompt |
 | :--- | :--- | :--- |

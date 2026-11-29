@@ -135,7 +135,9 @@ const WITTENBERG = (() => {
   muriRiga(m, 0, 44, 35, 'mura');
   togliMuro(m, 26, 35);
   riempi(m, 26, 35, 26, 35, 'terra');
-  m.varchi.push({ caselle: [[26, 35]], arco: 'x', uscite: { chiesa: 'strada' }, vai: { mappa: 'campagna', x: 2, y: 9 } });
+  // Porta della città. Dopo il primo viaggio a Jüterbog porta direttamente là (scorciatoia).
+  m.varchi.push({ caselle: [[26, 35]], arco: 'x', uscite: { chiesa: 'strada' },
+    get vai() { return flag('vista-jueterbog') ? { mappa: 'campagna', x: 27, y: 9 } : { mappa: 'campagna', x: 2, y: 9 }; } });
 
   /* ---------- Oggetti della storia ---------- */
   // Tipografia (dentro: x 26–33, y 1–6)

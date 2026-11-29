@@ -86,6 +86,7 @@ function finisciStampa() {
 function dialogo(chi, testo, scelte = []) {
   finisciStampa();
   $('chi').textContent = chi || '';
+  $('dialogo').classList.remove('chiuso');
   ritratto(chi);
   const box = $('testo');
   box.innerHTML = testo;
@@ -403,7 +404,14 @@ const apertaUscita = (u) => !u.aperta || u.aperta();
 const chiusaUscita = (u) => u.chiusa || ['Non posso andare di là, per ora.'];
 
 /* passi: caselle da attraversare. poi: cosa fare all'arrivo. */
+/* Il riquadro del dialogo si riduce a una riga mentre Lena cammina (se non c'è una scelta). */
+function riduciDialogo() {
+  if (!sceltaInSospeso() && !stampa && passiFatti >= 1) $('dialogo').classList.add('chiuso');
+}
+let passiFatti = 0;
 function avviaCammino(passi, poi) {
+  passiFatti = passi.length;
+  if (passi.length) riduciDialogo();
   const prima = stato.cammina;
   stato.cammina = { passi, poi, dest: prima && prima.dest ? prima.dest : null, t0: performance.now() };
   if (!stato.cammina.dest && !passi.length) { stato.cammina = null; if (poi) poi(); }
@@ -488,6 +496,7 @@ function caricaMappa(id) {
 }
 function teletrasporta(idMappa, x, y, poi) {
   stato.cammina = null;
+  if (typeof Suoni !== 'undefined') Suoni.porta();
   $('scelte').innerHTML = '';
   const fai = () => {
     if (idMappa !== stato.idMappa) caricaMappa(idMappa);
@@ -786,8 +795,15 @@ function disegna(ora) {
   for (const p of mappa.props) if (p.piatto && attivo(p)) DISEGNI[p.tipo](ctx, p, t);
   if (segno && ora < segno.fino) {
     const [sx, sy] = P(segno.x + 0.5, segno.y + 0.5);
-    ctx.beginPath(); ctx.ellipse(sx, sy, 12, 6, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(236,230,216,${(segno.fino - ora) / 700})`; ctx.lineWidth = 1.5; ctx.stroke();
+    if (segno.no) {
+      const a = Math.min(1, (segno.fino - ora) / 600);
+      ctx.strokeStyle = `rgba(20,16,12,${a})`; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(sx - 9, sy - 5); ctx.lineTo(sx + 9, sy + 5); ctx.moveTo(sx + 9, sy - 5); ctx.lineTo(sx - 9, sy + 5); ctx.stroke();
+      ctx.strokeStyle = `rgba(236,230,216,${a})`; ctx.lineWidth = 2; ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.ellipse(sx, sy, 12, 6, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(236,230,216,${(segno.fino - ora) / 700})`; ctx.lineWidth = 1.5; ctx.stroke();
+    }
   }
 
   // 2. Cose alte: muri, oggetti, persone, tetti, ordinati
@@ -973,7 +989,31 @@ function disegnaImmagine(src, sx, sy, Hm, verso) {
   ctx.drawImage(f, -Wm / 2, -Hm * (716 / 720), Wm, Hm);
   ctx.restore();
 }
-function ombra(sx, sy) { ctx.beginPath(); ctx.ellipse(sx, sy, 12, 5, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.32)'; ctx.fill(); }
+/* Ombra di una persona: sotto i piedi, più una parte lunga dal lato opposto alla luce.
+   Dentro: la candela o la lampada più vicina. Fuori: il sole da nord-ovest, come per muri e oggetti. */
+function ombra(sx, sy, px, py) {
+  ctx.beginPath(); ctx.ellipse(sx, sy, 11, 4.5, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fill();
+  if (px === undefined) return;
+  let dx = 0.55, dy = 0.18, lung = 0.55, forza = 0.22;
+  let migliore = null, md = Infinity;
+  for (const l of mappa.luci) { const d = Math.hypot(px - l.x, py - l.y); if (d < l.r * 1.4 && d < md) { md = d; migliore = l; } }
+  if (migliore && md > 0.05) {
+    dx = (px - migliore.x) / md; dy = (py - migliore.y) / md;
+    lung = Math.min(1.1, 0.3 + md * 0.28); forza = 0.32;
+  }
+  const [ex, ey] = P(px + dx * lung, py + dy * lung);
+  const [ox, oy] = P(px, py);
+  const vx = ex - ox, vy = ey - oy, L = Math.hypot(vx, vy);
+  if (L < 1) return;
+  ctx.save();
+  ctx.translate(sx + vx / 2, sy + vy / 2);
+  ctx.rotate(Math.atan2(vy, vx));
+  const g = ctx.createLinearGradient(-L / 2, 0, L / 2, 0);
+  g.addColorStop(0, `rgba(0,0,0,${forza})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(0, 0, L / 2 + 6, 6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
 
 function disegnaPersona(p, t, ora) {
   const [sx, sy0] = P(...dove(p));
@@ -981,7 +1021,7 @@ function disegnaPersona(p, t, ora) {
   const evid = mostraTutto > ora || sopra === p || interlocutore === p;
   if (evid) { ctx.beginPath(); ctx.ellipse(sx, sy, 15, 6.5, 0, 0, Math.PI * 2); ctx.strokeStyle = ORO; ctx.lineWidth = 1.6; ctx.stroke(); }
   if (p.img) {
-    ombra(sx, sy);
+    ombra(sx, sy, ...dove(p));
     const bob = p.dest ? Math.abs(Math.sin(t * 9)) * -1.6 : 0;
     disegnaImmagine(p.img, sx, sy + bob, 80 * (p.alto || 1), p.verso);
   } else {
@@ -990,9 +1030,15 @@ function disegnaPersona(p, t, ora) {
 }
 function disegnaLena(ora) {
   const [sx, sy] = P(stato.x, stato.y);
-  ombra(sx, sy);
+  ombra(sx, sy, stato.x, stato.y);
   const c = stato.cammina;
-  const src = (c && (c.dest || c.passi.length)) ? LENA_POSE[Math.floor(Math.max(0, ora - c.t0) / DURATA_POSA) % LENA_POSE.length] : LENA_FERMA;
+  const posa = Math.floor(Math.max(0, (c ? ora - c.t0 : 0)) / DURATA_POSA);
+  const src = (c && (c.dest || c.passi.length)) ? LENA_POSE[posa % LENA_POSE.length] : LENA_FERMA;
+  // Un passo a ogni mezzo ciclo della camminata.
+  if (c && (c.dest || c.passi.length) && posa !== disegnaLena.posa && posa % 4 === 1) {
+    if (typeof Suoni !== 'undefined') Suoni.passo(mappa.suolo[idx(Math.floor(stato.x), Math.floor(stato.y))]);
+  }
+  disegnaLena.posa = posa;
   disegnaImmagine(src, sx, sy, 80, stato.verso);
 }
 
@@ -1261,7 +1307,15 @@ function tocco(e) {
   const b = bersaglioIn(wx, wy);
   if (b.tipo === 'casella') {
     const [cx, cy] = b.casella;
-    if (!libera(cx, cy)) return;
+    if (!libera(cx, cy) || !cerca(...partenza(), (x, y) => x === cx && y === cy)) {
+      // Di là non si passa: una croce a terra e, ogni tanto, una frase.
+      segno = { x: cx, y: cy, fino: performance.now() + 900, no: true };
+      if (dentro(cx, cy) && mappa.suolo[idx(cx, cy)] !== 'vuoto' && !sceltaInSospeso() && performance.now() - (tocco.ultimoNo || 0) > 4000) {
+        tocco.ultimoNo = performance.now();
+        dialogo('Lena', variante('non-si-passa', ['Di là non si passa.', 'Da qui non ci arrivo.', 'Per quella strada non si va.']));
+      }
+      return;
+    }
     segno = { x: cx, y: cy, fino: performance.now() + 700 };
   }
   vaiE(b);
@@ -1294,6 +1348,15 @@ function passoTastiera() {
   }
 }
 
+/* Pulsante «Chiedi…»: si vede solo vicino a una persona; apre il campo per scrivere una parola. */
+function aggiornaChiedi() {
+  const b = $('chiedi'), f = $('parla');
+  if (!b) return;
+  const vicino = !!interlocutorePer();
+  b.hidden = !vicino || !f.hidden;
+  if (!vicino && !f.hidden && document.activeElement !== $('parla-testo')) f.hidden = true;
+}
+
 /* ---------- Pannelli: borsa e diario ---------- */
 function apriBorsa() {
   const c = $('borsa-corpo');
@@ -1322,7 +1385,12 @@ function ciclo(ora) {
   passoTastiera();
   aggiornaLena(dt);
   for (const p of persone) aggiornaPersona(p, dt, ora);
-  if (++conta % 30 === 0) aggiornaTitolo();
+  if (++conta % 30 === 0) {
+    aggiornaTitolo();
+    if (typeof aggiornaObiettivo === 'function') aggiornaObiettivo();
+    aggiornaChiedi();
+    if (typeof Suoni !== 'undefined') Suoni.ambiente({ zona: stato.idStanza, aperto: zonaAperta(), pioggia: flag('autunno') && !flag('mappa'), neve: flag('mappa') });
+  }
   if (larg > 0 && alt > 0) disegna(ora);
   requestAnimationFrame(ciclo);
 }
@@ -1413,8 +1481,15 @@ window.addEventListener('DOMContentLoaded', () => {
   cv.addEventListener('pointerleave', () => { sopra = null; });
   $('mostra-oggetti').addEventListener('click', () => { mostraTutto = performance.now() + 2600; });
   $('dialogo').addEventListener('click', (e) => {
-    if (e.target.closest('#parla') || e.target.closest('#argomenti')) return;
+    if (e.target.closest('#parla') || e.target.closest('#argomenti') || e.target.closest('#chiedi')) return;
+    $('dialogo').classList.remove('chiuso');
     if (stampa) { const f = stampa.fine; finisciStampa(); if (f) f(); }
+  });
+  $('chiedi').addEventListener('click', (e) => {
+    e.stopPropagation();
+    $('dialogo').classList.remove('chiuso');
+    $('parla').hidden = false; $('chiedi').hidden = true;
+    $('parla-testo').focus();
   });
   $('parla').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1438,7 +1513,7 @@ window.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('input, textarea')) return;
     if (DIREZIONI[e.code]) { tasti.add(e.code); e.preventDefault(); }
-    if (e.key === 'Enter' && !pannelloAperto() && !sceltaInSospeso()) { $('parla-testo').focus(); e.preventDefault(); }
+    if (e.key === 'Enter' && !pannelloAperto() && !sceltaInSospeso() && !$('chiedi').hidden) { $('chiedi').click(); e.preventDefault(); }
   });
   window.addEventListener('keyup', (e) => tasti.delete(e.code));
   window.addEventListener('blur', () => tasti.clear());

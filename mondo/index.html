@@ -10,19 +10,21 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../fonts/fonts.css?v=20">
 <link rel="stylesheet" href="../style.css?v=20">
-<link rel="stylesheet" href="mondo.css?v=1">
+<link rel="stylesheet" href="mondo.css?v=3">
 </head>
 <body class="mondo">
 <div id="app">
   <header id="barra">
     <span id="luogo">Wittenberg</span>
     <span id="data">primavera 1517</span>
+    <span id="obiettivo" aria-live="polite"></span>
   </header>
   <nav id="strumenti" aria-label="Strumenti">
-    <button id="apri-taccuino" class="strumento" aria-label="Taccuino dello storico">📜 Taccuino</button>
-    <button id="apri-borsa" class="strumento" aria-label="Borsa">🎒 Borsa</button>
-    <button id="apri-diario" class="strumento" aria-label="Diario delle conversazioni">📖 Diario</button>
-    <button id="apri-lettura" class="strumento" aria-label="Opzioni di lettura">Aa Lettura</button>
+    <button id="apri-taccuino" class="strumento" aria-label="Taccuino dello storico">📜<span class="etichetta"> Taccuino</span></button>
+    <button id="apri-borsa" class="strumento" aria-label="Borsa">🎒<span class="etichetta"> Borsa</span></button>
+    <button id="apri-diario" class="strumento" aria-label="Diario delle conversazioni">📖<span class="etichetta"> Diario</span></button>
+    <button id="apri-lettura" class="strumento" aria-label="Opzioni di lettura">Aa<span class="etichetta"> Lettura</span></button>
+    <button id="apri-suoni" class="strumento" aria-label="Suoni" aria-pressed="true">🔈 Suoni</button>
   </nav>
 
   <main id="scena-box">
@@ -49,6 +51,7 @@
       <div class="tac-schede" role="tablist">
         <button type="button" class="tac-scheda on" role="tab" data-scheda="fonti" aria-selected="true">Fonti</button>
         <button type="button" class="tac-scheda" role="tab" data-scheda="linea" aria-selected="false">Linea del tempo</button>
+        <button type="button" class="tac-scheda" role="tab" data-scheda="mappa" aria-selected="false">Mappa</button>
       </div>
       <div id="taccuino-corpo"></div>
       <button id="taccuino-chiudi">Chiudi</button>
@@ -70,7 +73,8 @@
     <div id="testo"></div>
     <div id="scelte"></div>
     <div id="argomenti" hidden></div>
-    <form id="parla" autocomplete="off">
+    <button id="chiedi" type="button" hidden>💬 Chiedi…</button>
+    <form id="parla" autocomplete="off" hidden>
       <input id="parla-testo" type="text" enterkeyhint="send" maxlength="60" placeholder="Scrivi una parola: nome, lavoro, notizie…" aria-label="Scrivi una parola da dire a chi è vicino">
       <button type="submit">Di'</button>
     </form>
@@ -78,11 +82,13 @@
 </div>
 <script src="../js/lettura.js?v=20"></script>
 <script src="../js/stanze.js?v=22"></script>
-<script src="mappa.js?v=6"></script>
+<script src="mappa.js?v=7"></script>
 <script src="abitanti.js?v=2"></script>
 <script src="texture.js?v=10"></script>
 <script src="disegno.js?v=12"></script>
-<script src="motore.js?v=24"></script>
+<script src="suoni.js?v=2"></script>
+<script src="obiettivo.js?v=1"></script>
+<script src="motore.js?v=25"></script>
 <script src="../js/minigiochi.js?v=20"></script>
 <script src="../js/taccuino.js?v=20"></script>
 </body>

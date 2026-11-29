@@ -20,6 +20,10 @@ La stessa storia del capitolo 1, giocata in un altro modo:
 5. Ci sono abitanti nuovi: il mercante Kunz, la guardia Ulrich, lo studente Peter, la pellegrina Margarethe, lo scrivano della cassa e il contadino Gregor.
 6. Quando Lena entra in una casa, il tetto sparisce e fuori c'è nebbia scura: si vede solo la stanza. La visuale mostra circa 9 caselle fuori e 6 dentro le case.
 7. Il «Diario» tiene tutto quello che si è detto. La «Borsa» mostra gli oggetti.
+8. Sotto il nome del luogo c'è l'obiettivo: che cosa fare adesso. Nel Taccuino, la scheda «Mappa» mostra Lena e dove andare.
+9. Mentre Lena cammina, il riquadro del dialogo si riduce a una riga. «Chiedi…» compare vicino a una persona.
+10. Suoni fatti nel codice (passi, porte, campane, pioggia, vento, torchio), con il pulsante 🔈 per spegnerli.
+11. Dopo il primo viaggio, la porta della città porta direttamente a Jüterbog.
 
 Grafica: tutto è disegnato nel codice, con ombre, grana di carta e buio tratteggiato. Le texture fatte con Gemini sostituiscono il disegno una alla volta: prompt in [docs/PROMPT-MONDO.md](docs/PROMPT-MONDO.md), strumento `tools/texture_mondo.py`.
 

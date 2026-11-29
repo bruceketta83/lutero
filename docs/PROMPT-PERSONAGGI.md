@@ -172,7 +172,7 @@ His left hand is a little raised and open, as if to say "wait".
 He must look clearly different from the old, thin, bent gatekeeper of
 Wittenberg: younger, heavier, upright.
 ```
-Comando: `python3 tools/texture_mondo.py abitante portinaio-erfurt originali/personaggi/portinaio-erfurt.png`. Poi nel gioco cambio l'immagine del portinaio di Erfurt (oggi usa `portinaio.webp`).
+✅ Nel gioco. Comando: `python3 tools/texture_mondo.py abitante portinaio-erfurt originali/personaggi/portinaio-erfurt.jpg`.
 
 ## Controllo del risultato
 

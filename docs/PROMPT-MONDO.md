@@ -243,7 +243,7 @@ Stesso **blocco di stile degli oggetti**. Fra parentesi la base sulla mappa (cas
 | ✅ `croce-vaso.png` (1 × 1) | Sala delle reliquie | A small table with a tall silver cross and a metal vase. |
 | ✅ `stendardo.png` (1 × 1) | Jüterbog | A wooden pole with a hanging banner. The ONLY colour: the banner is deep dark red (#8b1e1e) with two crossed off-white keys. |
 | ✅ `casotto.png` (2 × 2) | Confine | A small wooden guard hut at a border post: plank walls, a small door, a pyramid roof of wooden shingles. |
-| `cartello.png` (1 × 1) | Prologo, strada per Erfurt | A simple wooden signpost on a country road in Germany, 1505: one rough wooden post and one arrow-shaped plank on top. The arrow points to the LOWER RIGHT. Weathered wood, wet from the rain, a little mud at the base. No letters and no text on the plank. |
+| ✅ `cartello.png` (1 × 1) | Prologo, strada per Erfurt | A simple wooden signpost on a country road in Germany, 1505: one rough wooden post and one arrow-shaped plank on top. The arrow points to the LOWER RIGHT. Weathered wood, wet from the rain, a little mud at the base. No letters and no text on the plank. |
 
 Comando per ogni oggetto: `python3 tools/texture_mondo.py oggetto NOME originali/mondo/NOME.png`
 

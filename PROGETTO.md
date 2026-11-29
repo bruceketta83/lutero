@@ -92,7 +92,6 @@ Programma di Storia, 2ª media: Riforma e Controriforma.
 3. La «Vecchia quercia» non c'è più: un riparo sotto un albero contraddice il passo 4. Il fulmine cade sulla strada, più avanti, quando Martin ha il libro.
 4. Al portone Martin dice di aver venduto quasi tutti i libri (fonte: Erfurt Tourismus, «Martin Luther in Erfurt»). Lascia al portinaio l'ultimo libro di legge.
 5. La lettera del padre è inventata e il foglio lo dice. La rabbia del padre la racconta Lutero stesso, nella lettera al padre del 1521.
-6. Il portinaio di Erfurt usa per ora l'immagine del portinaio di Wittenberg.
 
 **Fonti per il Taccuino**
 1. Il voto a sant'Anna. Fonte: Lutero lo racconta nei *Discorsi a tavola*, molti anni dopo. Domanda: è una fonte primaria? Sì, ma scritta molto dopo i fatti.

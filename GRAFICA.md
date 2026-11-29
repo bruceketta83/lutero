@@ -74,6 +74,7 @@ File dei prompt:
 | `tools/scontorna_bn.py` | Toglie il fondo magenta dai personaggi in bianco e nero. Calcola il magenta pixel per pixel, quindi non resta alone viola. Lascia intatti i colori voluti (nastro azzurro, sigilli rossi). |
 | `tools/texture_mondo.py` | Prepara texture e oggetti per «Il mondo» (`mondo/`): rende le texture ripetibili, toglie il colore e il fondo magenta, aggiorna `mondo/texture.js`. Prompt in [docs/PROMPT-MONDO.md](docs/PROMPT-MONDO.md). |
 | `tools/camminata.py` | Prepara posa ferma e camminata: separa le 2 pose di ogni immagine, porta tutte le figure alla stessa altezza (700 px), allinea testa e piedi. Con `--sfondo` crea un'anteprima animata. |
+| `tools/camminata_video.py` | Camminata da un video: trova il ciclo, prende 8 fotogrammi, toglie il fondo magenta (anche chiuso tra le gambe), stessa scala per tutte le pose. Crea anche l'anteprima `originali/anteprime/NOME-camminata.gif`. |
 
 Esempio (Lena):
 ```
@@ -96,6 +97,8 @@ Un generatore di video (es. Seedance) fa una camminata sul posto più regolare d
 Martin giovane: video `originali/personaggi/martin-giovane-camminata.mp4`, ciclo di 50 fotogrammi (24 al secondo) dal fotogramma 33, pose dai fotogrammi 33, 39, 45, 52, 58, 64, 71, 77.
 
 Lena: video `originali/personaggi/lena-camminata.mp4`, ciclo di 27 fotogrammi dal fotogramma 61, pose dai fotogrammi 61, 64, 68, 71, 75, 78, 81, 85. Tutte le pose hanno la **stessa scala**: il su e giù del corpo resta quello del video, e nel codice non si aggiunge. Lena avanza di 14 unità della scena per posa (240 ms).
+
+Kaspar (personaggio non giocante, capitolo 2): video `originali/personaggi/kaspar-camminata.mp4`, fatto con Higgsfield (Seedance 2.5, 5 secondi, 720p, 3:4, 35 crediti) dall'immagine ferma. Pose con `tools/camminata_video.py kaspar originali/personaggi/kaspar-camminata.mp4`: cerca il ciclo da solo (qui 30 fotogrammi dal 77), toglie il magenta chiuso tra le gambe e le macchie a terra, mette tutte le pose alla stessa scala. Nel gioco i personaggi in `POSE_CAMMINATA` (`mondo/motore.js`) usano le pose quando camminano.
 
 ## 7. Buio e luce nel codice
 

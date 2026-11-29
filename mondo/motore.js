@@ -1031,6 +1031,9 @@ function ombra(sx, sy, px, py) {
   ctx.restore();
 }
 
+/* Personaggi non giocanti con la camminata: immagine ferma -> 8 pose (GRAFICA.md, «Camminata da un video»). */
+const POSE_CAMMINATA = Object.fromEntries(['kaspar'].map(n =>
+  [`img/chars/${n}.webp`, [1, 2, 3, 4, 5, 6, 7, 8].map(i => `img/chars/${n}-cammina-${i}.webp`)]));
 function disegnaPersona(p, t, ora) {
   const [sx, sy0] = P(...dove(p));
   const sy = sy0 - (p.z || 0);
@@ -1038,6 +1041,12 @@ function disegnaPersona(p, t, ora) {
   if (evid) { ctx.beginPath(); ctx.ellipse(sx, sy, 15, 6.5, 0, 0, Math.PI * 2); ctx.strokeStyle = ORO; ctx.lineWidth = 1.6; ctx.stroke(); }
   if (p.img) {
     ombra(sx, sy, ...dove(p));
+    // Personaggi con la camminata (8 pose da un video): le pose al posto del su e giù.
+    const pose = POSE_CAMMINATA[p.img];
+    if (p.dest && pose) {
+      disegnaImmagine(pose[Math.floor(ora / DURATA_POSA) % pose.length], sx, sy, 80 * (p.alto || 1), p.verso);
+      return;
+    }
     const bob = p.dest ? Math.abs(Math.sin(t * 9)) * -1.6 : 0;
     disegnaImmagine(p.img, sx, sy + bob, 80 * (p.alto || 1), p.verso);
   } else {
@@ -1497,6 +1506,7 @@ window.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', ridimensiona);
   // Le immagini arrivano subito, così la prima camminata non lampeggia.
   for (const pr of Object.values(PROTAGONISTI)) for (const s of [pr.ferma, ...pr.pose]) immagine(s);
+  for (const pose of Object.values(POSE_CAMMINATA)) for (const s of pose) immagine(s);
   for (const s of Object.values(STANZE)) for (const p of s.personaggi || []) immagine(p.img);
 
   caricaTexture(RADICE);

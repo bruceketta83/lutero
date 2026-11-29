@@ -681,7 +681,8 @@ function ridimensiona() {
   dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   cv.width = Math.max(1, Math.round(larg * dpr)); cv.height = Math.max(1, Math.round(alt * dpr));
   cv.style.width = larg + 'px'; cv.style.height = alt + 'px';
-  scala = Math.max(0.72, Math.min(1.6, Math.min(larg / 560, alt / 380)));
+  // Visuale più vicina: sul telefono si vedono circa 6 caselle in larghezza.
+  scala = Math.max(1.0, Math.min(2.2, Math.min(larg / 380, alt / 280)));
 }
 
 function zonaAperta() { return ['mercato', 'cortile', 'chiesa', 'confine', 'jueterbog'].includes(stato.idStanza); }
@@ -836,6 +837,9 @@ function disegna(ora) {
 
   bersagli = [];
   for (const d of ordinati) {
+    // Dentro una casa: quello che sta fuori non si disegna (c'è la nebbia).
+    if (qui && d !== lenaD && (d.x1 <= qui.x0 + 0.01 || d.x0 >= qui.x1 + 0.99 || d.y1 <= qui.y0 + 0.01 || d.y0 >= qui.y1 + 0.99)) continue;
+    if (qui && d.tipo === 'tetto') continue;
     const trasparente = davanti(d);
     if (trasparente) ctx.globalAlpha = d.tipo === 'tetto' ? 0.25 : 0.38;
     if (d.tipo === 'muro') disegnaMuro(d.x, d.y, d.m, R, d.basso);
@@ -865,6 +869,8 @@ function disegna(ora) {
   ctx.restore();
   // Uscite segnate in azzurro (azzurro = aiuto, GRAFICA.md): sopra il buio e la carta, così si vedono sempre.
   uscite(ora);
+  // Dentro una casa: fuori c'è nebbia scura, si vede solo la stanza.
+  nebbia(k);
   // 5. Testi sopra le teste
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   testi(ora, k);
@@ -1009,6 +1015,40 @@ function uscite(ora) {
     if (dentroQui) rombo(p.x, p.y, a);
     else rombo(p.x + verso[0], p.y + verso[1], a);
   }
+}
+
+/* Nebbia fuori dalla casa: quando Lena è dentro un edificio, tutto il resto sparisce
+   nella nebbia scura. Resta visibile solo l'edificio (pavimento e muri di fondo). */
+let nc = null, nctx = null, nebbiaA = 0;
+function nebbia(k) {
+  const lx = Math.floor(stato.x), ly = Math.floor(stato.y);
+  const casa = mappa.tetti.find(t => lx >= t.x0 && lx <= t.x1 && ly >= t.y0 && ly <= t.y1);
+  // Entrata e uscita morbide.
+  nebbiaA += ((casa ? 1 : 0) - nebbiaA) * (ridotto() ? 1 : 0.15);
+  if (casa) nebbia.casa = casa;
+  const c = nebbia.casa;
+  if (nebbiaA < 0.02 || !c) return;
+  if (!nc) { nc = document.createElement('canvas'); nctx = nc.getContext('2d'); }
+  if (nc.width !== cv.width || nc.height !== cv.height) { nc.width = cv.width; nc.height = cv.height; }
+  nctx.setTransform(1, 0, 0, 1, 0, 0);
+  nctx.globalCompositeOperation = 'source-over';
+  nctx.clearRect(0, 0, nc.width, nc.height);
+  nctx.fillStyle = 'rgb(16,15,14)';
+  nctx.fillRect(0, 0, nc.width, nc.height);
+  // Buco della forma della casa: pavimento più i muri di fondo.
+  const h = c.piani === 2 ? CASA.h1 + CASA.h2 : (MURI[c.muri] || MURI.pietra).h;
+  const o = 0.1, X0 = c.x0 - o, Y0 = c.y0 - o, X1 = c.x1 + 1 + o, Y1 = c.y1 + 1 + o;
+  const pts = [P(X0, Y1, 0), P(X1, Y1, 0), P(X1, Y0, 0), P(X1, Y0, h + 6), P(X0, Y0, h + 6), P(X0, Y1, h + 6)]
+    .map(([x, y]) => [(x - camera.x) * k, (y - camera.y) * k]);
+  nctx.globalCompositeOperation = 'destination-out';
+  nctx.filter = `blur(${Math.round(10 * dpr)}px)`;
+  nctx.beginPath(); pts.forEach(([x, y], i) => i ? nctx.lineTo(x, y) : nctx.moveTo(x, y)); nctx.closePath();
+  nctx.fillStyle = '#000'; nctx.fill();
+  nctx.filter = 'none';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 0.96 * nebbiaA;
+  ctx.drawImage(nc, 0, 0);
+  ctx.restore();
 }
 
 /* Dove si disegna una persona (Tetzel sul palco è spostato un poco). */

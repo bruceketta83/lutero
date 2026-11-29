@@ -18,7 +18,7 @@ La stessa storia del capitolo 1, giocata in un altro modo:
 3. I personaggi girano per la città. Sulla mappa non ci sono scritte: il pulsante «Mostra» segna per un momento persone e oggetti con un anello oro. Le uscite sono segnate da un rombo azzurro a terra.
 4. Si parla toccando le persone, oppure scrivendo una parola (nome, lavoro, notizie, indulgenza…).
 5. Ci sono abitanti nuovi: il mercante Kunz, la guardia Ulrich, lo studente Peter, la pellegrina Margarethe, lo scrivano della cassa e il contadino Gregor.
-6. Il tetto sparisce quando Lena entra in una casa.
+6. Quando Lena entra in una casa, il tetto sparisce e fuori c'è nebbia scura: si vede solo la stanza. La visuale è vicina, come in un gioco di ruolo.
 7. Il «Diario» tiene tutto quello che si è detto. La «Borsa» mostra gli oggetti.
 
 Grafica: tutto è disegnato nel codice, con ombre, grana di carta e buio tratteggiato. Le texture fatte con Gemini sostituiscono il disegno una alla volta: prompt in [docs/PROMPT-MONDO.md](docs/PROMPT-MONDO.md), strumento `tools/texture_mondo.py`.

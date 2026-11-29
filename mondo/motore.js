@@ -899,7 +899,7 @@ function disegna(ora) {
   ctx.fillStyle = ctx.createPattern(grana(dpr), 'repeat');
   ctx.fillRect(0, 0, cv.width, cv.height);
   ctx.restore();
-  // Uscite segnate in azzurro (azzurro = aiuto, GRAFICA.md): sopra il buio e la carta, così si vedono sempre.
+  // Contorni azzurri delle porte (azzurro = aiuto, GRAFICA.md): sopra il buio e la carta, così si vedono sempre.
   uscite(ora);
   // Dentro una casa: fuori c'è nebbia scura, si vede solo la stanza.
   nebbia(k);
@@ -926,7 +926,7 @@ function disegnaMuro(x, y, m, R, basso) {
   const casa = mappa.casaA[idx(x, y)];
   const po0 = mappa.portaA[idx(x, y)];
   if (basso && po0) {
-    // Dentro la casa: dove c'è la porta non resta nessun muretto, solo il rombo a terra.
+    // Dentro la casa: dove c'è la porta non resta nessun muretto, solo il contorno azzurro.
     bersagli.push({ tipo: 'porta', ref: po0, r: [sx - TW / 2, sy, sx + TW / 2, sy + TH] });
     return;
   }
@@ -1042,40 +1042,36 @@ function disegnaLena(ora) {
   disegnaImmagine(src, sx, sy, 80, stato.verso);
 }
 
-/* Uscite: un rombo azzurro che pulsa piano sulla casella da cui si esce, e una freccia.
-   Varchi aperti (porte della città, cancelli, porta della tipografia) e porte chiuse
-   (cella, portone della chiesa): da fuori e da dentro. */
 const AZZURRO = [127, 167, 201];
-function rombo(x, y, a) {
+/* Uscite: solo il contorno della porta, azzurro trasparente (azzurro = aiuto, GRAFICA.md).
+   Porte nei muri e archi. I passaggi aperti (strade, sbarra, bordo della mappa) non hanno segno. */
+function contorno(pts, a) {
   const [r, g, b] = AZZURRO;
-  const pts = [P(x + 0.08, y + 0.08), P(x + 0.92, y + 0.08), P(x + 0.92, y + 0.92), P(x + 0.08, y + 0.92)];
-  // Alone dentro il rombo: luce azzurra al centro che sfuma verso i bordi.
-  const [cx, cy] = P(x + 0.5, y + 0.5);
   ctx.save();
-  ritaglia(ctx, pts);
-  ctx.translate(cx, cy); ctx.scale(1, 0.5);
-  const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, TW * 0.5);
-  gr.addColorStop(0, `rgba(95,155,225,${0.95 * a})`);
-  gr.addColorStop(0.6, `rgba(${r},${g},${b},${0.55 * a})`);
-  gr.addColorStop(1, `rgba(${r},${g},${b},${0.25 * a})`);
-  ctx.fillStyle = gr; ctx.fillRect(-TW, -TW, TW * 2, TW * 2);
+  ctx.shadowColor = `rgba(${r},${g},${b},${0.6 * a})`;
+  ctx.shadowBlur = 8;
+  poli(ctx, pts, null, `rgba(${Math.min(255, r + 60)},${Math.min(255, g + 50)},${Math.min(255, b + 40)},${0.55 * a})`, 2.4);
   ctx.restore();
-  poli(ctx, pts, null, `rgba(${Math.min(255, r + 60)},${Math.min(255, g + 50)},${Math.min(255, b + 40)},${a})`, 2.6);
 }
 function uscite(ora) {
   const a = ridotto() ? 1 : 0.75 + 0.25 * Math.sin(ora / 420);
   const z = stato.idStanza;
   for (const v of mappa.varchi) {
-    if (!v.uscite[z]) continue;
-    for (const [x, y] of v.caselle) rombo(x, y, a);
+    if (!v.uscite[z] || !v.arco) continue;
+    const h = v.casa ? v.casa.h1 : WH, m = 0.1;
+    for (const [x, y] of v.caselle) {
+      const pa = v.arco === 'x' ? P(x + m, y + 0.5) : P(x + 0.5, y + m);
+      const pb = v.arco === 'x' ? P(x + 1 - m, y + 0.5) : P(x + 0.5, y + 1 - m);
+      contorno([pa, pb, [pb[0], pb[1] - h], [pa[0], pa[1] - h]], a);
+    }
   }
   for (const p of mappa.porte) {
-    const dentroQui = z === p.dentro;
-    if (!dentroQui && z !== p.fuori) continue;
-    // Dentro: il rombo sta dove c'è la porta (il muro lì non c'è più). Fuori: davanti alla porta.
-    const verso = p.faccia === 'sx' ? [0, 1] : [1, 0];
-    if (dentroQui) rombo(p.x, p.y, a);
-    else rombo(p.x + verso[0], p.y + verso[1], a);
+    if (z !== p.dentro && z !== p.fuori) continue;
+    const casa = mappa.casaA[idx(p.x, p.y)];
+    const h = casa ? casa.h1 : (MURI[mappa.muro[idx(p.x, p.y)]] || MURI.pietra).h;
+    const f = p.faccia === 'sx' ? suFacciaSx(p.x, p.y + 1, 1, 0, h) : suFacciaDx(p.x + 1, p.y, 1, 0, h);
+    contorno(p.portone ? [f(0.08, 0), f(0.92, 0), f(0.92, 0.66), f(0.5, 0.86), f(0.08, 0.66)]
+                       : [f(0.2, 0), f(0.8, 0), f(0.8, 0.68), f(0.2, 0.68)], a);
   }
 }
 

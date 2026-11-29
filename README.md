@@ -15,7 +15,7 @@ La stessa storia del capitolo 1, giocata in un altro modo:
 
 1. Wittenberg e la strada per Jüterbog sono una mappa unica, vista dall'alto in diagonale.
 2. Lena cammina libera: tocca il terreno, oppure usa le frecce o WASD.
-3. I personaggi girano per la città. Sulla mappa non ci sono scritte: il pulsante «Mostra» segna per un momento persone e oggetti con un anello oro. Le uscite sono segnate da un rombo azzurro a terra.
+3. I personaggi girano per la città. Sulla mappa non ci sono scritte: il pulsante «Mostra» segna per un momento persone e oggetti con un anello oro. Le porte da cui si esce hanno un contorno azzurro trasparente, da fuori e da dentro. Strade e passaggi aperti non hanno segni.
 4. Si parla toccando le persone, oppure scrivendo una parola (nome, lavoro, notizie, indulgenza…).
 5. Ci sono abitanti nuovi: il mercante Kunz, la guardia Ulrich, lo studente Peter, la pellegrina Margarethe, lo scrivano della cassa e il contadino Gregor.
 6. Quando Lena entra in una casa, il tetto sparisce e fuori c'è nebbia scura: si vede solo la stanza. La visuale mostra circa 9 caselle fuori e 6 dentro le case.

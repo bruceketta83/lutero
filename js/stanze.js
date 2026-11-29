@@ -177,7 +177,7 @@ const STANZE = {
     },
     personaggi: [
       {
-        id: 'portinaio-e', nome: 'Il portinaio di Erfurt', img: 'img/chars/portinaio.webp', x: 260, verso: -1, alto: 1.08,   // immagine provvisoria: arriva portinaio-erfurt (docs/PROMPT-PERSONAGGI.md)
+        id: 'portinaio-e', nome: 'Il portinaio di Erfurt', img: 'img/chars/portinaio-erfurt.webp', x: 260, verso: -1, alto: 1.12,
         parla() { portinaioErfurt(); },
       },
     ],

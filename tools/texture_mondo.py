@@ -38,6 +38,8 @@ NOMI = {
                 'libro-grande', 'croce-vaso', 'carro', 'casotto', 'torre', 'palco', 'croce-grande', 'stendardo',
                 'cassa-offerte', 'cartello', 'libro'],
 }
+# Personaggi della storia (js/stanze.js) preparati come gli abitanti: stessa tela 560 × 720.
+PERSONAGGI_STORIA = ['portinaio-erfurt']
 GRUPPI = {'suolo': 'suoli', 'muro': 'muri', 'tetto': 'tetti', 'oggetto': 'oggetti'}
 LATO = 512
 
@@ -151,8 +153,9 @@ def main(args):
         sys.exit(1)
     tipo, nome, src = args
     if tipo == 'abitante':
-        if nome not in ids_abitanti():
-            sys.exit(f'Abitante sconosciuto: {nome}. Nomi validi: {", ".join(ids_abitanti())}')
+        validi = ids_abitanti() + PERSONAGGI_STORIA
+        if nome not in validi:
+            sys.exit(f'Abitante sconosciuto: {nome}. Nomi validi: {", ".join(validi)}')
         abitante(nome, src)
     elif tipo in NOMI:
         if nome not in NOMI[tipo]:

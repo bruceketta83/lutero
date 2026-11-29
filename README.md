@@ -11,7 +11,7 @@ Stato: **inizio del capitolo 1 giocabile**: la tipografia con Mastro Grunenberg,
 
 Indirizzo (quando sarà pubblicato): https://bruceketta83.github.io/lutero/mondo/
 
-La stessa storia del capitolo 1, giocata in un altro modo:
+La stessa storia del capitolo 1, giocata in un altro modo, con il prologo «La tempesta» (1505) all'inizio:
 
 1. Wittenberg e la strada per Jüterbog sono una mappa unica, vista dall'alto in diagonale.
 2. Lena cammina libera: tocca il terreno, oppure usa le frecce o WASD.
@@ -24,6 +24,7 @@ La stessa storia del capitolo 1, giocata in un altro modo:
 9. Mentre Lena cammina, il riquadro del dialogo si riduce a una riga. «Chiedi…» compare vicino a una persona.
 10. Suoni fatti nel codice (passi, porte, campane, pioggia, vento, torchio), con il pulsante 🔈 per spegnerli.
 11. Dopo il primo viaggio, la porta della città porta direttamente a Jüterbog.
+12. Il prologo: si gioca con Martin, studente di legge, nel temporale di Stotternheim e davanti al convento di Erfurt. Si può saltare.
 
 Grafica: suoli, muri, tetti, oggetti e abitanti sono immagini fatte con Gemini. Le case, le ombre, la grana di carta e il buio tratteggiato sono disegnati nel codice. Prompt e strumento: prompt in [docs/PROMPT-MONDO.md](docs/PROMPT-MONDO.md), strumento `tools/texture_mondo.py`.
 

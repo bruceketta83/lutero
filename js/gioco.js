@@ -363,7 +363,7 @@ function mostraOggetti() {
 
 /* Carica in anticipo le pose, così la prima camminata non lampeggia. */
 function precarica() {
-  const altri = Object.values(STANZE).flatMap(s => [s.sfondo, ...(s.personaggi || []).map(p => p.img)]);
+  const altri = Object.values(STANZE).flatMap(s => [s.sfondo, ...(s.personaggi || []).map(p => p.img)]).filter(Boolean);   // le stanze del prologo (solo nel «mondo») non hanno sfondo
   for (const src of [LENA.ferma, ...LENA.pose, ...altri]) { const i = new Image(); i.src = src; }
 }
 

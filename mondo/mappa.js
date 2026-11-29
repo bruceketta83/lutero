@@ -1,6 +1,6 @@
 /* ==========================================================================
    IL MONDO — MAPPE A CASELLE (vista isometrica)
-   Due mappe: la città di Wittenberg e la campagna fino a Jüterbog.
+   Mappe: la città di Wittenberg, la campagna fino a Jüterbog; per il prologo la Turingia ed Erfurt.
    Ogni casella ha: un suolo, a volte un muro, una zona (= una stanza di
    ../js/stanze.js). Le zone danno nome del luogo, data e testo d'ingresso.
 
@@ -275,7 +275,50 @@ const CAMPAGNA = (() => {
   return m;
 })();
 
-const MAPPE = { wittenberg: WITTENBERG, campagna: CAMPAGNA };
+/* ======================= TURINGIA (prologo, 1505) =======================
+   La strada nei campi vicino a Stotternheim, verso Erfurt (2 luglio 1505). */
+const TURINGIA = (() => {
+  const m = nuovaMappa(40, 20, 'campo');
+  zona(m, 0, 0, 27, 19, 'campi');
+  zona(m, 28, 0, 39, 19, 'tempesta');
+  // La strada di terra tra i campi, con un bordo d'erba.
+  riempi(m, 0, 8, 39, 11, 'erba');
+  riempi(m, 0, 9, 39, 10, 'terra');
+  riempi(m, 0, 15, 13, 17, 'erba');
+  // Più avanti c'è il temporale: si va solo con il libro di legge.
+  m.varchi.push({ caselle: Array.from({ length: 20 }, (_, y) => [28, y]), uscite: { campi: 'avanti' } });
+  prop(m, 'cartello', 13, 8, { ogg: 'campi:cartello' });
+  prop(m, 'fango', 9, 10, { piatto: true });
+  prop(m, 'libro', 9, 10, { piatto: true, ogg: 'campi:libro', se: () => !flag('libro-legge') });
+  prop(m, 'albero', 20, 14, { ogg: 'campi:albero' });   // l'albero isolato nel campo
+  prop(m, 'albero', 4, 2);
+  prop(m, 'albero', 36, 2);
+  prop(m, 'albero', 2, 17);
+  prop(m, 'fango', 32, 9, { piatto: true });
+  m.buio = { campi: 0.42, tempesta: 0.5 };
+  return m;
+})();
+
+/* Erfurt, 17 luglio 1505: la piazza davanti al convento degli agostiniani.
+   Mappa a parte: si arriva solo con la storia, dopo il voto. */
+const ERFURT = (() => {
+  const m = nuovaMappa(30, 12, 'vuoto');
+  zona(m, 0, 0, 29, 11, 'erfurt');
+  edificio(m, 8, 1, 22, 6, { muri: 'pietra', pavimento: 'pietra', tetto: 'tegole', colmo: 'x' });
+  edificio(m, 2, 3, 7, 10, { muri: 'graticcio', tetto: 'tegole', piani: 2, camino: true, colmo: 'y' });
+  edificio(m, 23, 3, 29, 10, { muri: 'graticcio', tetto: 'scandole', piani: 2, colmo: 'y' });
+  riempi(m, 8, 7, 22, 11, 'ciottoli');
+  m.pareti.push({ x: 15, y: 6, faccia: 'sx', disegno: 'portale', ogg: 'erfurt:portone' });
+  m.pareti.push({ x: 11, y: 6, faccia: 'sx', disegno: 'vetrata' });
+  m.pareti.push({ x: 19, y: 6, faccia: 'sx', disegno: 'vetrata' });
+  m.pareti.push({ x: 7, y: 7, faccia: 'dx', disegno: 'finestra' });
+  prop(m, 'albero', 21, 8);
+  prop(m, 'botte', 9, 7);
+  m.buio = { erfurt: 0.12 };
+  return m;
+})();
+
+const MAPPE = { wittenberg: WITTENBERG, campagna: CAMPAGNA, turingia: TURINGIA, erfurt: ERFURT };
 
 /* Dove arriva Lena quando la storia la porta in una stanza (cambiaStanza). */
 const ARRIVI = {
@@ -287,6 +330,9 @@ const ARRIVI = {
   reliquie: { mappa: 'wittenberg', x: 16, y: 29 },
   confine: { mappa: 'campagna', x: 2, y: 9 },
   jueterbog: { mappa: 'campagna', x: 27, y: 9 },
+  // Prologo
+  campi: { mappa: 'turingia', x: 4, y: 9 },
+  erfurt: { mappa: 'erfurt', x: 15, y: 10 },
 };
 
 /* Dove stanno i personaggi della storia. raggio = quante caselle girano intorno a casa.
@@ -305,4 +351,6 @@ const PERSONE = {
   'jueterbog:agnes-j': { mappa: 'campagna', x: 37, y: 9, raggio: 1, argomenti: 'agnes' },
   'jueterbog:hans-j': { mappa: 'campagna', x: 43, y: 11, raggio: 1, argomenti: 'hans' },
   'jueterbog:cercatore': { mappa: 'campagna', x: 41, y: 6, raggio: 0, alto: 1.2 },
+  // Prologo
+  'erfurt:portinaio-e': { mappa: 'erfurt', x: 15, y: 8, raggio: 1 },
 };

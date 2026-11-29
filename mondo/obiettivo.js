@@ -28,7 +28,17 @@ const OBIETTIVI = [
   ['tesi-composta', 'Componi la tesi alla cassa dei caratteri.', 'casse'],
   ['finale', 'Al mercato leggi la tesi 43 a Frau Agnes.', 'agnes'],
 ];
+/* Prologo (si gioca con Martin). Se il prologo è saltato, non conta. */
+const OBIETTIVI_PROLOGO = [
+  ['libro-legge', 'Raccogli il libro di legge caduto nel fango.', 'libro'],
+  ['voto', 'Cammina lungo la strada, verso Erfurt.', null],
+  ['convento', 'Parla con il portinaio del convento.', 'portinaio-e'],
+];
 function obiettivo() {
+  if (!flag('prologo')) {
+    for (const [f, testo, dove] of OBIETTIVI_PROLOGO) if (!flag(f)) return { testo, dove };
+    return { testo: 'Leggi il messaggio da Mansfeld.', dove: null };
+  }
   for (const [f, testo, dove] of OBIETTIVI) if (!flag(f)) return { testo, dove };
   return { testo: 'Fine del capitolo 1.', dove: null };
 }
@@ -59,14 +69,16 @@ function aggiornaObiettivo() {
 const LUOGHI = {
   wittenberg: [['Tipografia', 29.5, 3.5], ['Mercato', 24, 15], ['Convento Nero', 6, 12], ['Chiesa del Castello', 12, 29], ['Porta della città', 26.5, 34]],
   campagna: [['Confine', 12, 9.5], ['Jüterbog', 37, 9.5]],
+  turingia: [['Strada per Erfurt', 12, 6.5]],
+  erfurt: [['Convento degli agostiniani', 15, 4]],
 };
 function disegnaMappaTaccuino(corpo) {
   const ob = obiettivo();
   const meta = posizione(ob.dove);
   const nome = stato.idMappa || 'wittenberg';
   const m = MAPPE[nome];
-  corpo.innerHTML = `<p class="mappa-ob">➜ ${ob.testo}</p><canvas id="mappa-tac" aria-label="Mappa: il punto chiaro è Lena, il rombo azzurro è dove andare."></canvas>
-    <p class="mappa-leg"><span class="leg-lena">●</span> Lena <span class="leg-meta">◆</span> Dove andare${meta && meta.mappa !== nome ? ' (in un\'altra zona: ' + (meta.mappa === 'campagna' ? 'verso Jüterbog' : 'a Wittenberg') + ')' : ''}</p>`;
+  corpo.innerHTML = `<p class="mappa-ob">➜ ${ob.testo}</p><canvas id="mappa-tac" aria-label="Mappa: il punto chiaro è ${protagonista()}, il rombo azzurro è dove andare."></canvas>
+    <p class="mappa-leg"><span class="leg-lena">●</span> ${protagonista()} <span class="leg-meta">◆</span> Dove andare${meta && meta.mappa !== nome ? ' (in un\'altra zona: ' + ({ campagna: 'verso Jüterbog', wittenberg: 'a Wittenberg', turingia: 'in Turingia', erfurt: 'a Erfurt' }[meta.mappa]) + ')' : ''}</p>`;
   const c = document.getElementById('mappa-tac');
   const larg = Math.min(corpo.clientWidth || 520, 560);
   const d = Math.min(window.devicePixelRatio || 1, 2);

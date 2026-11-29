@@ -35,7 +35,7 @@ test('capitolo 1 completo nel mondo, con il ritorno a piedi da Jüterbog', async
 
   await page.goto('mondo/');
   await page.evaluate(() => { MONDO.veloce = 8; });
-  await testo();
+  await continua(['Salta il prologo']);   // il prologo ha un test a parte (prologo.spec.js)
 
   // Tipografia e mercato
   await usa('grunenberg'); await continua();

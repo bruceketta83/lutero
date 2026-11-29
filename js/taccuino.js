@@ -37,6 +37,10 @@ const MELANTONE = `<div class="foglio">
 
 /* Le fonti del capitolo 1. trovata(): se Lena l'ha già trovata. */
 const FONTI = [
+  // Il prologo si gioca solo nel «mondo»: lì c'è anche la sua fonte.
+  ...(typeof MONDO !== 'undefined' ? [{ id: 'voto', titolo: 'Il voto a sant\'Anna', tipo: 'Fonte primaria, ma raccontata molti anni dopo',
+    chi: 'Martin Lutero; scrivono i suoi amici e studenti (Discorsi a tavola)', quando: 'Il fatto: 2 luglio 1505. Il racconto: molti anni dopo',
+    perChi: 'Gli amici e gli studenti a tavola con lui', perche: 'Spiegare perché è diventato frate', html: () => VOTO }] : []),
   { id: 'avviso', titolo: 'Avviso dell\'indulgenza', tipo: 'Fonte primaria, ricostruita per il gioco',
     chi: 'Gli uomini dell\'arcivescovo Alberto di Magonza', quando: '1517', perChi: 'Tutti i fedeli, anche chi non sa leggere',
     perche: 'Convincere la gente a dare un\'offerta per San Pietro', html: () => AVVISO },
@@ -65,7 +69,9 @@ const FONTI = [
 
 /* La linea del tempo: [anno per l'ordine, data, fatto, si vede se…] */
 const LINEA = [
-  [1505, '2 luglio 1505', 'Durante una tempesta, Martin promette di diventare monaco.', () => flag('lutero-1')],
+  [1505, '2 luglio 1505', 'Durante una tempesta, Martin promette di diventare monaco.', () => flag('lutero-1') || flag('voto')],
+  // Solo nel «mondo», dove si gioca il prologo.
+  ...(typeof MONDO !== 'undefined' ? [[1505.5, '17 luglio 1505', 'Martin entra nel convento degli agostiniani di Erfurt.', () => flag('convento')]] : []),
   [1509, '1509', 'A Wittenberg si stampa il libro delle reliquie del principe Federico.', () => trovata('libro-reliquie')],
   [1517.3, 'Primavera 1517', 'Frate Tetzel predica l\'indulgenza a Jüterbog, appena fuori dalla Sassonia.', () => flag('parole')],
   [1517.4, '1517', 'Grunenberg stampa «I sette salmi penitenziali» di Lutero.', () => flag('riga')],

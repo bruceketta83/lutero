@@ -27,6 +27,8 @@ const GLOSSARIO = {
   'caratteri mobili': 'Lettere di metallo (piombo, stagno e antimonio) fuse una per una. Si mettono in fila per comporre il testo. Dopo la stampa tornano nella cassa e si usano di nuovo.',
   tesi: 'Una frase breve che si vuole dimostrare in una disputa. Lutero scrisse 95 tesi sulle indulgenze, in latino.',
   disputa: 'Una discussione pubblica all\'università. Chi propone le tesi le difende, gli altri provano a dimostrare che sono sbagliate.',
+  voto: 'Una promessa solenne fatta a Dio o a un santo. Chi la rompe commette un peccato grave.',
+  'sant\'Anna': 'Secondo la tradizione, la madre di Maria. Era la protettrice dei minatori: molti la pregavano nei pericoli.',
   torchio: 'La pressa della tipografia. Una grande vite spinge un piano di legno che preme il foglio sui caratteri inchiostrati.',
 };
 const gl = (parola, testo) => `<a class="gl" data-gl="${parola}" href="#">${testo || parola}</a>`;
@@ -73,6 +75,21 @@ const LETTERA = `<div class="foglio">
 </div>`;
 
 /* La data in alto cambia con la storia. */
+/* ---------- Documenti del prologo ---------- */
+const VOTO = `<div class="foglio">
+  <p class="titolo-foglio">Il voto a sant'Anna</p>
+  <p>«Aiutami, sant'Anna, diventerò monaco!»</p>
+  <p class="nota-foglio">Lutero racconta la tempesta di Stotternheim molti anni dopo, a tavola con amici e studenti. Loro scrivono le sue parole: sono i <em>Discorsi a tavola</em>. Traduzione dal tedesco.</p>
+  <p class="nota-foglio">È una fonte primaria, perché parla Lutero stesso. Ma è scritta molto dopo i fatti: la memoria può cambiare i ricordi.</p>
+</div>`;
+const LETTERA_PADRE = `<div class="foglio">
+  <p class="titolo-foglio">Da Mansfeld, a mio figlio Martin</p>
+  <p>Ti ho fatto studiare per farti avvocato. Ho pagato i maestri, i libri, la casa a Erfurt. E tu mi lasci per un convento, senza chiedermi niente.</p>
+  <p>Un temporale ti ha fatto paura. E se quella voce non veniva da Dio?</p>
+  <p style="text-align:right"><em>Hans Luder</em></p>
+  <p class="nota-foglio">Questa lettera è inventata per il gioco. Che il padre fosse furioso lo racconta Lutero stesso, in una lettera al padre del 1521.</p>
+</div>`;
+
 function dataWittenberg() {
   if (flag('mappa')) return 'Wittenberg, dicembre 1517';
   if (flag('autunno')) return 'Wittenberg, 31 ottobre 1517';
@@ -80,6 +97,103 @@ function dataWittenberg() {
 }
 
 const STANZE = {
+  /* ======================= PROLOGO: LA TEMPESTA (1505) =======================
+     Si gioca con Martin (solo nel «mondo»). Fatti: PROGETTO.md, sezioni 6 e 9. */
+  campi: {
+    luogo: 'Strada per Erfurt, vicino a Stotternheim',
+    data: '2 luglio 1505',
+    ingresso() {
+      if (!flag('vista-campi')) return '';   // l'inizio lo racconta introPrologo()
+      return flag('libro-legge') ? 'La strada per Erfurt. Il vento piega il grano.' : 'Il mio libro di legge è ancora nel fango, sulla strada.';
+    },
+    personaggi: [],
+    oggetti: [
+      {
+        id: 'libro', nome: 'Il libro di legge',
+        azione() {
+          if (flag('libro-legge')) return;
+          setFlag('libro-legge');
+          prendi('libro-legge', 'un libro di legge');
+          conversa([
+            ['Martin', 'Il mio libro di legge è caduto nel fango. Lo pulisco con la manica, come posso.'],
+            ['Martin', 'Mio padre l\'ha pagato caro. Vuole un figlio avvocato, con una bella casa e un buon matrimonio.'],
+          ]);
+        },
+      },
+      {
+        id: 'cartello', nome: 'Il cartello',
+        azione() {
+          setFlag('cartello');
+          dialogo('Martin', variante('cartello', [
+            'Sul cartello c\'è scritto: «Erfurt». La freccia indica la strada davanti a me. Ancora qualche ora di cammino.',
+            'Erfurt è di là. Se piove così, arrivo di notte.',
+          ]));
+        },
+      },
+      {
+        id: 'albero', nome: 'L\'albero nel campo',
+        azione() {
+          if (flag('albero-visto')) { dialogo('Martin', 'Sotto quell\'albero no. Meglio camminare svelto verso Erfurt.'); return; }
+          setFlag('albero-visto');
+          conversa([
+            ['Martin', 'Un albero da solo, in mezzo al campo. Potrei ripararmi sotto i rami.'],
+            ['Taccuino dello storico', 'Attenzione. Il fulmine colpisce spesso le cose alte e isolate, come un albero solo in un campo. Ripararsi lì sotto è pericoloso.'],
+            ['Taccuino dello storico', 'Nel 1505 nessuno sa che cos\'è davvero un fulmine. Molti pensano che sia un segno di Dio, o un attacco del diavolo.'],
+          ]);
+        },
+      },
+    ],
+    uscite: [
+      {
+        id: 'avanti', etichetta: 'Verso Erfurt',
+        aperta: () => flag('libro-legge'),
+        chiusa: [
+          'Il mio libro di legge è rimasto nel fango, sulla strada. Non posso lasciarlo lì.',
+          'Senza il libro non vado avanti. A mio padre è costato caro.',
+        ],
+      },
+    ],
+  },
+  tempesta: {
+    luogo: 'Strada per Erfurt, vicino a Stotternheim',
+    data: '2 luglio 1505',
+    ingresso() {
+      if (!flag('voto')) { setTimeout(scenaFulmine, 60); return ''; }
+      return 'Il punto dove è caduto il fulmine. La terra è ancora bruciata.';
+    },
+    personaggi: [],
+    oggetti: [],
+    uscite: [],
+  },
+  erfurt: {
+    luogo: 'Convento degli agostiniani, Erfurt',
+    data: '17 luglio 1505',
+    ingresso() {
+      if (!flag('vista-erfurt')) {
+        setFlag('vista-erfurt');
+        return 'Erfurt, due settimane dopo. Davanti al portone del convento degli ' + gl('agostiniani') + '. Ieri sera ho salutato i miei amici con una cena. Stamattina mi hanno accompagnato fin qui.';
+      }
+      return 'Il portone del convento. Il portinaio aspetta.';
+    },
+    personaggi: [
+      {
+        id: 'portinaio-e', nome: 'Il portinaio di Erfurt', img: 'img/chars/portinaio.webp', x: 260, verso: -1, alto: 1.08,   // immagine provvisoria: arriva portinaio-erfurt (docs/PROMPT-PERSONAGGI.md)
+        parla() { portinaioErfurt(); },
+      },
+    ],
+    oggetti: [
+      {
+        id: 'portone', nome: 'Il portone del convento',
+        azione() {
+          dialogo('Martin', flag('convento')
+            ? 'Il portone si è chiuso dietro di me. Da oggi la mia casa è qui.'
+            : 'Il portone del convento è chiuso. Prima devo parlare con il portinaio.');
+        },
+      },
+    ],
+    uscite: [],
+  },
+
   /* ======================= TIPOGRAFIA ======================= */
   tipografia: {
     luogo: 'Tipografia di Mastro Grunenberg',
@@ -1327,4 +1441,74 @@ function agnesFinale() {
     setFlag('finale');
     dialogo('', '<em>Fine del capitolo 1. Il capitolo 2, la disputa di Lipsia, arriva presto.</em>');
   });
+}
+
+/* ======================= PROLOGO: funzioni ======================= */
+/* Inizio del prologo: voce di Lena, poi si può giocare o saltare. */
+function introPrologo() {
+  conversa([
+    ['Lena', 'Questa storia me l\'ha raccontata lui, molti anni dopo.'],
+    ['Lena', 'Il 2 luglio 1505 Martin Luder ha ventun anni. Studia legge all\'università di Erfurt. Torna a piedi dalla casa dei genitori, a Mansfeld.'],
+  ], () => dialogo('', '<em>Prologo: «La tempesta».</em> Qui giochi con Martin. Tocca il terreno per camminare, tocca le cose per guardarle.', [
+    { testo: 'Inizia il prologo', fai: (e) => {
+      e.stopPropagation();
+      setFlag('vista-campi');
+      dialogo('Martin', 'Il cielo diventa nero sopra i campi. Erfurt è ancora lontana, e il vento porta la pioggia.');
+    } },
+    { testo: 'Salta il prologo', fai: (e) => { e.stopPropagation(); saltaPrologo(); } },
+  ]));
+}
+function saltaPrologo() {
+  setFlag('prologo');
+  $('scelte').innerHTML = '';
+  cambiaStanza('tipografia');
+}
+/* Il fulmine: lampo, tuono, il voto. */
+function scenaFulmine() {
+  if (flag('voto')) return;
+  if (typeof stato !== 'undefined') stato.cammina = null;
+  if (typeof lampo === 'function') lampo(true);
+  conversa([
+    ['', '<em>Un lampo bianco. Un tuono che scuote la terra.</em>'],
+    ['Martin', 'Il fulmine è caduto a pochi passi da me. Il colpo mi ha buttato a terra, nel fango.'],
+    ['Martin', 'Se muoio qui, adesso, senza ' + gl('confessione') + '… dove va la mia anima?'],
+  ], () => dialogo('Martin', 'Chi mi aiuta?', [
+    { testo: '«Aiutami, sant\'Anna, diventerò monaco!»', fai: (e) => {
+      e.stopPropagation();
+      setFlag('voto');
+      fonte('voto');
+      conversa([
+        ['Martin', 'Aiutami, ' + gl('sant\'Anna') + ', diventerò monaco!'],
+        ['Taccuino dello storico', 'Sant\'Anna è la protettrice dei minatori. Il padre di Martin, Hans, lavora nelle miniere e nelle fonderie di rame di Mansfeld.'],
+        ['Taccuino dello storico', 'Un ' + gl('voto') + ' fatto per paura, in un temporale. Martin poteva dimenticarlo. Invece lo mantiene.'],
+      ], () => dialogo('', '<em>Due settimane dopo…</em>', [
+        { testo: 'Continua', fai: (e2) => { e2.stopPropagation(); $('scelte').innerHTML = ''; cambiaStanza('erfurt'); } },
+      ]));
+    } },
+  ]));
+}
+/* Al portone di Erfurt: Martin lascia il libro di legge, poi arriva la lettera del padre. */
+function portinaioErfurt() {
+  if (flag('convento')) { dialogo('Il portinaio di Erfurt', 'Entra, fratello. Il priore ti aspetta.'); return; }
+  conversa([
+    ['Il portinaio di Erfurt', 'Chi bussa al convento?'],
+    ['Martin', 'Martin Luder, maestro delle arti, di Mansfeld. Chiedo di entrare tra gli ' + gl('agostiniani') + '.'],
+    ['Il portinaio di Erfurt', 'Chi entra qui lascia fuori le cose del mondo. Cosa porti con te?'],
+    ['Martin', 'Ho venduto quasi tutti i miei libri. Mi restano questo libro di legge e due poeti latini: Virgilio e Plauto.'],
+  ], () => dialogo('Il portinaio di Erfurt', 'In convento il libro di legge non ti serve più.', [
+    { testo: 'Dai il libro di legge al portinaio', fai: (e) => {
+      e.stopPropagation();
+      lascia('libro-legge');
+      setFlag('convento');
+      conversa([
+        ['Il portinaio di Erfurt', 'Bene. I poeti puoi tenerli, per ora. È arrivato anche un messaggio per te, da Mansfeld.'],
+        ['Taccuino dello storico', 'Secondo la tradizione, Martin porta in convento solo due libri: Virgilio e Plauto. Il libro di legge resta fuori, con la vita di prima.'],
+      ], () => leggi('Una lettera da Mansfeld', LETTERA_PADRE, () => conversa([
+        ['Martin', 'Mio padre è furioso. Ma ho fatto un voto. Non posso tornare indietro.'],
+        ['Lena', 'Così Martin diventa frate. Molti anni dopo, a Wittenberg, lo conosco io: è il dottor Martin.'],
+      ], () => dialogo('', '<em>Dodici anni dopo. Wittenberg, 1517.</em>', [
+        { testo: 'Inizia il capitolo 1', fai: (e2) => { e2.stopPropagation(); saltaPrologo(); } },
+      ]))));
+    } },
+  ]));
 }

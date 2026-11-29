@@ -155,11 +155,24 @@ menacing posture. A small dark red seal pendant on his chest is the ONLY
 coloured element (#8b1e1e).
 ```
 
-**Frate portinaio (Erfurt)** — `portinaio.png`
+**Frate portinaio (Convento Nero, Wittenberg, 1517)** — `portinaio.png`
 ```
 An old Augustinian monk, gatekeeper. Thin, slightly bent, white tonsure, kind
 wrinkled face. Plain black habit, a ring of large iron keys at the belt.
 ```
+
+**Portinaio di Erfurt (prologo, 1505)** — `portinaio-erfurt.png`
+```
+A stocky Augustinian friar of about 45, gatekeeper of the monastery in Erfurt
+in 1505. Broad square face, clean-shaven, heavy eyebrows, calm but strict eyes.
+A wide monk's tonsure, short dark hair turning grey at the sides. Plain black
+Augustinian habit, black leather belt, the hood down on the shoulders, sleeves
+pushed back on strong forearms. He holds one big old iron key in his right hand.
+His left hand is a little raised and open, as if to say "wait".
+He must look clearly different from the old, thin, bent gatekeeper of
+Wittenberg: younger, heavier, upright.
+```
+Comando: `python3 tools/texture_mondo.py abitante portinaio-erfurt originali/personaggi/portinaio-erfurt.png`. Poi nel gioco cambio l'immagine del portinaio di Erfurt (oggi usa `portinaio.webp`).
 
 ## Controllo del risultato
 

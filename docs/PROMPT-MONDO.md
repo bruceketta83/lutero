@@ -214,33 +214,35 @@ Altri nomi validi per gli oggetti: `casse`, `scaffale`, `scrittoio`, `leggio`, `
 
 Stesso **blocco di stile degli oggetti**. Fra parentesi la base sulla mappa (caselle lungo x × lungo y): disegna l'oggetto ruotato di 45°, con il lato lungo da in alto a sinistra a in basso a destra.
 
+✅ = immagine già nel gioco (originale in `originali/mondo/`). Tutti gli oggetti della tabella hanno un'immagine. Restano nel codice solo `sbarra`, `folla` e `albero-corvi` (si muovono) e la `torre`.
+
 | File | Dove | Descrizione per il prompt |
 | :--- | :--- | :--- |
-| `casse.png` (2 × 1) | Tipografia | A tall wooden type case cabinet of a 16th-century printing shop: many small shallow drawers in a grid, a sloped top with open compartments full of tiny metal letters. |
-| `tavolo-mazzi.png` (1 × 1) | Tipografia | A small sturdy wooden table with two leather ink balls on wooden handles and a flat stone slab smeared with black ink. |
-| `stendino.png` (2 × 1) | Tipografia | Two wooden poles with a cord between them, printed paper sheets hanging to dry on the cord. |
-| `lampada.png` (1 × 1) | Tipografia | A small wooden stool with a simple iron oil lamp on it, a small flame, a little smoke. |
-| `risme.png` (1 × 1) | Tipografia | A stack of paper reams wrapped in coarse paper and tied with string, on a low wooden pallet. |
-| `botte.png` (1 × 1) | Tipografia, mercato | A wooden barrel with iron hoops, slightly worn. |
-| `cesto.png` (1 × 1) | Mercato | A round wicker basket with a few apples and a cloth. |
-| `bacheca.png` (1 × 1) | Mercato | A wooden notice board on two posts, with a small roof. Several blank paper notices nailed on it; one notice has a small deep red wax seal (#8b1e1e). |
-| `albero.png` (1 × 1) | Cortile, piazze | A bare, leafless old tree in early spring, twisted branches, thick trunk. |
-| `legna.png` (1 × 1) | Cortile del convento | A neat pile of split firewood logs, the cut ends facing the viewer. |
-| `panca.png` (1 × 1) | Cortile del convento | A simple long wooden bench, worn smooth. |
-| `scaffale.png` (1 × 1) | Cella | A tall narrow wooden bookshelf full of old leather-bound books and a few rolled papers. |
-| `scrittoio.png` (1 × 1) | Cella | A small wooden writing desk with papers covered in handwriting, an inkwell and a goose quill. |
-| `tavolino-candela.png` (1 × 1) | Cella | A small wooden stool with a short tallow candle in an iron holder, a small flame. |
-| `leggio.png` (1 × 1) | Cella | A wooden lectern on a single post, with a large open Bible on it. |
-| `scaffale-reliquie.png` (2 × 1) | Sala delle reliquie | A wooden shelf with many small silver and wooden reliquary boxes, some decorated with crosses. |
-| `croce-argento.png` (1 × 1) | Sala delle reliquie | A silver processional cross on a small wooden stand. |
-| `candelabro.png` (1 × 1) | Sala delle reliquie | A tall iron floor candelabrum with three lit beeswax candles. |
-| `teca.png` (1 × 1) | Sala delle reliquie | A small glass reliquary case on a stone pedestal, a tiny wrapped bone inside, seen through the glass. |
-| `scrigno.png` (1 × 1) | Sala delle reliquie | A small ornate wooden chest with carved saints and metal corners, closed with a padlock. |
-| `tavolo-libro.png` (1 × 1) | Sala delle reliquie | A small table with a large open printed book showing woodcut pictures of relics. |
-| `libro-grande.png` (1 × 1) | Sala delle reliquie | A low table with a huge closed book with metal corners and a small wooden cross on top. |
-| `croce-vaso.png` (1 × 1) | Sala delle reliquie | A small table with a tall silver cross and a metal vase. |
-| `stendardo.png` (1 × 1) | Jüterbog | A wooden pole with a hanging banner. The ONLY colour: the banner is deep dark red (#8b1e1e) with two crossed off-white keys. |
-| `casotto.png` (2 × 2) | Confine | A small wooden guard hut at a border post: plank walls, a small door, a pyramid roof of wooden shingles. |
+| ✅ `casse.png` (2 × 1) | Tipografia | A tall wooden type case cabinet of a 16th-century printing shop: many small shallow drawers in a grid, a sloped top with open compartments full of tiny metal letters. |
+| ✅ `tavolo-mazzi.png` (1 × 1) | Tipografia | A small sturdy wooden table with two leather ink balls on wooden handles and a flat stone slab smeared with black ink. |
+| ✅ `stendino.png` (2 × 1) | Tipografia | Two wooden poles with a cord between them, printed paper sheets hanging to dry on the cord. |
+| ✅ `lampada.png` (1 × 1) | Tipografia | A small wooden stool with a simple iron oil lamp on it, a small flame, a little smoke. |
+| ✅ `risme.png` (1 × 1) | Tipografia | A stack of paper reams wrapped in coarse paper and tied with string, on a low wooden pallet. |
+| ✅ `botte.png` (1 × 1) | Tipografia, mercato | A wooden barrel with iron hoops, slightly worn. |
+| ✅ `cesto.png` (1 × 1) | Mercato | A round wicker basket with a few apples and a cloth. |
+| ✅ `bacheca.png` (1 × 1) | Mercato | A wooden notice board on two posts, with a small roof. Several blank paper notices nailed on it; one notice has a small deep red wax seal (#8b1e1e). |
+| ✅ `albero.png` (1 × 1) | Cortile, piazze | A bare, leafless old tree in early spring, twisted branches, thick trunk. |
+| ✅ `legna.png` (1 × 1) | Cortile del convento | A neat pile of split firewood logs, the cut ends facing the viewer. |
+| ✅ `panca.png` (1 × 1) | Cortile del convento | A simple long wooden bench, worn smooth. |
+| ✅ `scaffale.png` (1 × 1) | Cella | A tall narrow wooden bookshelf full of old leather-bound books and a few rolled papers. |
+| ✅ `scrittoio.png` (1 × 1) | Cella | A small wooden writing desk with papers covered in handwriting, an inkwell and a goose quill. |
+| ✅ `tavolino-candela.png` (1 × 1) | Cella | A small wooden stool with a short tallow candle in an iron holder, a small flame. |
+| ✅ `leggio.png` (1 × 1) | Cella | A wooden lectern on a single post, with a large open Bible on it. |
+| ✅ `scaffale-reliquie.png` (2 × 1) | Sala delle reliquie | A wooden shelf with many small silver and wooden reliquary boxes, some decorated with crosses. |
+| ✅ `croce-argento.png` (1 × 1) | Sala delle reliquie | A silver processional cross on a small wooden stand. |
+| ✅ `candelabro.png` (1 × 1) | Sala delle reliquie | A tall iron floor candelabrum with three lit beeswax candles. |
+| ✅ `teca.png` (1 × 1) | Sala delle reliquie | A small glass reliquary case on a stone pedestal, a tiny wrapped bone inside, seen through the glass. |
+| ✅ `scrigno.png` (1 × 1) | Sala delle reliquie | A small ornate wooden chest with carved saints and metal corners, closed with a padlock. |
+| ✅ `tavolo-libro.png` (1 × 1) | Sala delle reliquie | A small table with a large open printed book showing woodcut pictures of relics. |
+| ✅ `libro-grande.png` (1 × 1) | Sala delle reliquie | A low table with a huge closed book with metal corners and a small wooden cross on top. |
+| ✅ `croce-vaso.png` (1 × 1) | Sala delle reliquie | A small table with a tall silver cross and a metal vase. |
+| ✅ `stendardo.png` (1 × 1) | Jüterbog | A wooden pole with a hanging banner. The ONLY colour: the banner is deep dark red (#8b1e1e) with two crossed off-white keys. |
+| ✅ `casotto.png` (2 × 2) | Confine | A small wooden guard hut at a border post: plank walls, a small door, a pyramid roof of wooden shingles. |
 
 Comando per ogni oggetto: `python3 tools/texture_mondo.py oggetto NOME originali/mondo/NOME.png`
 

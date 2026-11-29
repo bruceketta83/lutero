@@ -214,19 +214,19 @@ Altri nomi validi per gli oggetti: `casse`, `scaffale`, `scrittoio`, `leggio`, `
 
 Stesso **blocco di stile degli oggetti**. Fra parentesi la base sulla mappa (caselle lungo x × lungo y): disegna l'oggetto ruotato di 45°, con il lato lungo da in alto a sinistra a in basso a destra.
 
-✅ = immagine già nel gioco (originale in `originali/mondo/`). Gli altri sono ancora disegnati nel codice.
+✅ = immagine già nel gioco (originale in `originali/mondo/`). Tutti gli oggetti della tabella hanno un'immagine. Restano nel codice solo `sbarra`, `folla` e `albero-corvi` (si muovono) e la `torre`.
 
 | File | Dove | Descrizione per il prompt |
 | :--- | :--- | :--- |
-| `casse.png` (2 × 1) | Tipografia | A tall wooden type case cabinet of a 16th-century printing shop: many small shallow drawers in a grid, a sloped top with open compartments full of tiny metal letters. |
-| `tavolo-mazzi.png` (1 × 1) | Tipografia | A small sturdy wooden table with two leather ink balls on wooden handles and a flat stone slab smeared with black ink. |
-| `stendino.png` (2 × 1) | Tipografia | Two wooden poles with a cord between them, printed paper sheets hanging to dry on the cord. |
-| `lampada.png` (1 × 1) | Tipografia | A small wooden stool with a simple iron oil lamp on it, a small flame, a little smoke. |
-| `risme.png` (1 × 1) | Tipografia | A stack of paper reams wrapped in coarse paper and tied with string, on a low wooden pallet. |
-| `botte.png` (1 × 1) | Tipografia, mercato | A wooden barrel with iron hoops, slightly worn. |
-| `cesto.png` (1 × 1) | Mercato | A round wicker basket with a few apples and a cloth. |
-| `bacheca.png` (1 × 1) | Mercato | A wooden notice board on two posts, with a small roof. Several blank paper notices nailed on it; one notice has a small deep red wax seal (#8b1e1e). |
-| `albero.png` (1 × 1) | Cortile, piazze | A bare, leafless old tree in early spring, twisted branches, thick trunk. |
+| ✅ `casse.png` (2 × 1) | Tipografia | A tall wooden type case cabinet of a 16th-century printing shop: many small shallow drawers in a grid, a sloped top with open compartments full of tiny metal letters. |
+| ✅ `tavolo-mazzi.png` (1 × 1) | Tipografia | A small sturdy wooden table with two leather ink balls on wooden handles and a flat stone slab smeared with black ink. |
+| ✅ `stendino.png` (2 × 1) | Tipografia | Two wooden poles with a cord between them, printed paper sheets hanging to dry on the cord. |
+| ✅ `lampada.png` (1 × 1) | Tipografia | A small wooden stool with a simple iron oil lamp on it, a small flame, a little smoke. |
+| ✅ `risme.png` (1 × 1) | Tipografia | A stack of paper reams wrapped in coarse paper and tied with string, on a low wooden pallet. |
+| ✅ `botte.png` (1 × 1) | Tipografia, mercato | A wooden barrel with iron hoops, slightly worn. |
+| ✅ `cesto.png` (1 × 1) | Mercato | A round wicker basket with a few apples and a cloth. |
+| ✅ `bacheca.png` (1 × 1) | Mercato | A wooden notice board on two posts, with a small roof. Several blank paper notices nailed on it; one notice has a small deep red wax seal (#8b1e1e). |
+| ✅ `albero.png` (1 × 1) | Cortile, piazze | A bare, leafless old tree in early spring, twisted branches, thick trunk. |
 | ✅ `legna.png` (1 × 1) | Cortile del convento | A neat pile of split firewood logs, the cut ends facing the viewer. |
 | ✅ `panca.png` (1 × 1) | Cortile del convento | A simple long wooden bench, worn smooth. |
 | ✅ `scaffale.png` (1 × 1) | Cella | A tall narrow wooden bookshelf full of old leather-bound books and a few rolled papers. |

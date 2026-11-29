@@ -25,7 +25,7 @@ La stessa storia del capitolo 1, giocata in un altro modo:
 10. Suoni fatti nel codice (passi, porte, campane, pioggia, vento, torchio), con il pulsante 🔈 per spegnerli.
 11. Dopo il primo viaggio, la porta della città porta direttamente a Jüterbog.
 
-Grafica: tutto è disegnato nel codice, con ombre, grana di carta e buio tratteggiato. Le texture fatte con Gemini sostituiscono il disegno una alla volta: prompt in [docs/PROMPT-MONDO.md](docs/PROMPT-MONDO.md), strumento `tools/texture_mondo.py`.
+Grafica: suoli, muri, tetti, oggetti e abitanti sono immagini fatte con Gemini. Le case, le ombre, la grana di carta e il buio tratteggiato sono disegnati nel codice. Prompt e strumento: prompt in [docs/PROMPT-MONDO.md](docs/PROMPT-MONDO.md), strumento `tools/texture_mondo.py`.
 
 File in `mondo/`: `mappa.js` (caselle, zone, oggetti, personaggi), `abitanti.js` (parole chiave e abitanti nuovi), `disegno.js` (grafica a inchiostro nel codice), `motore.js`. Dialoghi, prove e fonti vengono da `js/stanze.js`: una modifica alla storia vale per le due versioni. Il salvataggio è separato (`lutero-mondo-v1`).
 

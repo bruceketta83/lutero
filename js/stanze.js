@@ -114,6 +114,7 @@ const STANZE = {
         id: 'grunenberg', nome: 'Mastro Grunenberg', img: 'img/chars/grunenberg.webp',
         x: 300, verso: -1, alto: 1.15,
         parla() {
+          if (flag('lettera') && !flag('ritorno')) setFlag('ritorno');   // tornata a piedi, senza Hans
           if (flag('ritorno')) { grunenbergRitorno(); return; }
           if (flag('missione')) {
             dialogo('Mastro Grunenberg', 'Il dottor Martin mi ha mandato un ragazzo con un biglietto: per qualche giorno lavori per lui. Vai, ma torna presto.');
@@ -447,6 +448,7 @@ const STANZE = {
         id: 'lutero', nome: 'Il dottor Martin', img: 'img/chars/lutero.webp',
         x: 290, verso: -1, alto: 1.17,
         parla() {
+          if (flag('lettera') && !flag('ritorno')) setFlag('ritorno');   // tornata a piedi, senza Hans
           if (flag('ritorno')) { luteroRitorno(); return; }
           if (!flag('lutero-1')) {
             conversa([
@@ -475,6 +477,11 @@ const STANZE = {
           } else {
             if (!flag('spalatino-1')) {
               dialogo('Il dottor Martin', 'Prima il biglietto a Spalatino. Dal mercato prendi la strada in fondo, a destra della bacheca: porta alla Chiesa del Castello.');
+              return;
+            }
+            if (flag('parole')) {
+              // Ha sentito Tetzel, ma le manca ancora la lettera d'indulgenza.
+              dialogo('Il dottor Martin', 'Le parole del predicatore le hai. Ora mi serve una lettera d\'indulgenza, copiata parola per parola. A Jüterbog qualcuno l\'avrà comprata.');
               return;
             }
             dialogo('Il dottor Martin', variante('lutero-dopo', [

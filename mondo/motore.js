@@ -447,7 +447,12 @@ function arrivo(c) {
   const v = mappa.varcoA[idx(x, y)];
   if (v && v.vai) {
     const u = uscitaVarco(v);
-    if (!u || apertaUscita(u)) { stato.cammina = null; teletrasporta(v.vai.mappa, v.vai.x, v.vai.y); return; }
+    if (!u || apertaUscita(u)) {
+      stato.cammina = null;
+      // Da Jüterbog a piedi, con le prove: è il ritorno (come con il carro di Hans), si va in tipografia.
+      if (v.vai.mappa === 'wittenberg' && flag('lettera') && !flag('ritorno')) { setFlag('ritorno'); cambiaStanza('tipografia'); return; }
+      teletrasporta(v.vai.mappa, v.vai.x, v.vai.y); return;
+    }
   }
   const z = zonaDi(x, y);
   if (z && z !== stato.idStanza) entraZona(z);
@@ -668,7 +673,7 @@ function mostraArgomenti() {
 function nascondiArgomenti() { const b = $('argomenti'); if (b) { b.hidden = true; b.innerHTML = ''; } }
 
 /* ---------- Disegno del mondo ---------- */
-let cv, ctx, dpr = 1, scala = 1, larg = 0, alt = 0;
+let cv, ctx, dpr = 1, scala = 0, larg = 0, alt = 0, scalaFuori = 1, scalaDentro = 1.5;
 let bersagli = [];
 let mostraTutto = 0;
 let sopra = null;       // cosa c'è sotto il puntatore (desktop)
@@ -681,8 +686,12 @@ function ridimensiona() {
   dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   cv.width = Math.max(1, Math.round(larg * dpr)); cv.height = Math.max(1, Math.round(alt * dpr));
   cv.style.width = larg + 'px'; cv.style.height = alt + 'px';
-  // Visuale più vicina: sul telefono si vedono circa 6 caselle in larghezza.
-  scala = Math.max(1.0, Math.min(2.2, Math.min(larg / 380, alt / 280)));
+  // Visuale: fuori si vedono circa 9 caselle in larghezza, dentro le case circa 6.
+  // Una casella è larga TW (64): 9 caselle = 576, 6 caselle = 384.
+  // Conta la larghezza; l'altezza limita solo le finestre molto basse e larghe.
+  scalaFuori = Math.max(0.5, Math.min(3, larg / (9 * TW), alt / 200));
+  scalaDentro = Math.max(0.75, Math.min(4, larg / (6 * TW), alt / 150));
+  if (!scala || scala === 1) scala = scalaFuori;
 }
 
 function zonaAperta() { return ['mercato', 'cortile', 'chiesa', 'confine', 'jueterbog'].includes(stato.idStanza); }
@@ -717,6 +726,13 @@ function ordina(lista) {
 }
 
 function disegna(ora) {
+  // Dentro una casa la visuale si avvicina, fuori si allontana: passaggio morbido.
+  {
+    const lx = Math.floor(stato.x), ly = Math.floor(stato.y);
+    const inCasa = mappa.tetti.some(t => lx >= t.x0 && lx <= t.x1 && ly >= t.y0 && ly <= t.y1);
+    const meta = inCasa ? scalaDentro : scalaFuori;
+    scala = ridotto() || Math.abs(meta - scala) < 0.005 ? meta : scala + (meta - scala) * 0.12;
+  }
   const k = scala * dpr;
   const R = Math.min(4, Math.max(1, Math.round(k * 2) / 2));
   const t = ora / 1000;
@@ -947,7 +963,7 @@ function figuraScalata(src, hpx) {
 }
 function disegnaImmagine(src, sx, sy, Hm, verso) {
   const k = scala * dpr;
-  const hpx = Math.round(Hm * k);
+  const hpx = Math.max(8, Math.round(Hm * k / 6) * 6);
   const f = figuraScalata(src, hpx);
   const Wm = Hm * 560 / 720;
   if (!f) return;

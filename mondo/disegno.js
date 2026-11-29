@@ -1073,6 +1073,9 @@ const SCALA_OGGETTI = {
   leggio: 0.68, 'scaffale-reliquie': 0.7, 'croce-argento': 0.53, candelabro: 0.48, teca: 0.68, scrigno: 0.6,
   'tavolo-libro': 0.72, 'libro-grande': 0.7, 'croce-vaso': 0.85,
   casse: 0.65, 'tavolo-mazzi': 0.72, stendino: 1, lampada: 0.55, risme: 0.75, botte: 0.6, cesto: 0.5, bacheca: 1.1, albero: 1.8, cartello: 0.9,
+  // Capitolo 2
+  'cattedra-martino': 0.9, 'cattedra-giorgio': 0.9, 'tavolo-notai': 0.85, banchi: 0.8, seggio: 0.75, 'carro-rotto': 1.0,
+  'bancarella-libri': 0.95, drappo: 0.8,
 };
 /* Le immagini hanno il lato lungo lungo l'asse y della mappa: se l'oggetto è lungo x, si specchia. */
 const OGGETTI_LUNGHI = new Set(['carro', 'bancarella', 'scaffale-reliquie', 'stendino']);

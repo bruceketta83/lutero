@@ -91,6 +91,9 @@ const LETTERA_PADRE = `<div class="foglio">
 </div>`;
 
 function dataWittenberg() {
+  // Capitolo 2 (solo nel «mondo», js/capitolo2.js).
+  if (flag('ritorno-lipsia')) return 'Wittenberg, luglio 1519';
+  if (flag('cap2')) return 'Wittenberg, primavera 1519';
   if (flag('mappa')) return 'Wittenberg, dicembre 1517';
   if (flag('autunno')) return 'Wittenberg, 31 ottobre 1517';
   return 'Wittenberg, primavera 1517';
@@ -209,6 +212,7 @@ const STANZE = {
       [210, 205, 150, false], // centro del pavimento
     ],
     ingresso() {
+      if (flag('cap2')) return ingressoTipografiaCap2();
       if (flag('autunno') && !flag('vista-tipografia-autunno')) {
         setFlag('vista-tipografia-autunno');
         return 'La bottega, in autunno. Fuori piove. Il Mastro ha acceso la lampada già a metà pomeriggio.';
@@ -228,6 +232,7 @@ const STANZE = {
         id: 'grunenberg', nome: 'Mastro Grunenberg', img: 'img/chars/grunenberg.webp',
         x: 300, verso: -1, alto: 1.15,
         parla() {
+          if (flag('cap2')) { grunenbergCap2(); return; }
           if (flag('lettera') && !flag('ritorno')) setFlag('ritorno');   // tornata a piedi, senza Hans
           if (flag('ritorno')) { grunenbergRitorno(); return; }
           if (flag('missione')) {
@@ -260,6 +265,7 @@ const STANZE = {
       {
         id: 'casse', nome: 'Casse dei caratteri', zona: [14, 88, 106, 52], vaiA: 95,
         azione() {
+          if (flag('tesi13-compito') && !flag('tesi13')) { minigiocoTesi13(); return; }
           if (flag('salmi') && !flag('riga')) { minigiocoSalmi(); return; }
           if (flag('lavoro-tesi') && !flag('tesi-composta')) { minigiocoTesi(); return; }
           dialogo('Lena', variante('casse', this.testo));
@@ -562,6 +568,7 @@ const STANZE = {
         id: 'lutero', nome: 'Il dottor Martin', img: 'img/chars/lutero.webp',
         x: 290, verso: -1, alto: 1.17,
         parla() {
+          if (flag('cap2')) { luteroCap2(); return; }
           if (flag('lettera') && !flag('ritorno')) setFlag('ritorno');   // tornata a piedi, senza Hans
           if (flag('ritorno')) { luteroRitorno(); return; }
           if (!flag('lutero-1')) {
@@ -1419,6 +1426,14 @@ function minigiocoTesi() {
 
 /* Il finale del capitolo: Lena legge la tesi 43 a Frau Agnes. */
 function agnesFinale() {
+  // Nel «mondo» il capitolo 2 comincia da qui (js/capitolo2.js).
+  const cap2 = typeof iniziaCapitolo2 === 'function';
+  if (flag('finale') && cap2 && !flag('cap2')) {
+    dialogo('Frau Agnes', 'Grazie ancora per la tesi, Lena. Dio ti benedica.', [
+      { testo: 'Inizia il capitolo 2', fai: (e) => { e.stopPropagation(); iniziaCapitolo2(); } },
+    ]);
+    return;
+  }
   if (flag('finale')) {
     dialogo('Frau Agnes', variante('agnes-fine', [
       'La vicina sta meglio, sai? I bambini hanno mangiato tutto l\'inverno.',
@@ -1439,6 +1454,12 @@ function agnesFinale() {
     ['Taccuino dello storico', 'Agosto 1518. Al Convento Nero arriva una lettera con un sigillo rosso. Viene da Roma: il papa chiama Lutero a rispondere delle sue tesi.'],
   ], () => {
     setFlag('finale');
+    if (cap2) {
+      dialogo('', '<em>Fine del capitolo 1.</em>', [
+        { testo: 'Inizia il capitolo 2', fai: (e) => { e.stopPropagation(); iniziaCapitolo2(); } },
+      ]);
+      return;
+    }
     dialogo('', '<em>Fine del capitolo 1. Il capitolo 2, la disputa di Lipsia, arriva presto.</em>');
   });
 }

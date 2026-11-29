@@ -318,7 +318,83 @@ const ERFURT = (() => {
   return m;
 })();
 
-const MAPPE = { wittenberg: WITTENBERG, campagna: CAMPAGNA, turingia: TURINGIA, erfurt: ERFURT };
+/* ======================= LIPSIA (capitolo 2, 1519) =======================
+   Fatti: PROGETTO.md, sezione 10. Il municipio è quello gotico (quello di oggi è del 1556).
+   Lutero alloggia dal tipografo Melchior Lotter, nella Hainstraße.
+   La disputa è nella sala di corte del castello della Pleissenburg. */
+const LIPSIA = (() => {
+  const m = nuovaMappa(44, 30, 'ciottoli');
+  zona(m, 0, 0, 43, 29, 'lipsia-mercato');
+  zona(m, 26, 0, 43, 14, 'grimma');
+  zona(m, 26, 15, 43, 29, 'castello');
+  zona(m, 0, 17, 19, 29, 'tommaso');
+  // Mura della città, con la porta di Grimma a est.
+  muriColonna(m, 0, 0, 29, 'mura');
+  muriRiga(m, 0, 43, 29, 'mura');
+  muriColonna(m, 43, 0, 29, 'mura');
+  togliMuro(m, 43, 13);
+  m.varchi.push({ caselle: [[43, 13]], arco: 'y', uscite: { grimma: 'porta-grimma' } });
+  riempi(m, 26, 0, 42, 3, 'erba');
+  // Il municipio, a nord della piazza.
+  edificio(m, 12, 1, 24, 6, { muri: 'pietra', pavimento: 'pietra', tetto: 'tegole', colmo: 'x' });
+  m.pareti.push({ x: 18, y: 6, faccia: 'sx', disegno: 'portale' });
+  m.pareti.push({ x: 14, y: 6, faccia: 'sx', disegno: 'vetrata' });
+  m.pareti.push({ x: 22, y: 6, faccia: 'sx', disegno: 'vetrata' });
+  fila(m, 1, 11, 1, 7, [3, 4, 4], [{ tetto: 'tegole', piani: 2, camino: true }, { tetto: 'scandole', piani: 2 }, { tetto: 'tegole', piani: 2, terra: 'pietra' }]);
+  // Grimmaische Straße: case a nord e a sud.
+  fila(m, 26, 42, 4, 10, [3, 4, 3, 3], [{ tetto: 'tegole', piani: 2 }, { tetto: 'tegole', piani: 2, camino: true, terra: 'pietra' }, { tetto: 'scandole', piani: 2 }, { tetto: 'tegole', piani: 2 }]);
+  fila(m, 26, 42, 15, 17, [4, 4, 4], [{ tetto: 'scandole' }, { tetto: 'tegole', camino: true }, { tetto: 'scandole' }]);
+  // Bottega di Melchior Lotter, a ovest della piazza: porta aperta sulla piazza.
+  edificio(m, 2, 9, 9, 15, { muri: 'graticcio', pavimento: 'legno', tetto: 'tegole', piani: 2, camino: true, colmo: 'y' });
+  zona(m, 2, 9, 9, 15, 'lotter');
+  togliMuro(m, 9, 12);
+  m.varchi.push({ caselle: [[9, 12]], arco: 'y', uscite: { lotter: 'mercato-l', 'lipsia-mercato': 'lotter-l' } });
+  m.pareti.push({ x: 9, y: 10, faccia: 'dx', disegno: 'insegna' });
+  m.pareti.push({ x: 9, y: 14, faccia: 'dx', disegno: 'finestra' });
+  // Chiesa di San Tommaso, con il portale sulla piazza.
+  edificio(m, 1, 18, 9, 27, { muri: 'pietra', pavimento: 'pietra', tetto: 'ardesia', colmo: 'y' });
+  m.pareti.push({ x: 9, y: 22, faccia: 'dx', disegno: 'portale', ogg: 'tommaso:portale' });
+  m.pareti.push({ x: 9, y: 19, faccia: 'dx', disegno: 'vetrata' });
+  m.pareti.push({ x: 9, y: 25, faccia: 'dx', disegno: 'vetrata' });
+  // Castello della Pleissenburg: dentro, la sala della disputa.
+  edificio(m, 20, 21, 32, 28, { muri: 'pietra', pavimento: 'pietra', tetto: 'ardesia', colmo: 'x' });
+  zona(m, 20, 21, 32, 28, 'sala');
+  m.porte.push({ x: 32, y: 24, faccia: 'dx', fuori: 'castello', dentro: 'sala', ogg: 'castello:portone-c', uscita: 'castello-da-sala', esci: [33, 24] });
+  m.pareti.push({ x: 32, y: 22, faccia: 'dx', disegno: 'finestra' });
+  m.pareti.push({ x: 32, y: 27, faccia: 'dx', disegno: 'finestra' });
+  m.pareti.push({ x: 26, y: 28, faccia: 'sx', disegno: 'finestra' });
+  prop(m, 'torre', 34, 19, { w: 2, d: 2 });
+  // Oggetti della piazza e della strada.
+  prop(m, 'pozzo', 21, 10);
+  prop(m, 'bancarella-libri', 13, 14, { w: 2, ogg: 'lipsia-mercato:bancarella' });
+  prop(m, 'bancarella', 16, 9, { d: 2 });
+  prop(m, 'botte', 24, 8);
+  prop(m, 'cesto', 18, 10);
+  prop(m, 'albero', 39, 1);
+  prop(m, 'albero', 30, 2);
+  prop(m, 'carro-rotto', 35, 11, { w: 2, ogg: 'grimma:carro' });
+  prop(m, 'botte', 41, 11);
+  // Bottega di Lotter.
+  prop(m, 'torchio', 5, 10, { w: 2, d: 2, ogg: 'lotter:torchio-l' });
+  prop(m, 'casse', 3, 10, { w: 2 });
+  prop(m, 'risme', 8, 14);
+  // La sala: le due cattedre, i notai, i banchi, il seggio del duca.
+  prop(m, 'cattedra-martino', 22, 22, { ogg: 'sala:cattedra-m' });
+  prop(m, 'cattedra-giorgio', 30, 22, { ogg: 'sala:cattedra-g' });
+  prop(m, 'tavolo-notai', 25, 22, { w: 2, ogg: 'sala:tavolo-n' });
+  prop(m, 'banchi', 23, 26, { w: 2 });
+  prop(m, 'banchi', 28, 26, { w: 2 });
+  prop(m, 'seggio', 26, 27, { ogg: 'sala:seggio' });
+  prop(m, 'drappo', 21, 25);
+  prop(m, 'drappo', 31, 25);
+  m.luci.push({ x: 26.5, y: 22.5, r: 3, tremola: true });   // candele dei notai
+  m.luci.push({ x: 27.5, y: 27.2, r: 2.4 });                 // finestra della sala
+  m.luci.push({ x: 8.5, y: 12.5, r: 2.4 });                  // porta della bottega
+  m.buio = { grimma: 0.1, 'lipsia-mercato': 0.1, tommaso: 0.12, castello: 0.12, sala: 0.38, lotter: 0.45 };
+  return m;
+})();
+
+const MAPPE = { wittenberg: WITTENBERG, campagna: CAMPAGNA, turingia: TURINGIA, erfurt: ERFURT, lipsia: LIPSIA };
 
 /* Dove arriva Lena quando la storia la porta in una stanza (cambiaStanza). */
 const ARRIVI = {
@@ -333,6 +409,13 @@ const ARRIVI = {
   // Prologo
   campi: { mappa: 'turingia', x: 4, y: 9 },
   erfurt: { mappa: 'erfurt', x: 15, y: 10 },
+  // Capitolo 2
+  grimma: { mappa: 'lipsia', x: 40, y: 13 },
+  'lipsia-mercato': { mappa: 'lipsia', x: 18, y: 13 },
+  lotter: { mappa: 'lipsia', x: 6, y: 13 },
+  tommaso: { mappa: 'lipsia', x: 12, y: 24 },
+  castello: { mappa: 'lipsia', x: 34, y: 24 },
+  sala: { mappa: 'lipsia', x: 26, y: 25 },
 };
 
 /* Dove stanno i personaggi della storia. raggio = quante caselle girano intorno a casa.
@@ -353,4 +436,18 @@ const PERSONE = {
   'jueterbog:cercatore': { mappa: 'campagna', x: 41, y: 6, raggio: 0, alto: 1.2 },
   // Prologo
   'erfurt:portinaio-e': { mappa: 'erfurt', x: 15, y: 8, raggio: 1 },
+  // Capitolo 2 (Lipsia)
+  'grimma:karlstadt': { mappa: 'lipsia', x: 36, y: 13, raggio: 0 },
+  'grimma:kaspar': { mappa: 'lipsia', x: 33, y: 12, raggio: 1, se: () => !flag('kaspar-1') },
+  'lipsia-mercato:notaio': { mappa: 'lipsia', x: 18, y: 15, raggio: 1 },
+  'lipsia-mercato:cercatore-l': { mappa: 'lipsia', x: 12, y: 16, raggio: 0 },
+  'lotter:lutero-l': { mappa: 'lipsia', x: 4, y: 13, raggio: 1 },
+  'lotter:melantone': { mappa: 'lipsia', x: 7, y: 12, raggio: 1 },
+  'lotter:kaspar-b': { mappa: 'lipsia', x: 6, y: 14, raggio: 1 },
+  'tommaso:mosellano': { mappa: 'lipsia', x: 12, y: 22, raggio: 1 },
+  'sala:notaio-s': { mappa: 'lipsia', x: 26, y: 23, raggio: 0 },
+  'sala:lutero-s': { mappa: 'lipsia', x: 23, y: 23, raggio: 0 },
+  'sala:eck': { mappa: 'lipsia', x: 29, y: 23, raggio: 0 },
+  'sala:duca': { mappa: 'lipsia', x: 27, y: 27, raggio: 0 },
+  'sala:melantone-s': { mappa: 'lipsia', x: 22, y: 24, raggio: 0 },
 };

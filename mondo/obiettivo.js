@@ -34,11 +34,31 @@ const OBIETTIVI_PROLOGO = [
   ['voto', 'Cammina lungo la strada, verso Erfurt.', null],
   ['convento', 'Parla con il portinaio del convento.', 'portinaio-e'],
 ];
+/* Capitolo 2 (js/capitolo2.js). */
+const OBIETTIVI_CAP2 = [
+  ['tesi13-compito', 'In tipografia parla con Mastro Grunenberg.', 'grunenberg'],
+  ['tesi13', 'Componi la tesi 13 alla cassa dei caratteri.', 'casse'],
+  ['viaggio', 'Parla con Mastro Grunenberg: i carri per Lipsia partono.', 'grunenberg'],
+  ['kaspar-1', 'Nella Grimmaische Straße parla con il ragazzo vicino al carro rotto.', 'kaspar'],
+  ['notaio-aiuto', 'Per entrare nella sala serve un permesso: al mercato c\'è un notaio.', 'notaio'],
+  ['apertura', 'Vai alla chiesa di San Tommaso, per la messa di apertura.', 'mosellano'],
+  ['karlstadt', 'Nella sala parla con il notaio: comincia la disputa.', 'notaio-s'],
+  ['disputa', 'Eck contro Lutero: parla con il dottor Martin, nella sala.', 'lutero-s'],
+  ['verbale', 'Al mercato confronta le voci con il verbale: parla con il notaio.', 'notaio'],
+  ['saluto', 'Nella bottega di Lotter saluta Kaspar.', 'kaspar-b'],
+  ['ritorno-lipsia', 'Torna a Wittenberg: parla con il dottor Martin, nella bottega di Lotter.', 'lutero-l'],
+  ['finale2', 'In tipografia parla con Mastro Grunenberg.', 'grunenberg'],
+];
 function obiettivo() {
   if (!flag('prologo')) {
     for (const [f, testo, dove] of OBIETTIVI_PROLOGO) if (!flag(f)) return { testo, dove };
     return { testo: 'Leggi il messaggio da Mansfeld.', dove: null };
   }
+  if (flag('cap2')) {
+    for (const [f, testo, dove] of OBIETTIVI_CAP2) if (!flag(f)) return { testo, dove };
+    return { testo: 'Fine del capitolo 2.', dove: null };
+  }
+  if (flag('finale')) return { testo: 'Parla con Frau Agnes per cominciare il capitolo 2.', dove: 'agnes' };
   for (const [f, testo, dove] of OBIETTIVI) if (!flag(f)) return { testo, dove };
   return { testo: 'Fine del capitolo 1.', dove: null };
 }
@@ -71,6 +91,7 @@ const LUOGHI = {
   campagna: [['Confine', 12, 9.5], ['Jüterbog', 37, 9.5]],
   turingia: [['Strada per Erfurt', 12, 6.5]],
   erfurt: [['Convento degli agostiniani', 15, 4]],
+  lipsia: [['Mercato', 18, 13], ['Bottega di Lotter', 5.5, 12], ['San Tommaso', 5, 22.5], ['Pleissenburg', 26, 24.5], ['Porta di Grimma', 40, 13]],
 };
 function disegnaMappaTaccuino(corpo) {
   const ob = obiettivo();
@@ -78,7 +99,7 @@ function disegnaMappaTaccuino(corpo) {
   const nome = stato.idMappa || 'wittenberg';
   const m = MAPPE[nome];
   corpo.innerHTML = `<p class="mappa-ob">➜ ${ob.testo}</p><canvas id="mappa-tac" aria-label="Mappa: il punto chiaro è ${protagonista()}, il rombo azzurro è dove andare."></canvas>
-    <p class="mappa-leg"><span class="leg-lena">●</span> ${protagonista()} <span class="leg-meta">◆</span> Dove andare${meta && meta.mappa !== nome ? ' (in un\'altra zona: ' + ({ campagna: 'verso Jüterbog', wittenberg: 'a Wittenberg', turingia: 'in Turingia', erfurt: 'a Erfurt' }[meta.mappa]) + ')' : ''}</p>`;
+    <p class="mappa-leg"><span class="leg-lena">●</span> ${protagonista()} <span class="leg-meta">◆</span> Dove andare${meta && meta.mappa !== nome ? ' (in un\'altra zona: ' + ({ campagna: 'verso Jüterbog', wittenberg: 'a Wittenberg', turingia: 'in Turingia', erfurt: 'a Erfurt', lipsia: 'a Lipsia' }[meta.mappa]) + ')' : ''}</p>`;
   const c = document.getElementById('mappa-tac');
   const larg = Math.min(corpo.clientWidth || 520, 560);
   const d = Math.min(window.devicePixelRatio || 1, 2);

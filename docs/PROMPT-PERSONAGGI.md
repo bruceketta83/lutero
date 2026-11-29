@@ -179,7 +179,7 @@ Wittenberg: younger, heavier, upright.
 Stesso **blocco di stile comune**. Una chat nuova per ogni personaggio. Fatti e fonti: `PROGETTO.md`, sezione 10.
 Comando per ogni immagine: `python3 tools/texture_mondo.py abitante NOME originali/personaggi/NOME.png`.
 
-**Johann Eck** — `eck.png`
+**Johann Eck** — `eck.png` ✅
 ```
 A tall, robust theologian of 32, professor at the university of Ingolstadt in
 1519. Broad face, clean-shaven, strong jaw, lively confident eyes, a slight
@@ -189,7 +189,7 @@ finger up, as when he makes a point in a debate. No book in his hands: he speaks
 from memory. Energetic, intelligent, not a villain.
 ```
 
-**Andreas Karlstadt** — `karlstadt.png`
+**Andreas Karlstadt** — `karlstadt.png` ✅
 ```
 A small, thin professor of about 33 from Wittenberg in 1519. Sallow, tired face,
 short dark beard, anxious eyes. Dark scholar's gown, a flat black cap. He holds
@@ -197,7 +197,7 @@ an open heavy book against his chest with both arms and a few loose notes stick
 out of it. Mud stains on the hem of his gown (he fell from his wagon).
 ```
 
-**Filippo Melantone** — `melantone.png`
+**Filippo Melantone** — `melantone.png` ✅
 ```
 A young, slight scholar of 22 in 1519, professor of Greek. Very thin, high
 forehead, short light-brown hair, clean-shaven, a gentle and attentive face,
@@ -205,7 +205,7 @@ slightly hunched shoulders. Simple dark scholar's gown, a small black cap.
 He holds a small notebook and a quill, writing notes.
 ```
 
-**Il duca Giorgio di Sassonia** — `duca-giorgio.png`
+**Il duca Giorgio di Sassonia** — `duca-giorgio.png` ✅
 ```
 A powerful duke of 47 in 1519, called "the Bearded". A long full grey-brown
 beard down to his chest, heavy eyebrows, stern attentive eyes. Rich clothes of
@@ -215,7 +215,7 @@ a flat wide beret. Standing upright, hands joined in front of him. Dignified,
 devout, severe.
 ```
 
-**Pietro Mosellano** — `mosellano.png`
+**Pietro Mosellano** — `mosellano.png` ✅
 ```
 A young humanist professor of 26 in 1519, professor of Greek in Leipzig.
 Thin, pale, clean-shaven, short hair, intelligent nervous eyes. A dark scholar's
@@ -223,7 +223,7 @@ gown with a small fur collar, a flat cap. He holds a rolled sheet of paper:
 his opening speech. A little shy posture.
 ```
 
-**Kaspar** — `kaspar.png`
+**Kaspar** — `kaspar.png` ✅
 ```
 A 15-year-old boy, apprentice in a printing shop in Leipzig in 1519. Short messy
 fair hair, freckles, a cheeky grin, quick clever eyes. Rolled-up linen shirt
@@ -231,7 +231,7 @@ sleeves, a short wool tunic, a leather apron with ink stains, ink on his fingers
 worn shoes. He holds a few printed sheets under one arm. Thin but strong.
 ```
 
-**Il notaio** — `notaio.png`
+**Il notaio** — `notaio.png` ✅
 ```
 A notary of about 50 in 1519, who writes the official record of a university
 debate. Grey hair, clean-shaven, spectacles on his nose (old riveted spectacles),

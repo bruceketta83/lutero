@@ -36,10 +36,16 @@ NOMI = {
                 'bancarella', 'bacheca', 'albero', 'legna', 'panca', 'scaffale', 'scrittoio', 'tavolino-candela',
                 'leggio', 'scaffale-reliquie', 'croce-argento', 'candelabro', 'teca', 'scrigno', 'tavolo-libro',
                 'libro-grande', 'croce-vaso', 'carro', 'casotto', 'torre', 'palco', 'croce-grande', 'stendardo',
-                'cassa-offerte', 'cartello', 'libro'],
+                'cassa-offerte', 'cartello', 'libro',
+                # Capitolo 2 (Lipsia, 1519)
+                'cattedra-martino', 'cattedra-giorgio', 'tavolo-notai', 'banchi', 'seggio', 'carro-rotto',
+                'bancarella-libri', 'drappo'],
 }
 # Personaggi della storia (js/stanze.js) preparati come gli abitanti: stessa tela 560 × 720.
-PERSONAGGI_STORIA = ['portinaio-erfurt']
+PERSONAGGI_STORIA = ['portinaio-erfurt',
+                     # Capitolo 2 (Lipsia, 1519)
+                     'eck', 'karlstadt', 'melantone', 'duca-giorgio', 'mosellano', 'kaspar', 'notaio',
+                     'studente-wittenberg', 'studente-wittenberg-2', 'studente-lipsia', 'venditore-fogli']
 GRUPPI = {'suolo': 'suoli', 'muro': 'muri', 'tetto': 'tetti', 'oggetto': 'oggetti'}
 LATO = 512
 

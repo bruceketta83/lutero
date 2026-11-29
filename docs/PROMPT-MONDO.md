@@ -285,6 +285,36 @@ Comando per ogni comparsa: `python3 tools/texture_mondo.py abitante NOME origina
 
 I primi cinque nomi esistono già in `mondo/abitanti.js`. Gli altri cinque li aggiungo io nel gioco, con posto e frasi, quando arrivano le immagini.
 
+## Capitolo 2 (Lipsia, 1519)
+
+Fatti e fonti: `PROGETTO.md`, sezione 10. Niente texture nuove: si usano quelle di Wittenberg.
+
+**Comparse.** Stesso formato delle altre comparse (verticale 2:3, figura intera, fondo magenta, guarda a DESTRA).
+
+| File | Dove | Descrizione per il prompt |
+| :--- | :--- | :--- |
+| `studente-wittenberg.png` | Il viaggio, Lipsia | Wittenberg university student, about 19, in 1519. Short travelling cloak, simple cap, a long halberd held upright, a small bundle on his back. Proud, a little nervous face. |
+| `studente-wittenberg-2.png` | Il viaggio, Lipsia | Wittenberg university student, about 20, in 1519. Long dark gown tucked into a belt, a wooden spear on his shoulder, a book under the other arm. Cheerful face. |
+| `studente-lipsia.png` | Lipsia, mercato | Leipzig university student, about 18, in 1519. Dark gown, felt cap, arms crossed, a mocking, hostile look. No weapon. |
+| `venditore-fogli.png` | Lipsia, mercato | Pamphlet seller, about 40, in 1519. Worn coat, felt hat, a wooden tray hanging from a strap at his neck full of small printed pamphlets. Calling out to buyers. |
+
+Comando per ogni comparsa: `python3 tools/texture_mondo.py abitante NOME originali/personaggi/NOME.png`
+
+**Oggetti.** Stesso **blocco di stile degli oggetti**. Fra parentesi la base sulla mappa (caselle lungo x × lungo y): disegna l'oggetto ruotato di 45°, con il lato lungo da in alto a sinistra a in basso a destra.
+
+| File | Dove | Descrizione per il prompt |
+| :--- | :--- | :--- |
+| `cattedra-martino.png` (1 × 1) | Sala della disputa | A raised wooden debating desk (a small pulpit with two steps and a slanted reading board), covered with a heavy draped cloth with a simple woven pattern. On a wooden board fixed above it, a painted picture of Saint Martin on horseback cutting his cloak. Drawn in black and white. |
+| `cattedra-giorgio.png` (1 × 1) | Sala della disputa | The same raised wooden debating desk covered with a draped cloth. On a wooden board fixed above it, a painted picture of Saint George on horseback killing the dragon with a spear. Drawn in black and white. |
+| `tavolo-notai.png` (2 × 1) | Sala della disputa | A long wooden table for notaries with stacks of written sheets, ink horns, quills, a sand shaker and a candlestick. Two simple stools behind it. |
+| `banchi.png` (2 × 1) | Sala della disputa | Two long wooden benches for spectators, one behind the other, covered with a simple draped cloth. |
+| `seggio.png` (1 × 1) | Sala della disputa | A tall carved wooden armchair with a high back and a cushion, for a prince, on a low wooden platform. |
+| `carro-rotto.png` (2 × 1) | Lipsia, Grimmaische Straße | A small covered wooden wagon tilted on one side: one wheel has come off and lies in the mud next to it. A few books and a travelling bag have fallen in the mud. |
+| `bancarella-libri.png` (2 × 1) | Lipsia, mercato | A market stall of a bookseller: a wooden table under a cloth awning, with piles of small printed pamphlets and a few bound books, some sheets hung on a cord. |
+| `drappo.png` (1 × 1) | Sala della disputa | A tall wooden stand with a heavy draped tapestry with a simple geometric pattern, hanging in folds. |
+
+Comando per ogni oggetto: `python3 tools/texture_mondo.py oggetto NOME originali/mondo/NOME.png`.
+
 ## Lista di controllo
 
 1. La texture si ripete senza righe visibili e senza una macchia che si ripete in modo evidente.

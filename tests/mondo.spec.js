@@ -36,7 +36,8 @@ test('il mondo si apre sul telefono senza errori e senza scorrimento orizzontale
   const errors = watch(page);
   await page.goto('mondo/');
   await page.waitForTimeout(800);
-  await expect(page.locator('#luogo')).toHaveText('Tipografia di Mastro Grunenberg');
+  // Una partita nuova comincia con il prologo, nei campi vicino a Stotternheim.
+  await expect(page.locator('#luogo')).toHaveText('Strada per Erfurt, vicino a Stotternheim');
   const pieno = await page.evaluate(() => {
     const c = document.getElementById('mondo');
     const d = c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data;
@@ -54,7 +55,8 @@ test('la storia funziona nella mappa: dalla tipografia alla missione di Lutero',
   const { testo, fermo, usa, continua } = aiuti(page);
   await page.goto('mondo/');
   await page.evaluate(() => { MONDO.veloce = 8; });
-  await testo();
+  await continua(['Salta il prologo']);
+  await expect(page.locator('#luogo')).toHaveText('Tipografia di Mastro Grunenberg');
 
   // Prima del compito la porta resta chiusa.
   await usa('mercato');

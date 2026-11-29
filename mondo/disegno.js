@@ -930,6 +930,34 @@ const DISEGNI = {
     c.beginPath(); c.ellipse(sx + 8, sy + 2, 9, 3, 0, 0, Math.PI * 2); c.fillStyle = '#c4bfb3'; c.fill();
     return 2;
   },
+  /* Prologo: cartello di legno sulla strada per Erfurt. */
+  cartello(c, p) {
+    const [sx, sy] = P(p.x + 0.5, p.y + 0.6);
+    linea(c, [sx, sy], [sx, sy - 52], '#2c2620', 4);
+    // Tavola a freccia verso est (verso Erfurt): lungo l'asse x della mappa.
+    const a = P(p.x + 0.2, p.y + 0.6, 40), b = P(p.x + 0.95, p.y + 0.6, 40), pu = P(p.x + 1.15, p.y + 0.6, 46);
+    const a2 = P(p.x + 0.2, p.y + 0.6, 52), b2 = P(p.x + 0.95, p.y + 0.6, 52);
+    poli(c, [a, b, pu, b2, a2], '#8a7a62', INK, 1.4);
+    linea(c, mix(a, a2, 0.5), mix(b, b2, 0.5), '#3a3027', 1);
+    return 54;
+  },
+  /* Prologo: pozzanghera di fango sulla strada. */
+  fango(c, p) {
+    const [sx, sy] = P(p.x + 0.5, p.y + 0.5);
+    c.beginPath(); c.ellipse(sx, sy, 24, 9, 0.05, 0, Math.PI * 2); c.fillStyle = 'rgba(40,34,28,.55)'; c.fill();
+    c.beginPath(); c.ellipse(sx - 5, sy - 1, 10, 3, 0, 0, Math.PI * 2); c.fillStyle = 'rgba(190,185,175,.25)'; c.fill();
+    return 2;
+  },
+  /* Prologo: il libro di legge di Martin, caduto nel fango. */
+  libro(c, p) {
+    const q = [P(p.x + 0.35, p.y + 0.4, 2), P(p.x + 0.7, p.y + 0.42, 2), P(p.x + 0.68, p.y + 0.66, 2), P(p.x + 0.33, p.y + 0.64, 2)];
+    const q2 = q.map(([x, y]) => [x, y - 4]);
+    poli(c, [q[1], q[2], q2[2], q2[1]], '#d8d0bf', INK, 0.8);
+    poli(c, [q[2], q[3], q2[3], q2[2]], '#cfc6b3', INK, 0.8);
+    poli(c, q2, '#4a3526', INK, 1.2);
+    linea(c, mix(q2[0], q2[3], 0.5), mix(q2[1], q2[2], 0.5), '#2a1d14', 0.8);
+    return 6;
+  },
   foglie(c, p) {
     const r = rng(hash(p.x, p.y));
     for (let i = 0; i < 14; i++) {

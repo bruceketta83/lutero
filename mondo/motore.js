@@ -173,7 +173,7 @@ function apriGlossario(parola) {
 function ritratto(chi) {
   const r = $('ritratto');
   let src = null;
-  if (chi === 'Lena') src = 'img/chars/lena.webp';
+  if (PROTAGONISTI[chi]) src = PROTAGONISTI[chi].ferma;
   else for (const s of Object.values(STANZE)) for (const p of s.personaggi || []) if (p.nome === chi) src = p.img;
   if (!src) { const a = ABITANTI.find(q => q.nome === chi && haImmagine(q)); if (a) src = `img/chars/${a.id}.webp`; }
   if (!src) { r.hidden = true; return; }
@@ -197,7 +197,7 @@ function fumetto(chi, testo, ms) {
   if (!t) return;
   const breve = t.length > 110 ? t.slice(0, 107).replace(/\s+\S*$/, '') + '…' : t;
   const durata = ms || Math.min(7000, 2200 + breve.length * 45);
-  if (chi === 'Lena') { if (t.length > 120) return; lena.fumetto = { testo: breve, fino: performance.now() + durata }; return; }
+  if (chi === protagonista()) { if (t.length > 120) return; lena.fumetto = { testo: breve, fino: performance.now() + durata }; return; }
   const p = persone.find(q => q.nome === chi && q.visibile);
   if (p) p.fumetto = { testo: breve, fino: performance.now() + durata };
 }
@@ -304,6 +304,12 @@ function immagine(src) {
 }
 const LENA_FERMA = 'img/chars/lena.webp';
 const LENA_POSE = [1, 2, 3, 4, 5, 6, 7, 8].map(i => `img/chars/lena-cammina-${i}.webp`);
+/* Chi gioca: Martin nel prologo (mappa della Turingia, 1505), poi Lena. */
+const PROTAGONISTI = {
+  Lena: { ferma: LENA_FERMA, pose: LENA_POSE, alto: 1 },
+  Martin: { ferma: 'img/chars/martin-giovane.webp', pose: [1, 2, 3, 4, 5, 6, 7, 8].map(i => `img/chars/martin-giovane-cammina-${i}.webp`), alto: 1.1 },
+};
+function protagonista() { return ['turingia', 'erfurt'].includes(stato.idMappa) ? 'Martin' : 'Lena'; }
 
 function nuovaPersona(d) {
   return {
@@ -434,7 +440,7 @@ function aggiornaLena(dt) {
         const u = uscitaVarco(v);
         if (u && !apertaUscita(u)) {
           stato.cammina = null;
-          dialogo('Lena', variante('uscita-' + u.id, chiusaUscita(u)));
+          dialogo(protagonista(), variante('uscita-' + u.id, chiusaUscita(u)));
           return;
         }
       }
@@ -474,7 +480,7 @@ function entraZona(id) {
   stato.stanza = s;
   aggiornaTitolo();
   const t = s.ingresso ? s.ingresso() : '';
-  if (t) dialogo('Lena', t);
+  if (t) dialogo(protagonista(), t);
   salva();
 }
 function aggiornaTitolo() {
@@ -552,7 +558,7 @@ function vaiE(b, tentativo = 0) {
   const [sx, sy] = partenza();
   const via = cerca(sx, sy, meta);
   if (!via) {
-    if (b.tipo !== 'casella') dialogo('Lena', 'Da qui non ci arrivo.');
+    if (b.tipo !== 'casella') dialogo(protagonista(), 'Da qui non ci arrivo.');
     return;
   }
   if (b.tipo === 'persona') b.ref.fermoPer = performance.now() + 8000;
@@ -583,7 +589,7 @@ function agisci(b) {
     guarda(p.x + (p.w || 1) / 2, p.y + (p.d || 1) / 2);
     const o = oggettoStoria(p.ogg);
     if (!o) return;
-    if (o.azione) o.azione(); else dialogo('Lena', variante(o.id, o.testo));
+    if (o.azione) o.azione(); else dialogo(protagonista(), variante(o.id, o.testo));
     return;
   }
   if (b.tipo === 'porta') {
@@ -591,7 +597,7 @@ function agisci(b) {
     guarda(p.x + 0.5, p.y + 0.5);
     if (stato.idStanza === p.dentro) {
       const u = (STANZE[p.dentro].uscite || []).find(q => q.id === p.uscita);
-      if (u && !apertaUscita(u)) { dialogo('Lena', variante('uscita-' + u.id, chiusaUscita(u))); return; }
+      if (u && !apertaUscita(u)) { dialogo(protagonista(), variante('uscita-' + u.id, chiusaUscita(u))); return; }
       teletrasporta(stato.idMappa, p.esci[0], p.esci[1]);
       return;
     }
@@ -624,12 +630,12 @@ function dici(parola) {
   const testo = String(parola).trim();
   if (!testo) return;
   if (sceltaInSospeso()) { avvisaScelta(); return; }
-  annota('Lena', testo);
+  annota(protagonista(), testo);
   lena.fumetto = { testo, fino: performance.now() + 2600 };
   const p = interlocutorePer();
   const w = norm(testo);
   if (!p) {
-    dialogo('Lena', 'Non c\'è nessuno abbastanza vicino da sentirmi. Devo avvicinarmi a qualcuno.');
+    dialogo(protagonista(), 'Non c\'è nessuno abbastanza vicino da sentirmi. Devo avvicinarmi a qualcuno.');
     return;
   }
   interlocutore = p;
@@ -703,7 +709,14 @@ function ridimensiona() {
   if (!scala || scala === 1) scala = scalaFuori;
 }
 
-function zonaAperta() { return ['mercato', 'cortile', 'chiesa', 'confine', 'jueterbog'].includes(stato.idStanza); }
+function zonaAperta() { return ['mercato', 'cortile', 'chiesa', 'confine', 'jueterbog', 'campi', 'tempesta', 'erfurt'].includes(stato.idStanza); }
+/* Prologo: il temporale d'estate sui campi vicino a Stotternheim. */
+const temporale = () => stato.idMappa === 'turingia';
+/* Lampo: luce bianca su tutto, poi il tuono. forte = il fulmine del voto. */
+function lampo(forte) {
+  stato.lampo = { t: performance.now(), forte: !!forte };
+  if (typeof Suoni !== 'undefined') Suoni.tuono(!!forte);
+}
 
 /* Che cosa sta davanti a cosa: ordinamento per scatole sulla mappa. */
 function ordina(lista) {
@@ -1033,13 +1046,14 @@ function disegnaLena(ora) {
   ombra(sx, sy, stato.x, stato.y);
   const c = stato.cammina;
   const posa = Math.floor(Math.max(0, (c ? ora - c.t0 : 0)) / DURATA_POSA);
-  const src = (c && (c.dest || c.passi.length)) ? LENA_POSE[posa % LENA_POSE.length] : LENA_FERMA;
+  const pr = PROTAGONISTI[protagonista()];
+  const src = (c && (c.dest || c.passi.length)) ? pr.pose[posa % pr.pose.length] : pr.ferma;
   // Un passo a ogni mezzo ciclo della camminata.
   if (c && (c.dest || c.passi.length) && posa !== disegnaLena.posa && posa % 4 === 1) {
     if (typeof Suoni !== 'undefined') Suoni.passo(mappa.suolo[idx(Math.floor(stato.x), Math.floor(stato.y))]);
   }
   disegnaLena.posa = posa;
-  disegnaImmagine(src, sx, sy, 80, stato.verso);
+  disegnaImmagine(src, sx, sy, 80 * pr.alto, stato.verso);
 }
 
 const AZZURRO = [127, 167, 201];
@@ -1205,10 +1219,11 @@ function luci(ora, k) {
 
 function meteo(t, k) {
   if (ridotto() || !zonaAperta()) return;
-  const neve = flag('mappa'), pioggia = flag('autunno') && !neve;
+  const neve = flag('mappa') && !temporale(), forte = temporale(), pioggia = (flag('autunno') && !neve) || forte;
   if (!neve && !pioggia) return;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const n = neve ? 70 : 90;
+  const n = neve ? 70 : (forte ? 150 : 90);
+  if (gocce.length > n) gocce.length = n;
   while (gocce.length < n) gocce.push({ x: Math.random(), y: Math.random(), v: 0.6 + Math.random() * 0.6 });
   ctx.strokeStyle = 'rgba(220,215,205,.35)'; ctx.fillStyle = 'rgba(236,230,216,.8)'; ctx.lineWidth = 1 * dpr;
   for (const g of gocce) {
@@ -1218,6 +1233,16 @@ function meteo(t, k) {
     const x = g.x * cv.width, y = g.y * cv.height;
     if (neve) { ctx.beginPath(); ctx.arc(x, y, 1.6 * dpr * g.v, 0, Math.PI * 2); ctx.fill(); }
     else { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 3 * dpr, y + 11 * dpr); ctx.stroke(); }
+  }
+  // Lampi lontani nel temporale; il fulmine del voto è più forte e più lungo.
+  if (forte && !stato.lampo && Math.random() < 0.0025) lampo(false);
+  if (stato.lampo) {
+    const e = performance.now() - stato.lampo.t, dur = stato.lampo.forte ? 1400 : 450;
+    if (e > dur) stato.lampo = null;
+    else {
+      const a = (stato.lampo.forte ? 0.95 : 0.4) * (1 - e / dur) * (e % 160 < 90 ? 1 : 0.55);
+      ctx.fillStyle = `rgba(245,243,236,${a})`; ctx.fillRect(0, 0, cv.width, cv.height);
+    }
   }
   ctx.restore();
   void k;
@@ -1308,7 +1333,7 @@ function tocco(e) {
       segno = { x: cx, y: cy, fino: performance.now() + 900, no: true };
       if (dentro(cx, cy) && mappa.suolo[idx(cx, cy)] !== 'vuoto' && !sceltaInSospeso() && performance.now() - (tocco.ultimoNo || 0) > 4000) {
         tocco.ultimoNo = performance.now();
-        dialogo('Lena', variante('non-si-passa', ['Di là non si passa.', 'Da qui non ci arrivo.', 'Per quella strada non si va.']));
+        dialogo(protagonista(), variante('non-si-passa', ['Di là non si passa.', 'Da qui non ci arrivo.', 'Per quella strada non si va.']));
       }
       return;
     }
@@ -1385,7 +1410,7 @@ function ciclo(ora) {
     aggiornaTitolo();
     if (typeof aggiornaObiettivo === 'function') aggiornaObiettivo();
     aggiornaChiedi();
-    if (typeof Suoni !== 'undefined') Suoni.ambiente({ zona: stato.idStanza, aperto: zonaAperta(), pioggia: flag('autunno') && !flag('mappa'), neve: flag('mappa') });
+    if (typeof Suoni !== 'undefined') Suoni.ambiente({ zona: stato.idStanza, aperto: zonaAperta(), pioggia: (flag('autunno') && !flag('mappa')) || temporale(), neve: flag('mappa') && !temporale() });
   }
   if (larg > 0 && alt > 0) disegna(ora);
   requestAnimationFrame(ciclo);
@@ -1396,35 +1421,34 @@ function partiDa(idMappa, x, y) {
   stato.x = x + 0.5; stato.y = y + 0.5;
   camera.pronta = false;
 }
+/* Nuova partita: il prologo nei campi di Stotternheim (si può saltare). */
+function iniziaPrologo() {
+  const a = ARRIVI.campi;
+  partiDa(a.mappa, a.x, a.y);
+  entraZona('campi');
+  introPrologo();
+}
 function avvio() {
   const d = caricaSalvataggio();
-  if (!d) {
-    const a = ARRIVI.tipografia;
-    partiDa(a.mappa, a.x, a.y);
-    entraZona('tipografia');
-    setTimeout(() => {
-      if (!sceltaInSospeso() && !stampa) annota('', 'Tocca il terreno per camminare. Tocca persone e cose. Scrivi una parola per parlare con chi è vicino.');
-    }, 50);
-    return;
-  }
+  if (!d) { iniziaPrologo(); return; }
   Object.assign(stato, { flag: d.flag || {}, visti: d.visti || {}, borsa: d.borsa || [], fonti: d.fonti || [], nomi: d.nomi || {} });
   partiDa(d.mappa, d.x, d.y);
   if (!libera(d.x, d.y)) { const a = ARRIVI[d.stanza] || ARRIVI.tipografia; partiDa(a.mappa, a.x, a.y); }
   stato.idStanza = zonaDi(Math.floor(stato.x), Math.floor(stato.y));
+  // Salvato nel temporale prima del fulmine: si riparte poco prima, così il fulmine arriva.
+  if (stato.idStanza === 'tempesta' && !flag('voto')) { const a = ARRIVI.campi; partiDa(a.mappa, a.x, a.y); stato.idStanza = 'campi'; }
   stato.stanza = STANZE[stato.idStanza];
   aggiornaTitolo();
-  const continua = { testo: 'Continua la storia', fai: (e) => { e.stopPropagation(); dialogo('Lena', `${stato.stanza.luogo}. Riprendo da qui.`); } };
+  const continua = { testo: 'Continua la storia', fai: (e) => { e.stopPropagation(); dialogo(protagonista(), `${stato.stanza.luogo}. Riprendo da qui.`); } };
   const ricomincia = { testo: 'Ricomincia da capo', fai: (e) => {
     e.stopPropagation();
-    dialogo('', 'Vuoi davvero ricominciare? La storia riparte dalla tipografia e perdi gli avanzamenti.', [
+    dialogo('', 'Vuoi davvero ricominciare? La storia riparte dal prologo e perdi gli avanzamenti.', [
       { testo: 'Sì, ricomincia da capo', fai: (e2) => {
         e2.stopPropagation();
         cancellaSalvataggio();
         Object.assign(stato, { flag: {}, visti: {}, borsa: [], fonti: [], nomi: {} });
         $('scelte').innerHTML = '';
-        const a = ARRIVI.tipografia;
-        partiDa(a.mappa, a.x, a.y);
-        entraZona('tipografia');
+        iniziaPrologo();
       } },
       { testo: 'No, continua la storia', fai: continua.fai },
     ]);
@@ -1435,6 +1459,7 @@ function avvio() {
 /* Per i test automatici e per chi vuole provare dalla console. */
 const MONDO = {
   veloce: 1,
+  saltaPrologo: () => saltaPrologo(),
   casella: () => [Math.floor(stato.x), Math.floor(stato.y)],
   persona: (id) => persone.find(p => p.id === id && p.visibile),
   /* Va da una persona, un oggetto, una porta o un varco (id di stanze.js) e lo usa. */
@@ -1468,7 +1493,7 @@ window.addEventListener('DOMContentLoaded', () => {
   new ResizeObserver(ridimensiona).observe($('scena-box'));
   window.addEventListener('resize', ridimensiona);
   // Le immagini arrivano subito, così la prima camminata non lampeggia.
-  for (const s of [LENA_FERMA, ...LENA_POSE]) immagine(s);
+  for (const pr of Object.values(PROTAGONISTI)) for (const s of [pr.ferma, ...pr.pose]) immagine(s);
   for (const s of Object.values(STANZE)) for (const p of s.personaggi || []) immagine(p.img);
 
   caricaTexture(RADICE);

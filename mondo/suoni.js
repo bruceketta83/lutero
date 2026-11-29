@@ -83,16 +83,24 @@ const Suoni = (() => {
       colpo('lowpass', 300, 1, 0.5, 0.25, 0.45);         // il piano che preme
     },
     carta() { colpo('highpass', 2500, 0.7, 0.12, 0.25); },
+    tuono(forte) {
+      // Il tuono: un rombo basso che arriva dopo il lampo. Il fulmine vicino: subito, con uno schiocco.
+      if (forte) colpo('highpass', 1800, 0.5, 0.5, 0.18);
+      const r = forte ? 0.05 : 0.6 + Math.random() * 1.2;
+      colpo('lowpass', forte ? 260 : 140, 0.7, forte ? 0.9 : 0.45, forte ? 3.2 : 2.4, r);
+      colpo('lowpass', 90, 0.5, forte ? 0.7 : 0.35, forte ? 4 : 3, r + 0.25);
+    },
     ambiente({ zona, aperto, pioggia: piove, neve }) {
       if (!ac || !acceso) return;
       const t = ac.currentTime;
       // Pioggia d'autunno: forte fuori, attutita dentro. Vento: fuori, più forte in campagna e d'inverno.
       pioggia.g.gain.setTargetAtTime(piove ? (aperto ? 0.07 : 0.025) : 0, t, 0.6);
       pioggia.f.frequency.setTargetAtTime(aperto ? 1100 : 500, t, 0.6);
-      const v = aperto ? ((zona === 'confine' ? 0.06 : 0.03) + (neve ? 0.03 : 0)) : 0.006;
+      const campagna = ['confine', 'campi', 'tempesta'].includes(zona);
+      const v = aperto ? ((campagna ? 0.06 : 0.03) + (neve ? 0.03 : 0) + (zona === 'tempesta' ? 0.03 : 0)) : 0.006;
       vento.g.gain.setTargetAtTime(v * (0.7 + 0.3 * Math.sin(t / 3)), t, 1);
       // Le campane, ogni tanto, quando si è fuori in città.
-      if (aperto && zona !== 'confine' && t > prossimaCampana) { prossimaCampana = t + 50 + Math.random() * 40; this.campana(); }
+      if (aperto && !campagna && t > prossimaCampana) { prossimaCampana = t + 50 + Math.random() * 40; this.campana(); }
     },
   };
 })();

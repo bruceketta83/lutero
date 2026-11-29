@@ -3,7 +3,7 @@
 Gioco di storia su Martin Lutero e la Riforma protestante, per la scuola media.
 Avventura punta-e-clicca da esplorare, con personaggi da incontrare, fonti da raccogliere e scelte.
 
-Stato: progetto del **prologo** e del **capitolo 1**. Gli altri capitoli sono una bozza.
+Stato: **prologo** e **capitolo 1** giocabili nel «mondo». Gli altri capitoli sono una bozza.
 
 ---
 
@@ -85,6 +85,14 @@ Programma di Storia, 2ª media: Riforma e Controriforma.
 8. Martin dà il libro di legge al portinaio (usare un oggetto). Tiene solo due libri di poeti latini, Virgilio e Plauto, come racconta la tradizione.
 9. Arriva una lettera del padre: è furioso. Voleva un figlio avvocato.
 10. Scritta: "Dodici anni dopo. Wittenberg, 1517." Inizia il capitolo 1.
+
+**Nel gioco («Il mondo», novembre 2026)**
+1. Il prologo si gioca solo nel «mondo». Una partita nuova comincia qui. Il pulsante «Salta il prologo» porta subito al capitolo 1.
+2. Due luoghi: la strada nei campi vicino a Stotternheim (mappa `turingia`) e la piazza davanti al convento di Erfurt (mappa `erfurt`).
+3. La «Vecchia quercia» non c'è più: un riparo sotto un albero contraddice il passo 4. Il fulmine cade sulla strada, più avanti, quando Martin ha il libro.
+4. Al portone Martin dice di aver venduto quasi tutti i libri (fonte: Erfurt Tourismus, «Martin Luther in Erfurt»). Lascia al portinaio l'ultimo libro di legge.
+5. La lettera del padre è inventata e il foglio lo dice. La rabbia del padre la racconta Lutero stesso, nella lettera al padre del 1521.
+6. Il portinaio di Erfurt usa per ora l'immagine del portinaio di Wittenberg.
 
 **Fonti per il Taccuino**
 1. Il voto a sant'Anna. Fonte: Lutero lo racconta nei *Discorsi a tavola*, molti anni dopo. Domanda: è una fonte primaria? Sì, ma scritta molto dopo i fatti.

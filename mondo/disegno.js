@@ -1039,9 +1039,14 @@ const DISEGNI = {
 const OGGETTI_FISSI = new Set(['sbarra', 'folla', 'albero-corvi']);   // si muovono: restano nel codice
 function immagineOggetto(p) { return OGGETTI_FISSI.has(p.tipo) ? null : TEX['oggetto-' + p.tipo] || null; }
 /* Grandezza dell'immagine rispetto alla base (Lena è alta 80: circa 1,6 m). */
-const SCALA_OGGETTI = { torchio: 0.72, pozzo: 0.95, bancarella: 0.95, carro: 1.05, 'croce-grande': 1.5, 'cassa-offerte': 0.8 };
+const SCALA_OGGETTI = {
+  torchio: 0.72, pozzo: 0.95, bancarella: 0.95, carro: 1.05, 'croce-grande': 1.5, 'cassa-offerte': 0.8,
+  casotto: 0.95, stendardo: 0.7, legna: 0.75, panca: 0.7, scaffale: 0.95, scrittoio: 0.65, 'tavolino-candela': 0.5,
+  leggio: 0.68, 'scaffale-reliquie': 0.7, 'croce-argento': 0.53, candelabro: 0.48, teca: 0.68, scrigno: 0.6,
+  'tavolo-libro': 0.72, 'libro-grande': 0.7, 'croce-vaso': 0.85,
+};
 /* Le immagini hanno il lato lungo lungo l'asse y della mappa: se l'oggetto è lungo x, si specchia. */
-const OGGETTI_LUNGHI = new Set(['carro', 'bancarella']);
+const OGGETTI_LUNGHI = new Set(['carro', 'bancarella', 'scaffale-reliquie']);
 function misuraProp(p, im) {
   const lx = P(p.x, p.y + p.d)[0], rx = P(p.x + p.w, p.y)[0], by = P(p.x + p.w, p.y + p.d)[1];
   const k = SCALA_OGGETTI[p.tipo] || 1;

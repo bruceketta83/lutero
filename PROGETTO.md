@@ -144,7 +144,7 @@ Programma di Storia, 2ª media: Riforma e Controriforma.
 
 | Cap. | Luogo e anno | Cosa succede |
 | :--- | :--- | :--- |
-| 2 | Lipsia, 1519 | La disputa tra Lutero ed Eck. Minigioco della disputa. |
+| 2 | Lipsia, 1519 | La disputa tra Lutero ed Eck. Minigioco della disputa. Progetto: sezione 10. |
 | 3 | Wittenberg, 1520 | La bolla del papa, il rogo davanti alla porta dell'Elster, la guerra dei volantini. Il Cercatore di libri entra in scena. |
 | 4 | Worms, 1521 | La Dieta davanti all'imperatore Carlo V. Lutero non ritratta. |
 | 5 | Castello della Wartburg, 1521–22 | Il finto rapimento, "Junker Jörg", la traduzione del Nuovo Testamento in tedesco. |
@@ -161,3 +161,147 @@ Programma di Storia, 2ª media: Riforma e Controriforma.
 4. Testo delle tesi 1, 27, 36, 43, 62, 86 (traduzione italiana da una fonte affidabile).
 5. Prime stampe delle tesi: Lipsia, Norimberga, Basilea; traduzione tedesca di Kaspar Nützel (1518).
 6. Johann Rhau-Grunenberg, tipografo a Wittenberg: anni di attività e opere stampate per Lutero.
+
+## 10. Capitolo 2 — "Il duello delle parole" (Lipsia, giugno–luglio 1519)
+
+Stato: **progetto**. Niente codice e niente immagini. Prima di scrivere i dialoghi: controllare i fatti del punto 10.9.
+
+### 10.1 Scopo
+
+1. Capire che cos'è una disputa universitaria: tesi, regole, giudici, notai.
+2. Capire la domanda vera della disputa: chi decide che cosa è giusto nella fede? La Scrittura, il papa o il concilio?
+3. Capire perché il nome di Jan Hus fa paura in Sassonia nel 1519.
+4. Capire che una disputa non finisce nella sala: chi stampa per primo racconta la sua versione. È l'aggancio al capitolo 3 (la guerra dei volantini).
+
+### 10.2 Dove siamo nella storia
+
+1. Il capitolo 1 finisce nell'agosto 1518: una lettera da Roma chiama Lutero a rispondere delle tesi.
+2. Il capitolo 2 comincia nella primavera del 1519. Il Taccuino riassume quello che è successo nel mezzo, con 2 fatti:
+   - ottobre 1518, Augusta: Lutero incontra il cardinale Caetano e non ritratta;
+   - il principe Federico non consegna Lutero a Roma.
+3. Johann Eck, professore di Ingolstadt, sfida Karlstadt, collega di Lutero, a una disputa pubblica. Ma il suo bersaglio vero è Lutero.
+4. Lena ha 15 anni. Lavora ancora da Mastro Grunenberg e ora sa comporre una pagina da sola.
+
+### 10.3 Personaggi
+
+| Personaggio | Chi è | Storico o inventato |
+| :--- | :--- | :--- |
+| **Lena** | 15 anni. Va a Lipsia per la bottega. | Inventato |
+| **Martin Lutero** | 35 anni, professore a Wittenberg. Stessa immagine del capitolo 1. | Storico |
+| **Mastro Grunenberg** | Manda Lena a Lipsia. Vuole stampare per primo il racconto della disputa. | Storico |
+| **Johann Eck** | 33 anni, professore a Ingolstadt. Grande memoria, voce forte, parla senza libri. Non è un cattivo: crede di difendere la Chiesa. | Storico |
+| **Andreas Karlstadt** | 33 anni, professore a Wittenberg. Il primo a disputare con Eck. | Storico |
+| **Filippo Melantone** | 22 anni, giovane professore di greco a Wittenberg. Calmo, prende appunti. | Storico |
+| **Il duca Giorgio di Sassonia** | Signore di Lipsia, cugino del principe Federico. Cattolico fedele, ma vuole la disputa nel suo castello. | Storico |
+| **Pietro Mosellano** | Professore di Lipsia. Fa il discorso di apertura. Descrive Lutero, Karlstadt ed Eck in una lettera. | Storico |
+| **Kaspar** | 15 anni, apprendista di una tipografia di Lipsia. All'inizio sta con Eck e prende in giro Lena. Poi diventa un amico. Mostra il punto di vista di Lipsia. | Inventato |
+| **Il notaio** | Uno dei notai che scrivono il verbale della disputa. Prende Lena come aiutante. | Inventato (i notai sono storici) |
+| **Il Cercatore di libri** | Si vede a Lipsia vicino agli uomini di Eck. Compra tutti i fogli di Lutero che trova. | Inventato |
+| **Studenti di Wittenberg e di Lipsia** | Comparse. Litigano per strada. | Storici come gruppo |
+
+### 10.4 Luoghi
+
+| Luogo | Cosa c'è | Personaggi |
+| :--- | :--- | :--- |
+| Tipografia di Wittenberg (inizio) | Il torchio, le tesi di Eck e di Lutero appena stampate. | Grunenberg, Lutero |
+| Strada per Lipsia | I carri dei Wittenberghesi, gli studenti a piedi con spiedi e alabarde. | Karlstadt, Melantone, studenti |
+| Lipsia, Grimmaische Straße | Il carro di Karlstadt rotto, la folla curiosa. | Karlstadt, Kaspar |
+| Lipsia, piazza del mercato | Il vecchio municipio, bancarelle, una tipografia di Lipsia. | Kaspar, studenti, il Cercatore |
+| Chiesa di San Tommaso | La messa di apertura, il 27 giugno. | Mosellano, il duca Giorgio |
+| Castello della Pleissenburg, la sala | Due cattedre di fronte, i banchi del pubblico, il tavolo dei notai, il posto del duca. | Eck, Karlstadt, Lutero, il notaio, il duca |
+| Tipografia di Wittenberg (fine) | La gara per stampare il racconto della disputa. | Grunenberg |
+
+Nel «mondo»: una mappa nuova di Lipsia (porta, Grimmaische Straße, mercato, San Tommaso, castello). Il viaggio da Wittenberg a Lipsia (circa 70 km) è una scena con dissolvenza, non una mappa da camminare.
+
+### 10.5 Svolgimento
+
+1. **La bottega (primavera 1519).** Grunenberg stampa le tesi di Eck e le tesi di Lutero per la disputa. Lena compone la tesi 13 di Lutero, sul potere del papa (minigioco della tipografia, già esistente). Grunenberg le dà un compito: andare a Lipsia, ascoltare tutto e riportare le parole esatte. «Chi stampa per primo, racconta per primo.»
+2. **Il viaggio (24 giugno).** Lena viaggia con i carri di Wittenberg. Davanti c'è Karlstadt, poi Lutero e Melantone. Circa 200 studenti camminano a fianco, armati di spiedi e alabarde. Lena chiede perché le armi: gli studenti hanno paura di quelli di Lipsia.
+3. **L'arrivo.** Nella Grimmaische Straße il carro di Karlstadt si rompe e lui cade. La folla ride. Kaspar, apprendista di Lipsia, prende in giro Lena: «È un brutto segno per i vostri dottori.» Il Taccuino dice: lo racconta una sola fonte dell'epoca.
+4. **Lipsia.** Lena cerca un posto nella sala. Senza un permesso non entra. Al mercato aiuta un notaio della disputa a portare la carta: lui la prende come aiutante. Lena vede il Cercatore di libri che compra fogli di Lutero da un venditore.
+5. **L'apertura (27 giugno).** Messa nella chiesa di San Tommaso, poi una processione fino al castello. Mosellano fa un discorso lunghissimo in latino: chiede ai dottori di disputare con calma. Il duca Giorgio ascolta in prima fila.
+6. **Eck contro Karlstadt (27 giugno–3 luglio).** Karlstadt legge dai suoi libri. Eck parla a memoria, svelto. Il pubblico si annoia con Karlstadt e si sveglia con Eck. Lena capisce che in una disputa conta anche come si parla.
+7. **Eck contro Lutero (dal 4 luglio) — minigioco della disputa.** Il tema: il potere del papa viene da Dio o dagli uomini? Vedi il punto 10.6.
+8. **La trappola di Hus.** Eck dice che le idee di Lutero sono le stesse di Jan Hus, condannato al rogo al Concilio di Costanza nel 1415. Lutero risponde che alcune idee di Hus erano cristiane. Quindi anche un concilio può sbagliare. La sala si agita. Il Taccuino spiega perché in Sassonia il nome di Hus fa paura: le guerre degli Hussiti, cento anni prima.
+9. **Il verbale — minigioco di Lena.** Fuori dalla sala tutti raccontano la disputa in modo diverso. Lena confronta le voci della strada con il verbale del notaio: che cosa è stato detto davvero? Vedi il punto 10.6.
+10. **La fine (metà luglio).** Nessun vincitore: i giudici sono le università di Erfurt e di Parigi, e il verdetto non arriva. Eck dice di aver vinto. Anche i Wittenberghesi dicono di aver vinto. Kaspar e Lena si salutano: lui ha capito che la storia ha due lati.
+11. **Ritorno a Wittenberg — la gara di stampa.** Grunenberg stampa il racconto di Lena. A Lipsia escono fogli che danno la vittoria a Eck. Lena vede che lo stesso fatto diventa due storie diverse.
+12. **Aggancio al capitolo 3.** Il Taccuino: Eck va a Roma. Nel giugno 1520 il papa firma una bolla contro Lutero, *Exsurge Domine*. Ultima scena: il Cercatore di libri, a Lipsia, consegna a qualcuno una lista di nomi. Sopra c'è anche «Grunenberg».
+
+### 10.6 Minigiochi
+
+**A. La disputa (Lena guarda, il giocatore sceglie le risposte di Lutero)**
+
+1. Tre turni. In ogni turno Eck dice una tesi, in parole semplici.
+2. Il giocatore sceglie la risposta di Lutero tra 3 carte: un passo della Scrittura, un fatto della storia della Chiesa, oppure una risposta debole (un insulto, una frase senza prova).
+3. Dopo ogni turno: il notaio scrive, il pubblico mormora, Melantone annuisce o scuote la testa. Niente punti.
+4. La risposta debole non fa perdere: il Taccuino spiega perché in una disputa non vale. Poi si sceglie di nuovo.
+5. Esempio di turno:
+   - Eck: «Il papa è capo della Chiesa per volere di Dio.»
+   - Carta storica: «La Chiesa greca non ha mai obbedito al papa di Roma, e ha avuto molti santi.»
+   - Carta della Scrittura: una frase del Vangelo, letta in due modi diversi da Eck e da Lutero.
+6. Il quarto turno è la trappola di Hus. Il giocatore può scegliere 3 risposte. Il gioco segue sempre la storia: Lutero dice che alcune idee di Hus erano cristiane. Le altre scelte hanno una spiegazione: «Se Lutero avesse detto questo, avrebbe dovuto accettare che il concilio non sbaglia mai.»
+7. Obiettivo didattico: in una disputa servono autorità e prove. La lotta vera è su quale autorità conta di più.
+
+**B. Il verbale (fonti e voci)**
+
+1. Al mercato Lena sente 6 frasi sulla disputa: dagli studenti, da Kaspar, da un venditore di fogli.
+2. Lena le confronta con il verbale del notaio. Per ogni frase sceglie: «detto davvero», «cambiato», «inventato».
+3. Ogni risposta sbagliata spiega l'errore e mostra la riga del verbale.
+4. Obiettivo didattico: fonte primaria e voci; chi racconta e perché (obiettivo didattico 5).
+
+### 10.7 Fonti per il Taccuino
+
+| Fonte | Tipo | Chi, quando |
+| :--- | :--- | :--- |
+| Le tesi di Eck e la tesi 13 di Lutero | Fonte primaria | Eck e Lutero, inizio 1519 |
+| Lettera di Mosellano a Julius Pflug: com'erano Lutero, Karlstadt ed Eck | Fonte primaria | Pietro Mosellano, 1519 |
+| Il verbale dei notai (una pagina, ricostruita e semplificata) | Fonte primaria | I notai della disputa, 1519 |
+| La condanna di Hus al Concilio di Costanza | Fonte primaria, riassunta | Concilio di Costanza, 1415 |
+| Due racconti della disputa: uno a favore di Lutero, uno a favore di Eck | Fonti primarie di parte | Melantone ed Eck, 1519 |
+| L'arrivo dei Wittenberghesi a Lipsia, con gli studenti armati | Cronaca | Fonte da verificare (punto 10.9) |
+
+Domanda per il Taccuino sui due racconti: perché lo stesso fatto ha due versioni? Chi l'ha scritto, e per convincere chi?
+
+### 10.8 Linea del tempo del capitolo 2
+
+ottobre 1518, Augusta: Lutero davanti al cardinale Caetano · fine 1518, Eck pubblica le sue tesi · 24 giugno 1519, i Wittenberghesi arrivano a Lipsia · 27 giugno 1519, apertura della disputa · 4 luglio 1519, Eck contro Lutero · metà luglio 1519, fine senza verdetto · giugno 1520, bolla *Exsurge Domine*.
+
+### 10.9 Fatti
+
+**Controllati (fonti):**
+
+1. Disputa dal 27 giugno a metà luglio 1519 (15 o 16 luglio, secondo la fonte), nel castello della Pleissenburg, con il permesso del duca Giorgio. Eck contro Karlstadt dal 27 giugno al 3 luglio; Eck contro Lutero dal 4 luglio. Apertura con una messa in San Tommaso e il discorso di Mosellano. Fonti: [Leipzig Debate](https://en.wikipedia.org/wiki/Leipzig_Debate), [Università di Lipsia](https://research.uni-leipzig.de/agintern/UNIGESCH/ug102d.pdf), [Schaff, History of the Christian Church](https://ccel.org/ccel/schaff/hcc7.ii.iii.viii.html).
+2. Temi: il potere del papa, il purgatorio, le indulgenze, la penitenza. Eck spinge Lutero a dire che anche i concili possono sbagliare e lo collega a Hus. Fonti: [Leipzig Debate](https://en.wikipedia.org/wiki/Leipzig_Debate), [1517.org](https://www.1517.org/articles/luther-and-the-leipzig-debate).
+3. Giudici: l'Università di Erfurt per Eck–Karlstadt, Erfurt e Parigi insieme per Eck–Lutero (accordo del 14 luglio 1519). Erfurt non dà un verdetto; il giudizio di Parigi arriva tardi ed è descritto in modo diverso dalle fonti. Fonti: [Archivio di Stato della Sassonia](https://www.archiv.sachsen.de/download/Objekt_02.pdf), [Schaff](https://ccel.org/ccel/schaff/hcc7.ii.iii.viii.html).
+4. Mosellano descrive Lutero, Karlstadt ed Eck in una lettera a Julius Pflug. Fonte: [Schaff](https://ccel.org/ccel/schaff/hcc7.ii.iii.viii.html).
+5. I Wittenberghesi entrano in città con Karlstadt nel primo carro e Lutero e Melantone nel secondo, con circa 200 studenti armati di spiedi e alabarde. Fonti: [Università di Lipsia](https://research.uni-leipzig.de/agintern/UNIGESCH/ug102d.pdf), [L-IZ](https://www.l-iz.de/bildung/zeitreise/2016/02/mit-martin-luther-im-leipziger-barfussgaesschen-50-gulden-zum-doktor-werden-126985).
+6. La disputa porta alla bolla *Exsurge Domine* del giugno 1520. Fonte: [Leipzig Debate](https://en.wikipedia.org/wiki/Leipzig_Debate).
+
+**Da ricontrollare prima dei dialoghi:**
+
+1. Il carro di Karlstadt che si rompe nella Grimmaische Straße, e la data di arrivo (24 giugno): una sola fonte (L-IZ). Se non si conferma, il gioco lo presenta come racconto incerto o lo toglie.
+2. Le parole del duca Giorgio quando Lutero difende Hus (si racconta che imprecò ad alta voce): nessuna fonte trovata. Per ora non entra nei dialoghi.
+3. Le cattedre decorate: si racconta che quella di Eck avesse l'immagine di san Giorgio e quella di Lutero di san Martino.
+4. Testo della tesi 13 di Lutero e delle tesi di Eck (traduzione italiana da una fonte affidabile).
+5. Dove abitano Lutero ed Eck a Lipsia (forse Lutero dal tipografo Melchior Lotter).
+6. La lettera di Melantone sulla disputa e la risposta di Eck: titoli, date, a chi sono scritte.
+7. Che cosa dice Mosellano dell'aspetto di Lutero (il mazzo di fiori in mano?).
+8. Augusta, ottobre 1518: date precise dell'incontro con il cardinale Caetano.
+9. Il municipio di Lipsia nel 1519: il municipio che si vede oggi è del 1556, quindi nel gioco serve l'edificio più vecchio.
+
+### 10.10 Grafiche da preparare (dopo l'approvazione del progetto)
+
+1. **Personaggi:** Eck, Karlstadt, Melantone, il duca Giorgio, Mosellano, Kaspar, il notaio, 3 studenti (comparse).
+2. **Oggetti:** 2 cattedre della disputa, il tavolo dei notai, i banchi del pubblico, un arazzo, il carro rotto, lo stemma del duca, bancarelle di Lipsia.
+3. **Texture:** nessuna nuova; si usano quelle di Wittenberg.
+4. I prompt li scrivo in `docs/PROMPT-MONDO.md` e `docs/PROMPT-PERSONAGGI.md` dopo la tua approvazione.
+
+### 10.11 Decisioni da prendere
+
+1. Lena entra nella sala come aiutante del notaio. Va bene, o preferisci un altro modo?
+2. Kaspar, l'apprendista di Lipsia, va bene come personaggio nuovo?
+3. I due minigiochi (la disputa e il verbale) vanno bene?
+4. Il capitolo 2 solo nel «mondo», come il prologo, o anche nella versione punta-e-clicca?
+5. Durata prevista: come il capitolo 1, circa 45–60 minuti. Va bene?
+

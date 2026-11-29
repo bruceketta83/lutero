@@ -886,6 +886,12 @@ function disegnaMuro(x, y, m, R, basso) {
   }
   const [sx, sy] = P(x, y);
   const casa = mappa.casaA[idx(x, y)];
+  const po0 = mappa.portaA[idx(x, y)];
+  if (basso && po0) {
+    // Dentro la casa: dove c'è la porta non resta nessun muretto, solo il rombo a terra.
+    bersagli.push({ tipo: 'porta', ref: po0, r: [sx - TW / 2, sy, sx + TW / 2, sy + TH] });
+    return;
+  }
   let sp;
   if (casa && !basso) {
     sp = spriteCasa(hash(x, y) % 9, R, { terra: casa.terra, sx: casa.sx, dx: casa.dx, deco: !!(mappa.pareteA[idx(x, y)] || mappa.portaA[idx(x, y)]) });
@@ -905,9 +911,6 @@ function disegnaMuro(x, y, m, R, basso) {
   if (pa) { decorazione(ctx, x, y, pa.faccia, pa.disegno, sp.h); if (pa.ogg) bersagli.push({ tipo: 'parete', ref: pa, r: [sx - TW / 2, sy - sp.h, sx + TW / 2, sy + TH] }); }
   if (po) {
     decorazione(ctx, x, y, po.faccia, po.portone ? 'portone' : 'porta', sp.h);
-    // Contorno azzurro: è una porta che si apre.
-    const f = po.faccia === 'sx' ? suFacciaSx(x, y + 1, 1, 0, sp.h) : suFacciaDx(x + 1, y, 1, 0, sp.h);
-    poli(ctx, po.portone ? [f(0.06, 0), f(0.94, 0), f(0.94, 0.68), f(0.5, 0.88), f(0.06, 0.68)] : [f(0.18, 0), f(0.82, 0), f(0.82, 0.7), f(0.18, 0.7)], null, 'rgba(127,167,201,.95)', 2.4);
     bersagli.push({ tipo: 'porta', ref: po, r: [sx - TW / 2, sy - sp.h, sx + TW / 2, sy + TH] });
   }
 }
@@ -975,75 +978,36 @@ function disegnaLena(ora) {
    Varchi aperti (porte della città, cancelli, porta della tipografia) e porte chiuse
    (cella, portone della chiesa): da fuori e da dentro. */
 const AZZURRO = [127, 167, 201];
-function rombo(x, y, a, freccia) {
+function rombo(x, y, a) {
   const [r, g, b] = AZZURRO;
-  const pts = [P(x + 0.1, y + 0.1), P(x + 0.9, y + 0.1), P(x + 0.9, y + 0.9), P(x + 0.1, y + 0.9)];
-  // Colonna di luce azzurra sopra la casella, poi il rombo.
-  const c0 = P(x + 0.5, y + 0.5), alto = 46;
-  const gr = ctx.createLinearGradient(0, c0[1], 0, c0[1] - alto);
-  gr.addColorStop(0, `rgba(${r},${g},${b},${0.45 * a})`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
-  ctx.fillStyle = gr;
-  ctx.beginPath(); ctx.moveTo(pts[3][0], pts[3][1] - 0); ctx.lineTo(pts[3][0], pts[3][1] - alto); ctx.lineTo(pts[1][0], pts[1][1] - alto); ctx.lineTo(pts[1][0], pts[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.closePath(); ctx.fill();
-  poli(ctx, pts, `rgba(${r},${g},${b},${0.5 * a})`, `rgba(${Math.min(255, r + 60)},${Math.min(255, g + 50)},${Math.min(255, b + 40)},${a})`, 3);
-  if (freccia) {
-    // Freccia verso il passaggio.
-    const c = P(x + 0.5, y + 0.5), d = P(x + 0.5 + freccia[0] * 0.3, y + 0.5 + freccia[1] * 0.3);
-    const dx = d[0] - c[0], dy = d[1] - c[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
-    const punta = [c[0] + ux * 9, c[1] + uy * 9];
-    ctx.beginPath();
-    ctx.moveTo(c[0] - ux * 7, c[1] - uy * 7); ctx.lineTo(punta[0], punta[1]);
-    ctx.moveTo(punta[0] - ux * 6 - uy * 5, punta[1] - uy * 6 + ux * 5); ctx.lineTo(punta[0], punta[1]); ctx.lineTo(punta[0] - ux * 6 + uy * 5, punta[1] - uy * 6 - ux * 5);
-    ctx.strokeStyle = `rgba(${r},${g},${b},${a})`; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt';
-  }
-}
-/* Alone azzurro dove c'è la porta: una luce morbida che si vede da lontano, anche al buio. */
-function alone(x, y, a, grande) {
-  const [r, g, b] = AZZURRO;
-  const [cx, cy] = P(x, y, 26);
-  const R = grande ? 96 : 70;
-  const gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
-  // Azzurro pieno (non bianco): al centro più forte, ai bordi sfuma.
-  gr.addColorStop(0, `rgba(80,145,220,${0.95 * a})`);
-  gr.addColorStop(0.35, `rgba(95,150,210,${0.7 * a})`);
-  gr.addColorStop(0.7, `rgba(${r},${g},${b},${0.3 * a})`);
-  gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  const pts = [P(x + 0.08, y + 0.08), P(x + 0.92, y + 0.08), P(x + 0.92, y + 0.92), P(x + 0.08, y + 0.92)];
+  // Alone dentro il rombo: luce azzurra al centro che sfuma verso i bordi.
+  const [cx, cy] = P(x + 0.5, y + 0.5);
   ctx.save();
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.translate(cx, cy); ctx.scale(1, 0.8); ctx.translate(-cx, -cy);
-  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+  ritaglia(ctx, pts);
+  ctx.translate(cx, cy); ctx.scale(1, 0.5);
+  const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, TW * 0.5);
+  gr.addColorStop(0, `rgba(95,155,225,${0.95 * a})`);
+  gr.addColorStop(0.6, `rgba(${r},${g},${b},${0.55 * a})`);
+  gr.addColorStop(1, `rgba(${r},${g},${b},${0.25 * a})`);
+  ctx.fillStyle = gr; ctx.fillRect(-TW, -TW, TW * 2, TW * 2);
   ctx.restore();
+  poli(ctx, pts, null, `rgba(${Math.min(255, r + 60)},${Math.min(255, g + 50)},${Math.min(255, b + 40)},${a})`, 2.6);
 }
 function uscite(ora) {
-  const a = ridotto() ? 1 : 0.7 + 0.3 * Math.sin(ora / 420);
+  const a = ridotto() ? 1 : 0.75 + 0.25 * Math.sin(ora / 420);
   const z = stato.idStanza;
-  // Lena è dentro un edificio? Allora l'alone della porta è più grande.
-  const lx = Math.floor(stato.x), ly = Math.floor(stato.y);
-  const inCasa = mappa.tetti.some(t => lx >= t.x0 && lx <= t.x1 && ly >= t.y0 && ly <= t.y1);
   for (const v of mappa.varchi) {
     if (!v.uscite[z]) continue;
-    const m = v.caselle[Math.floor(v.caselle.length / 2)];
-    alone(m[0] + 0.5, m[1] + 0.5, a, inCasa);
-  }
-  for (const p of mappa.porte) {
-    if (z !== p.dentro && z !== p.fuori) continue;
-    alone(p.x + 0.5, p.y + 0.5, a, inCasa);
-  }
-  for (const v of mappa.varchi) {
-    if (!v.uscite[z]) continue;
-    for (const [x, y] of v.caselle) {
-      // Verso dove porta: dalla zona di Lena verso il varco.
-      const fx = Math.sign(x + 0.5 - stato.x), fy = Math.sign(y + 0.5 - stato.y);
-      const dir = v.arco === 'x' ? [0, fy || 1] : v.arco === 'y' ? [fx || 1, 0] : (v.vai ? [x === 0 ? -1 : 0, y >= mappa.h - 2 ? 1 : 0] : null);
-      rombo(x, y, a, dir && (dir[0] || dir[1]) ? dir : null);
-    }
+    for (const [x, y] of v.caselle) rombo(x, y, a);
   }
   for (const p of mappa.porte) {
     const dentroQui = z === p.dentro;
     if (!dentroQui && z !== p.fuori) continue;
+    // Dentro: il rombo sta dove c'è la porta (il muro lì non c'è più). Fuori: davanti alla porta.
     const verso = p.faccia === 'sx' ? [0, 1] : [1, 0];
-    // La casella davanti alla porta, dal lato dove sta Lena.
-    const x = p.x + (dentroQui ? -verso[0] : verso[0]), y = p.y + (dentroQui ? -verso[1] : verso[1]);
-    rombo(x, y, a, dentroQui ? verso : [-verso[0], -verso[1]]);
+    if (dentroQui) rombo(p.x, p.y, a);
+    else rombo(p.x + verso[0], p.y + verso[1], a);
   }
 }
 

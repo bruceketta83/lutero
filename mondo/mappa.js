@@ -156,7 +156,7 @@ const WITTENBERG = (() => {
   prop(m, 'bancarella', 15, 11, { d: 2, ogg: 'mercato:bancarelle' });
   prop(m, 'bancarella', 15, 16, { d: 2, chiusa: true });
   prop(m, 'bancarella', 19, 19, { w: 2, chiusa: true });
-  prop(m, 'bacheca', 26, 8, { ogg: 'mercato:bacheca' });   // contro la facciata della tipografia, lontano dalla porta
+  prop(m, 'bacheca', 26, 10, { ogg: 'mercato:bacheca' });   // davanti alla tipografia, staccata dal muro e lontana dalla porta
   prop(m, 'cesto', 17, 12);
   prop(m, 'botte', 35, 8);
   prop(m, 'botte', 36, 8);

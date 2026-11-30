@@ -3,7 +3,7 @@
 Gioco di storia su Martin Lutero e la Riforma protestante, per la scuola media.
 Avventura punta-e-clicca da esplorare, con personaggi da incontrare, fonti da raccogliere e scelte.
 
-Stato: **prologo**, **capitolo 1** e **capitolo 2** giocabili nel «mondo». Gli altri capitoli sono una bozza.
+Stato: **prologo**, **capitolo 1** e **capitolo 2** giocabili nel «mondo». Il capitolo 3 è un progetto (sezione 11). Gli altri capitoli sono una bozza.
 
 ---
 
@@ -145,7 +145,7 @@ Programma di Storia, 2ª media: Riforma e Controriforma.
 | Cap. | Luogo e anno | Cosa succede |
 | :--- | :--- | :--- |
 | 2 | Lipsia, 1519 | La disputa tra Lutero ed Eck. Minigioco della disputa. Progetto: sezione 10. |
-| 3 | Wittenberg, 1520 | La bolla del papa, il rogo davanti alla porta dell'Elster, la guerra dei volantini. Il Cercatore di libri entra in scena. |
+| 3 | Wittenberg, 1520 | La bolla del papa, il rogo davanti alla porta dell'Elster, la guerra dei volantini. Il Cercatore di libri entra in scena. Progetto: sezione 11. |
 | 4 | Worms, 1521 | La Dieta davanti all'imperatore Carlo V. Lutero non ritratta. |
 | 5 | Castello della Wartburg, 1521–22 | Il finto rapimento, "Junker Jörg", la traduzione del Nuovo Testamento in tedesco. |
 | 6 | Turingia, 1525 | La guerra dei contadini: i 12 articoli, Thomas Müntzer, la posizione di Lutero. Scelte difficili. |
@@ -316,3 +316,172 @@ Tutti i punti approvati:
 4. Il capitolo 2 c'è solo nel «mondo», come il prologo.
 5. Durata prevista: circa 45–60 minuti, come il capitolo 1.
 
+
+## 11. Capitolo 3 — "Il fuoco e la carta" (Wittenberg, agosto 1520 – gennaio 1521)
+
+Stato: **progetto approvato** (30 novembre 2026). Prossimo passo: i prompt delle grafiche (punto 11.10).
+
+### 11.1 Scopo
+
+1. Capire che cos'è una bolla del papa e che cosa chiede *Exsurge Domine*: ritrattare entro 60 giorni, bruciare i libri di Lutero.
+2. Capire perché il 1520 è l'anno dei fogli stampati: Lutero scrive in tedesco, i tipografi stampano migliaia di copie, le immagini parlano a chi non sa leggere.
+3. Capire che cos'è la propaganda: un foglio che vuole convincere, non solo informare. La usano tutte e due le parti.
+4. Capire il rogo del 10 dicembre 1520: un gesto pubblico, non un incidente. Anche dall'altra parte si bruciano libri: a Lovanio, a Colonia, a Magonza.
+5. Il filo di Lena: per la prima volta vede che le parole stampate possono portare alla rabbia e al fuoco (preparazione al capitolo 6).
+
+### 11.2 Dove siamo nella storia
+
+1. Il capitolo 2 finisce nel luglio 1519. Il Taccuino dice: Eck va a Roma; il 15 giugno 1520 il papa Leone X firma la bolla *Exsurge Domine*.
+2. Ultima scena del capitolo 2: il Cercatore di libri consegna una lista di nomi. Sopra c'è «Grunenberg, tipografo, Wittenberg».
+3. Il capitolo 3 comincia nell'agosto 1520 e finisce nel gennaio 1521, con la scomunica (*Decet Romanum Pontificem*, 3 gennaio 1521).
+4. Lena ha 16 anni. Ora compone pagine intere e corregge le bozze.
+
+### 11.3 Personaggi
+
+| Personaggio | Chi è | Storico o inventato |
+| :--- | :--- | :--- |
+| **Lena** | 16 anni. Compone e corregge le bozze nella bottega di Grunenberg. | Inventato |
+| **Martin Lutero** | 37 anni (nato nel novembre 1483). Scrive i tre libri del 1520. Stessa immagine dei capitoli 1 e 2. | Storico |
+| **Mastro Grunenberg** | Stampa *La libertà del cristiano* (novembre 1520). Ha ancora debiti: il Cercatore gli offre soldi per smettere. | Storico |
+| **Filippo Melantone** | 23 anni. Scrive il manifesto che invita gli studenti al rogo. | Storico |
+| **Lucas Cranach il Vecchio** | Circa 48 anni (nato nel 1472). Pittore della corte, bottega sulla piazza del mercato. Nel 1520 fa il primo ritratto stampato di Lutero frate. | Storico |
+| **Kaspar** | 16 anni. Ora lavora a Wittenberg nella bottega di Melchior Lotter il Giovane. Amico di Lena e concorrente: le due botteghe fanno a gara. | Inventato (Lotter il Giovane è storico) |
+| **Il canonico** | Prete della chiesa del castello. Fedele al papa, non cattivo. Dice il punto di vista cattolico: obbedienza, unità della Chiesa, paura che ognuno legga la Bibbia a modo suo. | Inventato |
+| **Il corriere di Lipsia** | Porta la bolla a Wittenberg nell'ottobre 1520. | Inventato (il fatto è storico) |
+| **Georg Spalatino** | Spiega che il principe Federico non consegna Lutero e aspetta. | Storico |
+| **Frau Agnes** | Non sa leggere. Nel minigioco guarda solo le immagini dei fogli. | Inventato |
+| **Il Cercatore di libri** | L'antagonista. Raccoglie i libri di Lutero per farli bruciare. Ha la lista dei tipografi. | Inventato |
+| **Studenti di Wittenberg** | Comparse. Portano libri al fuoco e fanno la processione per prendere in giro il papa. | Storici come gruppo |
+
+### 11.4 Luoghi
+
+| Luogo | Cosa c'è | Personaggi |
+| :--- | :--- | :--- |
+| Tipografia di Grunenberg | Il torchio, le bozze di *La libertà del cristiano*, la bacheca dei manifesti fuori dalla porta. | Grunenberg, Lena |
+| Piazza del mercato | I venditori di fogli, la bottega di Lotter il Giovane, la folla che legge ad alta voce per chi non sa leggere. | Kaspar, Agnes, studenti, il Cercatore |
+| Bottega di Cranach (nuova) | Tavoli di legno per le xilografie, il ritratto di Lutero frate appena stampato. | Cranach |
+| Chiesa del castello | La porta delle tesi, la sacrestia. | Il canonico |
+| Convento agostiniano (cortile, cella) | Lutero scrive. | Lutero, Melantone |
+| Porta dell'Elster e cappella della Santa Croce (nuova) | La porta a est della città, vicino al convento. Fuori dalle mura: la cappella, lo spiazzo del fuoco. | Studenti, professori, Lutero |
+
+Nel «mondo»: si usa la mappa di Wittenberg dei capitoli 1 e 2. Zone nuove: la bottega di Cranach e la porta dell'Elster (a est, vicino al convento). Ottobre con le foglie d'autunno (`autunno1517()`), dicembre con cielo grigio e freddo.
+
+### 11.5 Svolgimento
+
+1. **La gara delle botteghe (agosto 1520).** Lotter il Giovane stampa *Alla nobiltà cristiana della nazione tedesca*. Kaspar ora lavora da lui e mostra a Lena le copie. Grunenberg è preoccupato: la bottega nuova è più grande. Lena consegna i fogli in città.
+2. **Notizie da Lipsia (settembre 1520).** Kaspar racconta: Eck è arrivato a Lipsia con la bolla. Gli studenti hanno cantato canzoni contro di lui sotto la finestra. Eck si è nascosto nel convento dei domenicani ed è partito di notte.
+3. **La lista.** Il Cercatore entra nella bottega di Grunenberg. Compra tutti i fogli di Lutero. Poi offre soldi a Grunenberg per smettere di stampare Lutero. Grunenberg non risponde subito: ha debiti. Lena vede la lista con il nome della bottega.
+4. **La bolla arriva (ottobre 1520).** Il corriere di Lipsia porta la bolla all'università. Lena legge l'inizio: «Sorgi, Signore… un cinghiale selvatico devasta la tua vigna.» 41 frasi di Lutero sono condannate, i suoi libri vanno bruciati, ha 60 giorni per ritrattare.
+5. **Due punti di vista.** Il canonico spiega perché la bolla è giusta per lui: senza obbedienza la Chiesa si divide. Spalatino spiega che il principe Federico non consegna Lutero e aspetta. Il Taccuino: a Lovanio, l'8 ottobre, il nunzio Aleandro fa bruciare i libri di Lutero; poi anche a Colonia e a Magonza.
+6. **La libertà del cristiano (novembre 1520) — minigioco A, il frontespizio.** Grunenberg decide: stampa il nuovo libro di Lutero, 3000–4000 copie. Lena prepara la prima pagina con Cranach. Vedi il punto 11.6.
+7. **La guerra dei fogli — minigioco B, la bacheca.** Sulla bacheca e al mercato ci sono fogli di tutte e due le parti. Lena li divide: notizia o propaganda? Vedi il punto 11.6.
+8. **Il manifesto (9–10 dicembre 1520).** Sulla bacheca appare il manifesto di Melantone: invita professori e studenti alla cappella della Santa Croce, fuori dalla porta dell'Elster.
+9. **Il rogo (10 dicembre 1520).** Professori e studenti intorno al fuoco. Si bruciano i libri del diritto della Chiesa (il Decreto, le Decretali, il Sesto, le Clementine, le Stravaganti). Lutero aggiunge la bolla. Gli studenti portano anche libri degli avversari di Lutero.
+10. **La scelta di Lena.** Uno studente le dà un libro di Eck: «Buttalo nel fuoco!» Il giocatore sceglie: buttarlo, rifiutare, oppure tenerlo per leggerlo. Nessuna scelta è «giusta»: ognuna mostra un punto di vista. Il Taccuino ricorda Lovanio: anche là si bruciavano libri, quelli di Lutero.
+11. **La processione.** Gli studenti fanno una processione per prendere in giro il papa, con un fantoccio e una bolla finta, e cantano. Niente violenza a schermo. Kaspar: «Oggi ridono. E domani?» Lena sente per la prima volta che le parole possono diventare rabbia.
+12. **La fine (gennaio 1521).** Il Taccuino: il 3 gennaio 1521 il papa scomunica Lutero con la bolla *Decet Romanum Pontificem*. Grunenberg rifiuta i soldi del Cercatore. Ultima scena: il Cercatore lascia Wittenberg. Va a Worms, dove l'imperatore Carlo V riunisce la Dieta. Aggancio al capitolo 4.
+
+### 11.6 Minigiochi
+
+**A. Il frontespizio (fare propaganda)**
+
+1. Lena prepara la prima pagina di *La libertà del cristiano*. Sceglie 3 cose: il titolo, l'immagine, una frase.
+2. Titolo: semplice e chiaro, oppure lungo e in latino.
+3. Immagine (dalla bottega di Cranach): il ritratto di Lutero frate, una cornice di fiori, oppure una caricatura del papa.
+4. Frase: una frase del libro («Il cristiano è libero signore di tutte le cose…»), oppure un insulto.
+5. Tre lettori guardano la pagina: Frau Agnes (guarda solo l'immagine), uno studente, il canonico. Ognuno dice che cosa capisce e che cosa sente.
+6. Niente punti. Il gioco mostra l'effetto: la caricatura fa ridere lo studente, offende il canonico, e Agnes non capisce di che libro si tratta.
+7. Poi Kaspar mostra la pagina di un foglio cattolico di Lipsia: usa gli stessi trucchi contro Lutero.
+8. Obiettivo didattico: un'immagine arriva a chi non sa leggere; la stessa immagine può spiegare o deformare.
+
+**B. La bacheca (riconoscere la propaganda)**
+
+1. Sulla bacheca ci sono 6 fogli: 3 dalla parte di Lutero, 3 dalla parte del papa.
+2. Per ogni foglio Lena sceglie: «fatto che si può controllare», «opinione», «insulto o paura».
+3. Ogni risposta sbagliata spiega l'errore e mostra la parola che tradisce il foglio.
+4. Alla fine il Taccuino mostra i numeri: Lutero scrive da solo circa un quinto di tutti i fogli stampati in Germania dal 1500 al 1530.
+5. Obiettivo didattico: chi scrive, per chi, con quale scopo (obiettivo didattico 5). Stesso schema del verbale nel capitolo 2.
+
+### 11.7 Fonti per il Taccuino
+
+| Fonte | Tipo | Chi, quando |
+| :--- | :--- | :--- |
+| La bolla *Exsurge Domine*: l'inizio («Sorgi, Signore… un cinghiale selvatico») e le richieste (60 giorni, bruciare i libri) | Fonte primaria, riassunta | Papa Leone X, 15 giugno 1520 |
+| *Alla nobiltà cristiana della nazione tedesca*: i principi devono riformare la Chiesa | Fonte primaria, riassunta | Lutero, agosto 1520 |
+| *La libertà del cristiano*: «Il cristiano è libero signore di tutte le cose… Il cristiano è servo di tutte le cose…» | Fonte primaria | Lutero, novembre 1520 |
+| Il ritratto di Lutero frate | Fonte primaria (immagine) | Lucas Cranach il Vecchio, 1520 |
+| Il manifesto di Melantone: l'invito al rogo | Fonte primaria, riassunta | Melantone, 10 dicembre 1520 |
+| Il rogo dei libri di Lutero a Lovanio | Racconto degli storici | Aleandro, 8 ottobre 1520 |
+| La bolla *Decet Romanum Pontificem*: la scomunica | Fonte primaria, riassunta | Papa Leone X, 3 gennaio 1521 |
+
+Domanda per il Taccuino sul frontespizio: perché sulla prima pagina c'è un'immagine? Per chi è?
+
+### 11.8 Linea del tempo del capitolo 3
+
+15 giugno 1520, bolla *Exsurge Domine* · 18 agosto 1520, *Alla nobiltà cristiana* · 6 ottobre 1520, *La cattività babilonese della Chiesa* · 8 ottobre 1520, rogo dei libri di Lutero a Lovanio · ottobre 1520, la bolla arriva a Wittenberg · novembre 1520, *La libertà del cristiano* · 10 dicembre 1520, il rogo alla porta dell'Elster · 3 gennaio 1521, scomunica.
+
+### 11.9 Fatti
+
+**Controllati il 30 novembre 2026:**
+
+1. *Exsurge Domine*: firmata il 15 giugno 1520; Lutero ha 60 giorni per ritrattare. Leone X incarica Eck di pubblicarla in Germania. Fonti: [Exsurge Domine](https://en.wikipedia.org/wiki/Exsurge_Domine), [Library of Congress](https://blogs.loc.gov/international-collections/2017/10/martin-luther-as-priest-heretic-and-outlaw-the-reformation-at-500/).
+2. A Lipsia gli studenti cantano canzoni contro Eck sotto la finestra; Eck si nasconde in un convento ed esce di notte. Fonti: [Christian History Institute](https://christianhistoryinstitute.org/magazine/article/luther-gallery-of-friends-and-enemies), [History of the Germans, ep. 244](https://historyofthegermans.com/2026/11/244/).
+3. Il rogo: 10 dicembre 1520, alla porta dell'Elster, vicino alla cappella della Santa Croce. Melantone affigge l'invito; ci sono professori e studenti. Bruciano il Decreto, le Decretali, il Sesto, le Clementine, le Stravaganti; Lutero aggiunge la bolla. Gli studenti girano in città e portano altri libri. Fonti: [Schaff](https://www.ccel.org/ccel/schaff/hcc7.ii.iii.xviii.html), [Crossway](https://crossway.org/articles/the-day-martin-luther-was-excommunicated), [1517.org](https://1517.org/articles/luther-on-the-verge-burning-the-papal-bull).
+4. La processione degli studenti con un fantoccio del papa e una bolla finta, e i canti. Fonti: [New Cambridge Modern History](https://www.cambridge.org/core/books/abs/new-cambridge-modern-history/reformation-movements-in-germany/BE9415935AC3E0C43178424E533480B2), [LCMS New Jersey](https://www.njdistrict.org/in-commemoration-of-the-reformation/burning-of-the-popes-bull).
+5. *Alla nobiltà cristiana* esce il 18 agosto 1520, stampata da Melchior Lotter il Giovane a Wittenberg; nel 1520 escono altre 15 edizioni. Fonti: [Columbia University](https://exhibitions.library.columbia.edu/exhibits/show/martin-luther/theology/nobility), [bavarikon](https://bavarikon.de/object/bav:BSB-HSS-00000BSB00027041?lang=en).
+6. *La cattività babilonese*: stampata da Melchior Lotter il Giovane, Wittenberg, 6 ottobre 1520. Fonte: [Columbia University](https://dlc.library.columbia.edu/catalog/cul:mcvdncjvvm).
+7. *La libertà del cristiano*: prima edizione di Johann Rhau-Grunenberg, Wittenberg, novembre 1520, 3000–4000 copie. 30 edizioni dal 1520 al 1526. Fonti: [Taylor Institution, Oxford](https://historyofthebook.mml.ox.ac.uk/?p=445), [Fortress Press](https://ms.fortresspress.com/downloads/9781506413518_Introduction.pdf).
+8. Lotter il Giovane guida a Wittenberg la bottega della famiglia Lotter di Lipsia; torna a Lipsia nel 1525. Fonte: [Deutsche Biographie](https://www.deutsche-biographie.de/sfz54431.html).
+9. Lovanio: l'8 ottobre 1520 Aleandro pubblica la bolla e fa bruciare i libri di Lutero. Roghi anche a Colonia e a Magonza (date non trovate). Fonti: [Schaff](https://ccel.org/ccel/schaff/hcc6.ii.ix.ix.html), [University of Notre Dame](https://sites.nd.edu/rbsc/?p=10428).
+10. Il ritratto di Lutero frate di Cranach (1520) è tra i primi ritratti stampati di Lutero; nel 1520 la gente vuole immagini di Lutero. Fonti: [Metropolitan Museum](https://metmuseum.org/toah/works-of-art/20.64.21), [British Museum](https://www.britishmuseum.org/collection/object/P_1854-1113-232).
+11. Lutero scrive circa il 20% di tutti i fogli stampati dal 1500 al 1530 (conto di Köhler, citato da Edwards). Contro gli avversari cattolici pubblica 5 a 3. Fonti: [Edwards, Printing, Propaganda, and Martin Luther](https://publishing.cdlib.org/ucpressebooks/public/book/printing-propaganda-and-martin-luther.html), [recensione](https://web.english.upenn.edu/~traister/edwardsrev.html).
+12. *Decet Romanum Pontificem*, 3 gennaio 1521: la scomunica. Fonte: [Decet Romanum Pontificem](https://en.wikipedia.org/wiki/Decet_Romanum_Pontificem).
+
+**Incerti: il gioco dice che le fonti non sono d'accordo.**
+
+1. Chi porta la bolla a Wittenberg e quando: un corriere di Lipsia (3, 10 o 11 ottobre, secondo la fonte); un'altra fonte dice Eck in persona. Nel gioco: un corriere, «in ottobre».
+2. L'ora del rogo: le 9 di mattina (Schaff), il pomeriggio (1517.org), le 9 di sera (Crossway). Nel gioco: nessuna ora.
+
+**Non confermati: restano fuori dal gioco.**
+
+1. Johann Agricola che accende il fuoco: nessuna fonte trovata. Nel gioco: «un maestro dell'università».
+2. Le parole di Lutero quando butta la bolla nel fuoco: da cercare in una fonte affidabile prima di scrivere il dialogo.
+3. «4000 copie vendute in pochi giorni» per *Alla nobiltà cristiana*: nessuna fonte trovata.
+4. La quercia di Lutero: la pianta di oggi è del 1830 circa; la prima quercia è una tradizione. Nel gioco: niente quercia.
+5. Un foglio cattolico preciso del 1520 (Murner, Emser): le date dei fogli di Emser sono 1520 o 1521, secondo la fonte. Nel gioco: «un foglio di Lipsia», senza autore.
+6. La predica di Lutero agli studenti l'11 dicembre: una sola fonte non accademica.
+
+**Per i capitoli dopo:** il *Passional Christi und Antichristi* (Cranach e Lutero) esce nel maggio 1521, dopo Worms ([Emory](https://digital.pitts.emory.edu/pubs/passional/introduction-article-1/)). Va nel capitolo 4 o 5, non nel 3.
+
+### 11.10 Grafiche da preparare
+
+1. **Personaggi:** Cranach, il canonico, il corriere di Lipsia. Gli altri ci sono già (Lena, Lutero, Melantone, Grunenberg, Kaspar con la camminata, Spalatino, Agnes, il Cercatore, studenti).
+2. **Oggetti:** la porta dell'Elster, la cappella della Santa Croce, il fuoco (animato), la pila di libri, la bolla con il sigillo, il tavolo delle xilografie, il ritratto di Lutero frate, il fantoccio del papa, la bottega di Lotter il Giovane (insegna).
+3. **Minigiochi:** 3 titoli, 3 immagini e 2 frasi per il frontespizio; 6 fogli per la bacheca.
+4. **Texture:** nessuna nuova. Forse un suolo d'inverno (terra gelata).
+5. Prompt: da scrivere in `docs/PROMPT-PERSONAGGI.md` e `docs/PROMPT-MONDO.md` (sezione «Capitolo 3»), dopo le decisioni.
+
+### 11.11 Decisioni prese (30 novembre 2026)
+
+Tutti i punti approvati:
+
+1. Kaspar viene a Wittenberg e lavora per Lotter il Giovane.
+2. Il Cercatore offre soldi a Grunenberg per smettere di stampare Lutero. Nel capitolo 3 si dice per chi lavora: per il nunzio del papa Girolamo Aleandro, che fa bruciare i libri di Lutero a Lovanio (fatto 9). Il Cercatore è inventato; Aleandro è storico. Il Cercatore ha le sue ragioni: crede che i libri di Lutero portino le anime all'inferno.
+3. Al rogo Lena sceglie che cosa fare del libro di Eck: 3 scelte, nessuna «giusta».
+4. Due minigiochi: il frontespizio e la bacheca.
+5. Il capitolo 3 c'è solo nel «mondo». Durata prevista: circa 45–60 minuti.
+
+## 12. Viaggi tra le città: l'incrocio
+
+Stato: **giocabile nel «mondo»** (30 novembre 2026). Codice in `js/viaggi.js`, mappa `incrocio` in `mondo/mappa.js`, test `tests/viaggi.spec.js`.
+
+1. Dopo la fine di un capitolo, la porta della città porta a un incrocio. Un cartello con 4 frecce indica le direzioni.
+2. Ogni strada porta a una città: a nord Wittenberg, a est Jüterbog, a sud Lipsia, a ovest Erfurt.
+3. Wittenberg e Jüterbog si aprono dopo il capitolo 1. Lipsia si apre dopo il capitolo 2. Erfurt resta chiusa: è il luogo del prologo, con Martin.
+4. Si arriva all'incrocio da 3 porte: la porta di Wittenberg verso sud, il bordo ovest della strada per Jüterbog, la porta di Grimma a Lipsia.
+5. Si cammina fino alla fine di una strada, oppure si tocca il cartello e si sceglie la città.
+6. Le città dei capitoli finiti si visitano «dopo i fatti». La data è quella del capitolo in corso (esempio: «Lipsia, luglio 1519»).
+7. Chi era lì solo per l'evento è partito: a Jüterbog Tetzel, il palco, la croce e la folla; a Lipsia i dottori della disputa, il carro rotto, gli studenti di Wittenberg. Il notaio e Kaspar restano, con frasi nuove.
+8. Durante un capitolo le strade verso le sue città restano chiuse, se la storia ci porta con una scena (esempio: Lipsia nel capitolo 2).
+9. Ogni capitolo nuovo aggiunge la sua città all'incrocio: una strada, una riga in `CITTA_INCROCIO` e le condizioni «dopo i fatti».
+10. Immagine: `cartello-incrocio` (Higgsfield, nano_banana_2), prompt in `docs/PROMPT-MONDO.md`.

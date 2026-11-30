@@ -709,7 +709,7 @@ function ridimensiona() {
   if (!scala || scala === 1) scala = scalaFuori;
 }
 
-function zonaAperta() { return ['mercato', 'cortile', 'chiesa', 'confine', 'jueterbog', 'campi', 'tempesta', 'erfurt', 'grimma', 'lipsia-mercato', 'tommaso', 'castello'].includes(stato.idStanza); }
+function zonaAperta() { return ['mercato', 'cortile', 'chiesa', 'confine', 'jueterbog', 'campi', 'tempesta', 'erfurt', 'grimma', 'lipsia-mercato', 'tommaso', 'castello', 'incrocio'].includes(stato.idStanza); }
 /* Stagione del capitolo 1 (autunno e dicembre 1517). Nel capitolo 2 è estate: niente pioggia e niente neve. */
 const autunno1517 = () => flag('autunno') && !flag('cap2');
 const neve1517 = () => flag('mappa') && !flag('cap2');

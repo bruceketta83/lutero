@@ -932,6 +932,14 @@ const DISEGNI = {
     c.beginPath(); c.ellipse(sx + 8, sy + 2, 9, 3, 0, 0, Math.PI * 2); c.fillStyle = '#c4bfb3'; c.fill();
     return 2;
   },
+  /* L'incrocio: senza immagine, un palo con due tavole (una lungo x, una lungo y). */
+  'cartello-incrocio'(c, p) {
+    const [sx, sy] = P(p.x + 0.5, p.y + 0.5);
+    linea(c, [sx, sy], [sx, sy - 60], '#2c2620', 4);
+    linea(c, P(p.x, p.y + 0.5, 50), P(p.x + 1, p.y + 0.5, 50), '#8a7a62', 6);
+    linea(c, P(p.x + 0.5, p.y, 42), P(p.x + 0.5, p.y + 1, 42), '#8a7a62', 6);
+    return 62;
+  },
   /* Prologo: cartello di legno sulla strada per Erfurt. */
   cartello(c, p) {
     const [sx, sy] = P(p.x + 0.5, p.y + 0.6);
@@ -1085,6 +1093,8 @@ const SCALA_OGGETTI = {
   // Capitolo 2
   'cattedra-martino': 0.9, 'cattedra-giorgio': 0.9, 'tavolo-notai': 0.85, banchi: 0.8, seggio: 0.75, 'carro-rotto': 1.0,
   'bancarella-libri': 0.95, drappo: 0.8,
+  // L'incrocio (dopo i capitoli)
+  'cartello-incrocio': 1.0,
 };
 /* Le immagini hanno il lato lungo lungo l'asse y della mappa: se l'oggetto è lungo x, si specchia. */
 const OGGETTI_LUNGHI = new Set(['carro', 'bancarella', 'scaffale-reliquie', 'stendino']);

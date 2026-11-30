@@ -319,7 +319,7 @@ Tutti i punti approvati:
 
 ## 11. Capitolo 3 — "Il fuoco e la carta" (Wittenberg, agosto 1520 – gennaio 1521)
 
-Stato: **progetto, da approvare**. Niente codice e niente immagini prima delle decisioni del punto 11.11.
+Stato: **progetto approvato** (30 novembre 2026). Prossimo passo: i prompt delle grafiche (punto 11.10).
 
 ### 11.1 Scopo
 
@@ -461,10 +461,27 @@ Domanda per il Taccuino sul frontespizio: perché sulla prima pagina c'è un'imm
 4. **Texture:** nessuna nuova. Forse un suolo d'inverno (terra gelata).
 5. Prompt: da scrivere in `docs/PROMPT-PERSONAGGI.md` e `docs/PROMPT-MONDO.md` (sezione «Capitolo 3»), dopo le decisioni.
 
-### 11.11 Decisioni da prendere
+### 11.11 Decisioni prese (30 novembre 2026)
 
-1. Kaspar viene a Wittenberg e lavora per Lotter il Giovane?
-2. Il Cercatore offre soldi a Grunenberg per smettere di stampare Lutero? Nel capitolo 3 si dice per chi lavora?
-3. Al rogo Lena sceglie che cosa fare del libro di Eck, con 3 scelte e nessuna «giusta»?
-4. Due minigiochi: il frontespizio e la bacheca?
-5. Il capitolo 3 c'è solo nel «mondo», come il capitolo 2? Durata prevista: circa 45–60 minuti.
+Tutti i punti approvati:
+
+1. Kaspar viene a Wittenberg e lavora per Lotter il Giovane.
+2. Il Cercatore offre soldi a Grunenberg per smettere di stampare Lutero. Nel capitolo 3 si dice per chi lavora: per il nunzio del papa Girolamo Aleandro, che fa bruciare i libri di Lutero a Lovanio (fatto 9). Il Cercatore è inventato; Aleandro è storico. Il Cercatore ha le sue ragioni: crede che i libri di Lutero portino le anime all'inferno.
+3. Al rogo Lena sceglie che cosa fare del libro di Eck: 3 scelte, nessuna «giusta».
+4. Due minigiochi: il frontespizio e la bacheca.
+5. Il capitolo 3 c'è solo nel «mondo». Durata prevista: circa 45–60 minuti.
+
+## 12. Viaggi tra le città: l'incrocio
+
+Stato: **giocabile nel «mondo»** (30 novembre 2026). Codice in `js/viaggi.js`, mappa `incrocio` in `mondo/mappa.js`, test `tests/viaggi.spec.js`.
+
+1. Dopo la fine di un capitolo, la porta della città porta a un incrocio. Un cartello con 4 frecce indica le direzioni.
+2. Ogni strada porta a una città: a nord Wittenberg, a est Jüterbog, a sud Lipsia, a ovest Erfurt.
+3. Wittenberg e Jüterbog si aprono dopo il capitolo 1. Lipsia si apre dopo il capitolo 2. Erfurt resta chiusa: è il luogo del prologo, con Martin.
+4. Si arriva all'incrocio da 3 porte: la porta di Wittenberg verso sud, il bordo ovest della strada per Jüterbog, la porta di Grimma a Lipsia.
+5. Si cammina fino alla fine di una strada, oppure si tocca il cartello e si sceglie la città.
+6. Le città dei capitoli finiti si visitano «dopo i fatti». La data è quella del capitolo in corso (esempio: «Lipsia, luglio 1519»).
+7. Chi era lì solo per l'evento è partito: a Jüterbog Tetzel, il palco, la croce e la folla; a Lipsia i dottori della disputa, il carro rotto, gli studenti di Wittenberg. Il notaio e Kaspar restano, con frasi nuove.
+8. Durante un capitolo le strade verso le sue città restano chiuse, se la storia ci porta con una scena (esempio: Lipsia nel capitolo 2).
+9. Ogni capitolo nuovo aggiunge la sua città all'incrocio: una strada, una riga in `CITTA_INCROCIO` e le condizioni «dopo i fatti».
+10. Immagine: `cartello-incrocio` (Higgsfield, nano_banana_2), prompt in `docs/PROMPT-MONDO.md`.

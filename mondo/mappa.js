@@ -137,7 +137,10 @@ const WITTENBERG = (() => {
   riempi(m, 26, 35, 26, 35, 'terra');
   // Porta della città. Dopo il primo viaggio a Jüterbog porta direttamente là (scorciatoia).
   m.varchi.push({ caselle: [[26, 35]], arco: 'x', uscite: { chiesa: 'strada' },
-    get vai() { return flag('vista-jueterbog') ? { mappa: 'campagna', x: 27, y: 9 } : { mappa: 'campagna', x: 2, y: 9 }; } });
+    get vai() {
+      if (flag('finale')) return ARRIVI_INCROCIO.wittenberg;   // dopo il capitolo 1: l'incrocio con le direzioni
+      return flag('vista-jueterbog') ? { mappa: 'campagna', x: 27, y: 9 } : { mappa: 'campagna', x: 2, y: 9 };
+    } });
 
   /* ---------- Oggetti della storia ---------- */
   // Tipografia (dentro: x 26–33, y 1–6)
@@ -223,6 +226,8 @@ const WITTENBERG = (() => {
 })();
 
 /* ======================= LA CAMPAGNA E JÜTERBOG ======================= */
+/* Jüterbog nel capitolo 1: Tetzel predica. Dopo il capitolo 1 la predica è finita (si torna dall'incrocio). */
+const predica = () => !flag('finale');
 const CAMPAGNA = (() => {
   const m = nuovaMappa(50, 20, 'campo');
   riempi(m, 49, 0, 49, 19, 'vuoto');
@@ -237,7 +242,8 @@ const CAMPAGNA = (() => {
   muriColonna(m, 25, 0, 4, 'staccionata');
   muriColonna(m, 25, 15, 19, 'staccionata');
   // Ritorno a Wittenberg: il bordo a ovest.
-  m.varchi.push({ caselle: [6, 7, 8, 9, 10, 11, 12, 13].map(y => [0, y]), uscite: { confine: 'wittenberg' }, vai: { mappa: 'wittenberg', x: 26, y: 34 } });
+  m.varchi.push({ caselle: [6, 7, 8, 9, 10, 11, 12, 13].map(y => [0, y]), uscite: { confine: 'wittenberg' },
+    get vai() { return flag('finale') ? ARRIVI_INCROCIO.jueterbog : { mappa: 'wittenberg', x: 26, y: 34 }; } });
   // La sbarra del confine: si passa solo con Hans.
   // Staccionata corta ai lati della sbarra. Dove i pali della sbarra toccano la staccionata
   // c'è un blocco invisibile: non si passa intorno alla sbarra.
@@ -262,14 +268,14 @@ const CAMPAGNA = (() => {
   fila(m, 38, 47, 16, 19, [3, 3, 3], [{ tetto: 'paglia' }, { tetto: 'scandole', camino: true }, { tetto: 'paglia' }]);
   muriColonna(m, 37, 16, 19, 'staccionata');
   muriColonna(m, 48, 0, 19, 'mura');
-  prop(m, 'palco', 31, 4, { w: 3, d: 2 });
-  prop(m, 'croce-grande', 30, 5, { ogg: 'jueterbog:croce' });
-  prop(m, 'stendardo', 29, 7, { ogg: 'jueterbog:stemma' });
-  prop(m, 'cassa-offerte', 33, 7, { ogg: 'jueterbog:cassa' });
+  prop(m, 'palco', 31, 4, { w: 3, d: 2, se: predica });
+  prop(m, 'croce-grande', 30, 5, { ogg: 'jueterbog:croce', se: predica });
+  prop(m, 'stendardo', 29, 7, { ogg: 'jueterbog:stemma', se: predica });
+  prop(m, 'cassa-offerte', 33, 7, { ogg: 'jueterbog:cassa', se: predica });
   // La folla ora è fatta di comparse (abitanti.js): qui resta solo il punto da toccare.
-  prop(m, 'folla', 36, 9, { ogg: 'jueterbog:folla', piatto: true });
-  prop(m, 'carro', 44, 13, { w: 2, se: () => flag('passaggio') });
-  prop(m, 'botte', 46, 12, { se: () => flag('passaggio') });
+  prop(m, 'folla', 36, 9, { ogg: 'jueterbog:folla', piatto: true, se: predica });
+  prop(m, 'carro', 44, 13, { w: 2, se: () => flag('passaggio') && predica() });
+  prop(m, 'botte', 46, 12, { se: () => flag('passaggio') && predica() });
   m.pareti.push({ x: 42, y: 3, faccia: 'sx', disegno: 'portale', ogg: 'jueterbog:chiesa-j' });
   m.pareti.push({ x: 40, y: 3, faccia: 'sx', disegno: 'vetrata' });
   m.pareti.push({ x: 45, y: 3, faccia: 'sx', disegno: 'vetrata' });
@@ -326,6 +332,8 @@ const ERFURT = (() => {
    Fatti: PROGETTO.md, sezione 10. Il municipio è quello gotico (quello di oggi è del 1556).
    Lutero alloggia dal tipografo Melchior Lotter, nella Hainstraße.
    La disputa è nella sala di corte del castello della Pleissenburg. */
+/* Lipsia nel capitolo 2. Dopo il capitolo 2 la disputa è finita: i dottori sono partiti. */
+const disputa = () => !flag('finale2');
 const LIPSIA = (() => {
   const m = nuovaMappa(44, 30, 'ciottoli');
   zona(m, 0, 0, 43, 29, 'lipsia-mercato');
@@ -337,7 +345,8 @@ const LIPSIA = (() => {
   muriRiga(m, 0, 43, 29, 'mura');
   muriColonna(m, 43, 0, 29, 'mura');
   togliMuro(m, 43, 13);
-  m.varchi.push({ caselle: [[43, 13]], arco: 'y', uscite: { grimma: 'porta-grimma' } });
+  // Dopo il capitolo 2 la porta di Grimma porta all'incrocio.
+  m.varchi.push({ caselle: [[43, 13]], arco: 'y', uscite: { grimma: 'porta-grimma' }, get vai() { return ARRIVI_INCROCIO.lipsia; } });
   riempi(m, 26, 0, 42, 1, 'erba');
   // Il municipio, a nord della piazza.
   edificio(m, 12, 1, 24, 6, { muri: 'pietra', pavimento: 'pietra', tetto: 'tegole', colmo: 'x' });
@@ -376,7 +385,7 @@ const LIPSIA = (() => {
   prop(m, 'cesto', 18, 10);
   prop(m, 'albero', 39, 0);
   prop(m, 'albero', 30, 0);
-  prop(m, 'carro-rotto', 35, 11, { w: 2, ogg: 'grimma:carro' });
+  prop(m, 'carro-rotto', 35, 11, { w: 2, ogg: 'grimma:carro', se: disputa });
   prop(m, 'botte', 41, 11);
   // Bottega di Lotter.
   prop(m, 'torchio', 5, 10, { w: 2, d: 2, ogg: 'lotter:torchio-l' });
@@ -398,7 +407,40 @@ const LIPSIA = (() => {
   return m;
 })();
 
-const MAPPE = { wittenberg: WITTENBERG, campagna: CAMPAGNA, turingia: TURINGIA, erfurt: ERFURT, lipsia: LIPSIA };
+/* ======================= L'INCROCIO =======================
+   Fuori dalle porte delle città: le strade si incrociano, un cartello indica le direzioni.
+   Si arriva dopo la fine di un capitolo (js/viaggi.js). Ogni strada porta a una città:
+   a nord Wittenberg, a est Jüterbog, a sud Lipsia, a ovest Erfurt (chiusa). */
+const INCROCIO = (() => {
+  const m = nuovaMappa(26, 26, 'campo');
+  zona(m, 0, 0, 25, 25, 'incrocio');
+  riempi(m, 10, 0, 15, 25, 'erba');
+  riempi(m, 0, 10, 25, 15, 'erba');
+  riempi(m, 11, 0, 14, 25, 'terra');
+  riempi(m, 0, 11, 25, 14, 'terra');
+  const lato = (caselle, uscita, vai) => m.varchi.push({ caselle, uscite: { incrocio: uscita }, vai });
+  const da = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  lato(da(11, 14).map(x => [x, 0]), 'verso-wittenberg', { mappa: 'wittenberg', x: 26, y: 34 });
+  lato(da(11, 14).map(y => [25, y]), 'verso-jueterbog', { mappa: 'campagna', x: 2, y: 9 });
+  lato(da(11, 14).map(x => [x, 25]), 'verso-lipsia', { mappa: 'lipsia', x: 41, y: 13 });
+  lato(da(11, 14).map(y => [0, y]), 'verso-ovest');
+  prop(m, 'cartello-incrocio', 15, 10, { ogg: 'incrocio:cartello' });
+  prop(m, 'albero', 4, 4);
+  prop(m, 'albero', 20, 3);
+  prop(m, 'albero-corvi', 21, 20);
+  prop(m, 'albero', 3, 21);
+  prop(m, 'fango', 12, 12, { piatto: true });
+  m.buio = { incrocio: 0.12 };
+  return m;
+})();
+/* Dove si arriva all'incrocio, secondo la città da cui si esce. */
+const ARRIVI_INCROCIO = {
+  wittenberg: { mappa: 'incrocio', x: 12, y: 2 },
+  jueterbog: { mappa: 'incrocio', x: 23, y: 12 },
+  lipsia: { mappa: 'incrocio', x: 13, y: 23 },
+};
+
+const MAPPE = { wittenberg: WITTENBERG, campagna: CAMPAGNA, turingia: TURINGIA, erfurt: ERFURT, lipsia: LIPSIA, incrocio: INCROCIO };
 
 /* Dove arriva Lena quando la storia la porta in una stanza (cambiaStanza). */
 const ARRIVI = {
@@ -420,6 +462,7 @@ const ARRIVI = {
   tommaso: { mappa: 'lipsia', x: 12, y: 24 },
   castello: { mappa: 'lipsia', x: 34, y: 24 },
   sala: { mappa: 'lipsia', x: 26, y: 25 },
+  incrocio: { mappa: 'incrocio', x: 12, y: 2 },
 };
 
 /* Dove stanno i personaggi della storia. raggio = quante caselle girano intorno a casa.
@@ -434,24 +477,24 @@ const PERSONE = {
   'reliquie:spalatino': { mappa: 'wittenberg', x: 14, y: 30, raggio: 2 },
   'confine:hans': { mappa: 'campagna', x: 8, y: 9, raggio: 1, se: () => !flag('passaggio') },
   // Tetzel sta al centro del palco, verso la ringhiera (sposta: solo il disegno; si parla dalla casella davanti).
-  'jueterbog:tetzel': { mappa: 'campagna', x: 32, y: 5, z: 26, raggio: 0, alto: 1.15, sposta: [0.15, -0.6] },
-  'jueterbog:agnes-j': { mappa: 'campagna', x: 37, y: 9, raggio: 1, argomenti: 'agnes' },
-  'jueterbog:hans-j': { mappa: 'campagna', x: 43, y: 11, raggio: 1, argomenti: 'hans' },
+  'jueterbog:tetzel': { mappa: 'campagna', x: 32, y: 5, z: 26, raggio: 0, alto: 1.15, sposta: [0.15, -0.6], se: predica },
+  'jueterbog:agnes-j': { mappa: 'campagna', x: 37, y: 9, raggio: 1, argomenti: 'agnes', se: predica },
+  'jueterbog:hans-j': { mappa: 'campagna', x: 43, y: 11, raggio: 1, argomenti: 'hans', se: predica },
   'jueterbog:cercatore': { mappa: 'campagna', x: 41, y: 6, raggio: 0, alto: 1.2 },
   // Prologo
   'erfurt:portinaio-e': { mappa: 'erfurt', x: 15, y: 8, raggio: 1 },
   // Capitolo 2 (Lipsia)
-  'grimma:karlstadt': { mappa: 'lipsia', x: 36, y: 13, raggio: 0 },
+  'grimma:karlstadt': { mappa: 'lipsia', x: 36, y: 13, raggio: 0, se: disputa },
   'grimma:kaspar': { mappa: 'lipsia', x: 33, y: 12, raggio: 1, se: () => !flag('kaspar-1') },
   'lipsia-mercato:notaio': { mappa: 'lipsia', x: 18, y: 15, raggio: 1 },
   'lipsia-mercato:cercatore-l': { mappa: 'lipsia', x: 12, y: 16, raggio: 0 },
-  'lotter:lutero-l': { mappa: 'lipsia', x: 4, y: 13, raggio: 1 },
-  'lotter:melantone': { mappa: 'lipsia', x: 7, y: 12, raggio: 1 },
+  'lotter:lutero-l': { mappa: 'lipsia', x: 4, y: 13, raggio: 1, se: disputa },
+  'lotter:melantone': { mappa: 'lipsia', x: 7, y: 12, raggio: 1, se: disputa },
   'lotter:kaspar-b': { mappa: 'lipsia', x: 6, y: 14, raggio: 1 },
   'tommaso:mosellano': { mappa: 'lipsia', x: 12, y: 22, raggio: 1 },
   'sala:notaio-s': { mappa: 'lipsia', x: 26, y: 23, raggio: 0 },
   'sala:lutero-s': { mappa: 'lipsia', x: 23, y: 23, raggio: 0 },
-  'sala:eck': { mappa: 'lipsia', x: 29, y: 23, raggio: 0 },
-  'sala:duca': { mappa: 'lipsia', x: 27, y: 27, raggio: 0 },
+  'sala:eck': { mappa: 'lipsia', x: 29, y: 23, raggio: 0, se: disputa },
+  'sala:duca': { mappa: 'lipsia', x: 27, y: 27, raggio: 0, se: disputa },
   'sala:melantone-s': { mappa: 'lipsia', x: 22, y: 24, raggio: 0 },
 };

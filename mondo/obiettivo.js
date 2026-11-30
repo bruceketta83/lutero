@@ -92,6 +92,7 @@ const LUOGHI = {
   turingia: [['Strada per Erfurt', 12, 6.5]],
   erfurt: [['Convento degli agostiniani', 15, 4]],
   lipsia: [['Mercato', 18, 13], ['Bottega di Lotter', 5.5, 12], ['San Tommaso', 5, 22.5], ['Pleissenburg', 26, 24.5], ['Porta di Grimma', 40, 13]],
+  incrocio: [['Wittenberg', 12.5, 1.5], ['Jüterbog', 23, 12.5], ['Lipsia', 12.5, 23.5], ['Erfurt', 2, 12.5]],
 };
 function disegnaMappaTaccuino(corpo) {
   const ob = obiettivo();

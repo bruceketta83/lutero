@@ -39,7 +39,8 @@ NOMI = {
                 'cassa-offerte', 'cartello', 'libro', 'sbarra', 'sbarra-alzata',
                 # Capitolo 2 (Lipsia, 1519)
                 'cattedra-martino', 'cattedra-giorgio', 'tavolo-notai', 'banchi', 'seggio', 'carro-rotto',
-                'bancarella-libri', 'drappo'],
+                'bancarella-libri', 'drappo',
+                'cartello-incrocio'],
 }
 # Personaggi della storia (js/stanze.js) preparati come gli abitanti: stessa tela 560 × 720.
 PERSONAGGI_STORIA = ['portinaio-erfurt',

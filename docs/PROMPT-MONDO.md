@@ -244,6 +244,7 @@ Stesso **blocco di stile degli oggetti**. Fra parentesi la base sulla mappa (cas
 | ✅ `stendardo.png` (1 × 1) | Jüterbog | A wooden pole with a hanging banner. The ONLY colour: the banner is deep dark red (#8b1e1e) with two crossed off-white keys. |
 | ✅ `casotto.png` (2 × 2) | Confine | A small wooden guard hut at a border post: plank walls, a small door, a pyramid roof of wooden shingles. |
 | ✅ `cartello.png` (1 × 1) | Prologo, strada per Erfurt | A simple wooden signpost on a country road in Germany, 1505: one rough wooden post and one arrow-shaped plank on top. The arrow points to the LOWER RIGHT. Weathered wood, wet from the rain, a little mud at the base. No letters and no text on the plank. |
+| ✅ `cartello-incrocio.png` (1 × 1) | L'incrocio fuori dalle città (dopo i capitoli) | Fatto con Higgsfield (nano_banana_2, 2:3, senza immagine di riferimento). A wooden crossroads signpost, Germany, early 16th century: one rough vertical post about 1.8 m tall; near the top FOUR plain arrow-shaped planks, about 60 cm each, pointing left, right, toward the viewer and away from the viewer. Weathered wood, iron nails, grass and mud at the base. Planks blank: no letters, no text. Solid magenta background. |
 
 Comando per ogni oggetto: `python3 tools/texture_mondo.py oggetto NOME originali/mondo/NOME.png`
 
